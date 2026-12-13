@@ -4,26 +4,30 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Islamic Calendar — By GURU</title>
+
     <meta name="description" content="Your personal Islamic Calendar with Hijri dates, Islamic events and reminders.">
+
     <link rel="stylesheet" href="style.css">
 
-<!-- Google Analytics -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-RPWSP231VC"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-RPWSP231VC');
-</script>
-
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-RPWSP231VC"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-RPWSP231VC');
+    </script>
 </head>
+
 <body>
 
 <div class="app-container">
 
+    <!-- SIDEBAR -->
     <aside class="sidebar">
+
         <div class="brand">
             <div class="brand-icon">☪</div>
             <div>
@@ -33,124 +37,225 @@
         </div>
 
         <nav class="sidebar-menu">
+
             <p class="menu-title">MAIN MENU</p>
 
-            <a href="#" class="menu-item active" data-page="dashboard"><span>⌂</span> Dashboard</a>
-            <a href="#" class="menu-item" data-page="calendar"><span>▦</span> Calendar</a>
-            <a href="#" class="menu-item" data-page="events"><span>☪</span> Islamic Events</a>
-            <a href="#" class="menu-item" data-page="reminders"><span>◷</span> Reminders</a>
-            <a href="#" class="menu-item" data-page="favourites"><span>♡</span> Favourites</a>
+            <a href="#" class="menu-item active" data-page="dashboard">
+                <span>⌂</span> Dashboard
+            </a>
+
+            <a href="#" class="menu-item" data-page="calendar">
+                <span>▦</span> Calendar
+            </a>
+
+            <a href="#" class="menu-item" data-page="events">
+                <span>☪</span> Islamic Events
+            </a>
+
+            <a href="#" class="menu-item" data-page="reminders">
+                <span>◷</span> Reminders
+            </a>
+
+            <a href="#" class="menu-item" data-page="favourites">
+                <span>♡</span> Favourites
+            </a>
 
             <p class="menu-title">PREFERENCES</p>
 
-            <a href="#" class="menu-item" data-page="language"><span>◎</span> Language</a>
-            <a href="#" class="menu-item" data-page="appearance"><span>◐</span> Appearance</a>
-            <a href="#" class="menu-item" data-page="settings"><span>⚙</span> Settings</a>
+            <a href="#" class="menu-item" data-page="language">
+                <span>◎</span> Language
+            </a>
+
+            <a href="#" class="menu-item" data-page="appearance">
+                <span>◐</span> Appearance
+            </a>
+
+            <a href="#" class="menu-item" data-page="settings">
+                <span>⚙</span> Settings
+            </a>
+
         </nav>
 
         <div class="sidebar-footer">
             <p>بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
             <small>Made with purpose • By GURU</small>
         </div>
+
     </aside>
 
+
+    <!-- MAIN CONTENT -->
     <main class="main-content">
-        
-<header class="topbar">
 
-    <div class="topbar-left">
+        <!-- TOPBAR -->
+        <header class="topbar">
 
-        <button class="menu-toggle" id="menu-toggle"
-            aria-label="Open menu" aria-expanded="false">
-            ☰
-        </button>
+            <div class="topbar-left">
 
-        <div>
-            <h1 id="page-title">Dashboard</h1>
-            <p id="page-subtitle">Your daily Islamic companion</p>
-        </div>
+                <button
+                    class="menu-toggle"
+                    id="menu-toggle"
+                    aria-label="Open menu"
+                    aria-expanded="false">
+                    ☰
+                </button>
 
-    </div>
+                <div>
+                    <h1 id="page-title">Dashboard</h1>
+                    <p id="page-subtitle">Your daily Islamic companion</p>
+                </div>
 
-    <div class="topbar-actions">
-        <button class="icon-button" id="theme-toggle"
-            aria-label="Change theme">☾</button>
+            </div>
 
-        <button class="profile-button"
-            aria-label="Profile">G</button>
-    </div>
+            <div class="topbar-actions">
 
-</header>
+                <button
+                    class="icon-button"
+                    id="theme-toggle"
+                    aria-label="Change theme">
+                    ☾
+                </button>
 
-         
+                <button
+                    class="profile-button"
+                    aria-label="Profile">
+                    G
+                </button>
 
+            </div>
+
+        </header>
+
+
+        <!-- DASHBOARD -->
         <section id="dashboard-page">
+
+            <!-- WELCOME SECTION -->
             <section class="welcome-section">
+
                 <div>
                     <p class="welcome-label">ASSALAMU ALAIKUM</p>
+
                     <h2>Welcome to Islamic Calendar</h2>
-                    <p>Stay connected with your faith, every day and every moment.</p>
+
+                    <p>
+                        Stay connected with your faith,
+                        every day and every moment.
+                    </p>
                 </div>
+
                 <div class="crescent-decoration">☪</div>
+
             </section>
 
+
+            <!-- DATE CARDS -->
             <section class="date-grid">
+
                 <div class="date-card hijri-card">
+
                     <p>ISLAMIC DATE</p>
+
                     <h2 id="hijri-date">Loading...</h2>
+
                     <span id="hijri-day">Hijri Calendar</span>
+
                 </div>
+
 
                 <div class="date-card">
+
                     <p>GREGORIAN DATE</p>
+
                     <h2 id="gregorian-date">Loading...</h2>
+
                     <span id="gregorian-day">Today</span>
+
                 </div>
+
             </section>
 
+
+            <!-- UPCOMING EVENTS -->
             <section class="events-section">
+
                 <div class="section-heading">
+
                     <div>
                         <h2>Upcoming Islamic Events</h2>
+
                         <p>Important dates in the Islamic calendar</p>
                     </div>
+
                     <a href="#" data-page="events">View All →</a>
+
                 </div>
+
                 <div id="dashboard-events" class="events-grid"></div>
+
             </section>
+
         </section>
 
+
+        <!-- OTHER PAGES -->
         <section id="page-content" class="page-content" hidden></section>
 
+
+        <!-- FOOTER -->
         <footer class="main-footer">
+
             <p>© 2026 Islamic Calendar — By GURU</p>
+
             <p>May Allah bless your journey.</p>
+
         </footer>
+
     </main>
+
 </div>
 
+
+<!-- JAVASCRIPT -->
 <script src="script.js"></script>
+
 <script>
-const menuToggle = document.getElementById("menu-toggle");
-const sidebar = document.querySelector(".sidebar");
+    // MOBILE MENU
+    const menuToggle = document.getElementById("menu-toggle");
+    const sidebar = document.querySelector(".sidebar");
 
-menuToggle.addEventListener("click", function () {
-    sidebar.classList.toggle("mobile-open");
+    if (menuToggle && sidebar) {
 
-    const isOpen = sidebar.classList.contains("mobile-open");
+        menuToggle.addEventListener("click", function () {
 
-    menuToggle.textContent = isOpen ? "✕" : "☰";
-    menuToggle.setAttribute("aria-expanded", isOpen);
-});
+            sidebar.classList.toggle("mobile-open");
 
-document.querySelectorAll(".sidebar .menu-item").forEach(item => {
-    item.addEventListener("click", function () {
-        sidebar.classList.remove("mobile-open");
+            const isOpen = sidebar.classList.contains("mobile-open");
 
-        menuToggle.textContent = "☰";
-        menuToggle.setAttribute("aria-expanded", "false");
-    });
-});
+            menuToggle.textContent = isOpen ? "✕" : "☰";
+
+            menuToggle.setAttribute("aria-expanded", isOpen);
+
+        });
+
+
+        // CLOSE MENU AFTER CLICKING A MENU ITEM
+        document.querySelectorAll(".sidebar .menu-item").forEach(item => {
+
+            item.addEventListener("click", function () {
+
+                sidebar.classList.remove("mobile-open");
+
+                menuToggle.textContent = "☰";
+
+                menuToggle.setAttribute("aria-expanded", "false");
+
+            });
+
+        });
+
+    }
 </script>
+
 </body>
 </html>
