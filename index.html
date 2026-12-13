@@ -1,0 +1,106 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Islamic Calendar — By GURU</title>
+    <meta name="description" content="Your personal Islamic Calendar with Hijri dates, Islamic events and reminders.">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app-container">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">☪</div>
+            <div>
+                <h2>Islamic Calendar</h2>
+                <p>BY GURU</p>
+            </div>
+        </div>
+
+        <nav class="sidebar-menu">
+            <p class="menu-title">MAIN MENU</p>
+
+            <a href="#" class="menu-item active" data-page="dashboard"><span>⌂</span> Dashboard</a>
+            <a href="#" class="menu-item" data-page="calendar"><span>▦</span> Calendar</a>
+            <a href="#" class="menu-item" data-page="events"><span>☪</span> Islamic Events</a>
+            <a href="#" class="menu-item" data-page="reminders"><span>◷</span> Reminders</a>
+            <a href="#" class="menu-item" data-page="favourites"><span>♡</span> Favourites</a>
+
+            <p class="menu-title">PREFERENCES</p>
+
+            <a href="#" class="menu-item" data-page="language"><span>◎</span> Language</a>
+            <a href="#" class="menu-item" data-page="appearance"><span>◐</span> Appearance</a>
+            <a href="#" class="menu-item" data-page="settings"><span>⚙</span> Settings</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <p>بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+            <small>Made with purpose • By GURU</small>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <div>
+                <h1 id="page-title">Dashboard</h1>
+                <p id="page-subtitle">Your daily Islamic companion</p>
+            </div>
+
+            <div class="topbar-actions">
+                <button class="icon-button" id="theme-toggle" aria-label="Change theme">☾</button>
+                <button class="profile-button" aria-label="Profile">G</button>
+            </div>
+        </header>
+
+        <section id="dashboard-page">
+            <section class="welcome-section">
+                <div>
+                    <p class="welcome-label">ASSALAMU ALAIKUM</p>
+                    <h2>Welcome to Islamic Calendar</h2>
+                    <p>Stay connected with your faith, every day and every moment.</p>
+                </div>
+                <div class="crescent-decoration">☪</div>
+            </section>
+
+            <section class="date-grid">
+                <div class="date-card hijri-card">
+                    <p>ISLAMIC DATE</p>
+                    <h2 id="hijri-date">Loading...</h2>
+                    <span id="hijri-day">Hijri Calendar</span>
+                </div>
+
+                <div class="date-card">
+                    <p>GREGORIAN DATE</p>
+                    <h2 id="gregorian-date">Loading...</h2>
+                    <span id="gregorian-day">Today</span>
+                </div>
+            </section>
+
+            <section class="events-section">
+                <div class="section-heading">
+                    <div>
+                        <h2>Upcoming Islamic Events</h2>
+                        <p>Important dates in the Islamic calendar</p>
+                    </div>
+                    <a href="#" data-page="events">View All →</a>
+                </div>
+                <div id="dashboard-events" class="events-grid"></div>
+            </section>
+        </section>
+
+        <section id="page-content" class="page-content" hidden></section>
+
+        <footer class="main-footer">
+            <p>© 2026 Islamic Calendar — By GURU</p>
+            <p>May Allah bless your journey.</p>
+        </footer>
+    </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
