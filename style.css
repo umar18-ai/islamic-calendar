@@ -957,3 +957,104 @@ body.dark-mode {
     color: white;
     border-color: #29384A;
 }
+/* =====================================
+   BIRTHDAY REMINDER — BY GURU
+===================================== */
+
+.birthday-section {
+    margin-top: 25px;
+}
+
+.birthday-card {
+    background: linear-gradient(120deg, #055B43, #087F5B, #0D9870);
+    color: white;
+    padding: 25px;
+    border-radius: 16px;
+    margin-bottom: 18px;
+}
+
+.birthday-card h3 {
+    color: #F1D58D;
+    margin-bottom: 12px;
+}
+
+.birthday-card p {
+    color: #E5F3ED;
+    line-height: 1.7;
+}
+
+.birthday-form {
+    display: grid;
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.birthday-form input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--background);
+    color: var(--text);
+    font-size: 14px;
+}
+
+.birthday-list {
+    display: grid;
+    gap: 14px;
+    margin-top: 20px;
+}
+
+.birthday-person {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+}
+
+.birthday-person h3 {
+    color: var(--emerald);
+    margin-bottom: 8px;
+}
+
+.birthday-person p {
+    margin-bottom: 10px;
+}
+
+.birthday-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+}
+
+.birthday-wish {
+    text-align: center;
+    padding: 35px 20px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #055B43, #087F5B);
+    color: white;
+    margin: 25px 0;
+}
+
+.birthday-wish h2 {
+    color: #F1D58D;
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+.birthday-wish p {
+    color: #E5F3ED;
+    line-height: 1.8;
+}
+
+.birthday-wish .guru-signature {
+    color: #F1D58D;
+    font-weight: bold;
+    margin-top: 18px;
+}
+
+body.dark-mode .birthday-person {
+    background: #172536;
+    border-color: #29394A;
+}

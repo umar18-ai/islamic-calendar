@@ -271,6 +271,7 @@ renderDashboardEvents();
 
 // 8. PAGE INFORMATION
 
+
 const pageInformation = {
     dashboard: {
         title: "Dashboard",
@@ -287,6 +288,14 @@ const pageInformation = {
     reminders: {
         title: "Reminders",
         subtitle: "Manage your personal reminders"
+    },
+    birthdays: {
+        title: "Birthday Reminder",
+        subtitle: "Manage birthdays of family and friends"
+    },
+    datecalculator: {
+        title: "Date Calculator",
+        subtitle: "Calculate days between today and any date"
     },
     favourites: {
         title: "Favourites",
@@ -306,6 +315,7 @@ const pageInformation = {
     }
 };
 
+
 // 9. PAGE NAVIGATION
 
 function showPage(pageName) {
@@ -323,11 +333,12 @@ function showPage(pageName) {
         );
     });
 
-    if (pageName === "dashboard") {
-        dashboardPage.hidden = false;
-        pageContent.hidden = true;
-        return;
-    }
+   if (pageName === "dashboard") {
+    dashboardPage.hidden = false;
+    pageContent.hidden = true;
+    renderBirthdayDashboard();
+    return;
+}
 
     dashboardPage.hidden = true;
     pageContent.hidden = false;
@@ -359,6 +370,13 @@ function showPage(pageName) {
 
         case "settings":
             renderSettings();
+            break;
+                    case "birthdays":
+            setupBirthdayTools("birthdays");
+            break;
+
+        case "datecalculator":
+            setupBirthdayTools("datecalculator");
             break;
     }
 }
@@ -885,9 +903,17 @@ function renderLanguage() {
     saveButton.textContent = "Save Language";
 
     saveButton.addEventListener("click", () => {
-        localStorage.setItem("guru-language", select.value);
-        alert("Language preference saved.");
-    });
+    localStorage.setItem("guru-language", select.value);
+    applyLanguage();
+
+    alert(
+        select.value === "hi"
+            ? "Roman Hindi language save ho gayi!"
+            : select.value === "ar"
+                ? "Language preference saved."
+                : "Language preference saved."
+    );
+});
 
     box.append(select, saveButton);
     pageContent.append(heading, description, box);
@@ -954,6 +980,7 @@ function renderSettings() {
             <p>GURU</p>
         </div>
     `;
+    
 }
 
 // 19. DARK AND LIGHT MODE
@@ -984,4 +1011,840 @@ if (themeButton) {
 
 // 20. START APPLICATION
 
+
+// =====================================
+// BIRTHDAY REMINDER + DATE CALCULATOR
+// BY GURU
+// =====================================
+
+const BIRTHDAY_STORAGE_KEY = "guru-birthdays";
+
+let birthdays = [];
+
+try {
+    birthdays = JSON.parse(
+        localStorage.getItem(BIRTHDAY_STORAGE_KEY) || "[]"
+    );
+
+    if (!Array.isArray(birthdays)) birthdays = [];
+} catch (error) {
+    birthdays = [];
+}
+
+// 1. NEPAL TIME
+
+function getNepalToday() {
+    const parts = new Intl.DateTimeFormat("en-CA", {
+        timeZone: "Asia/Kathmandu",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit"
+    }).formatToParts(new Date());
+
+    const get = type =>
+        parts.find(part => part.type === type).value;
+
+    return {
+        year: Number(get("year")),
+        month: Number(get("month")),
+        day: Number(get("day"))
+    };
+}
+
+// 2. DATE HELPERS
+
+function dateToNumber(year, month, day) {
+    return Math.floor(
+        Date.UTC(year, month - 1, day) / 86400000
+    );
+}
+
+function getDateFromInput(value) {
+    const parts = value.split("-").map(Number);
+
+    return {
+        year: parts[0],
+        month: parts[1],
+        day: parts[2]
+    };
+}
+
+function formatBirthdayDate(value) {
+    const date = getDateFromInput(value);
+
+    return new Intl.DateTimeFormat("en-US", {
+        day: "numeric",
+        month: "long",
+        year: "numeric",
+        timeZone: "UTC"
+    }).format(
+        new Date(Date.UTC(
+            date.year,
+            date.month - 1,
+            date.day
+        ))
+    );
+}
+
+// 3. SAVE BIRTHDAYS
+
+function saveBirthdays() {
+    localStorage.setItem(
+        BIRTHDAY_STORAGE_KEY,
+        JSON.stringify(birthdays)
+    );
+}
+
+// 4. GET NEXT BIRTHDAY
+
+function getNextBirthday(birthday) {
+    const todayDate = getNepalToday();
+
+    const birthDate = getDateFromInput(birthday.date);
+
+    let year = todayDate.year;
+
+    // February 29 birthday becomes March 1
+    // in years that do not have February 29.
+    let month = birthDate.month;
+    let day = birthDate.day;
+
+    if (
+        month === 2 &&
+        day === 29 &&
+        !(
+            year % 4 === 0 &&
+            (year % 100 !== 0 || year % 400 === 0)
+        )
+    ) {
+        month = 3;
+        day = 1;
+    }
+
+    let nextDate = dateToNumber(year, month, day);
+    const todayNumber = dateToNumber(
+        todayDate.year,
+        todayDate.month,
+        todayDate.day
+    );
+
+    if (nextDate < todayNumber) {
+        year++;
+
+        if (
+            birthDate.month === 2 &&
+            birthDate.day === 29 &&
+            !(
+                year % 4 === 0 &&
+                (year % 100 !== 0 || year % 400 === 0)
+            )
+        ) {
+            month = 3;
+            day = 1;
+        } else {
+            month = birthDate.month;
+            day = birthDate.day;
+        }
+
+        nextDate = dateToNumber(year, month, day);
+    }
+
+    return {
+        daysLeft: nextDate - todayNumber,
+        isToday: nextDate === todayNumber
+    };
+}
+
+// 5. DASHBOARD BIRTHDAY SECTION
+
+function renderBirthdayDashboard() {
+    if (!dashboardPage) return;
+
+    let section = document.getElementById(
+        "birthday-dashboard-section"
+    );
+
+    if (!section) {
+        section = document.createElement("section");
+        section.id = "birthday-dashboard-section";
+        section.className = "birthday-section";
+
+        const welcome = dashboardPage.querySelector(
+            ".welcome-section"
+        );
+
+        if (welcome) {
+            welcome.after(section);
+        } else {
+            dashboardPage.prepend(section);
+        }
+    }
+
+    section.innerHTML = "";
+
+    const heading = document.createElement("h2");
+    heading.textContent = "🎂 Birthday Reminders";
+
+    section.appendChild(heading);
+
+    if (birthdays.length === 0) {
+        const message = document.createElement("p");
+        message.textContent =
+            "No birthdays added yet. Open Settings to add birthdays.";
+
+        section.appendChild(message);
+        return;
+    }
+
+    const todayBirthdays = birthdays.filter(person =>
+        getNextBirthday(person).isToday
+    );
+
+    if (todayBirthdays.length > 0) {
+        todayBirthdays.forEach(person => {
+            const wish = document.createElement("div");
+            wish.className = "birthday-wish";
+
+            const title = document.createElement("h2");
+            title.textContent = `🎉 Happy Birthday, ${person.name}!`;
+
+            const message = document.createElement("p");
+            message.textContent =
+                "May Allah bless you with happiness, success and barakah.";
+
+            const signature = document.createElement("p");
+            signature.className = "guru-signature";
+            signature.textContent = "— BY GURU";
+
+            wish.append(title, message, signature);
+            section.appendChild(wish);
+        });
+
+        return;
+    }
+
+    const sortedBirthdays = [...birthdays].sort((a, b) =>
+        getNextBirthday(a).daysLeft -
+        getNextBirthday(b).daysLeft
+    );
+
+    sortedBirthdays.forEach(person => {
+        const result = getNextBirthday(person);
+
+        const card = document.createElement("div");
+        card.className = "birthday-person";
+
+        const name = document.createElement("h3");
+        name.textContent = person.name;
+
+        const date = document.createElement("p");
+        date.textContent =
+            `Birthday: ${formatBirthdayDate(person.date)}`;
+
+        const countdown = document.createElement("p");
+        countdown.textContent =
+            result.daysLeft === 0
+                ? "Birthday is today!"
+                : `${result.daysLeft} days remaining 🎂`;
+
+        card.append(name, date, countdown);
+        section.appendChild(card);
+    });
+}
+
+// 6. BIRTHDAY MANAGEMENT PAGE
+
+function setupBirthdayTools(toolPage) {
+    pageContent.innerHTML = "";
+
+    if (toolPage === "birthdays") {
+        const container = document.createElement("section");
+        container.id = "birthday-tools";
+
+        container.innerHTML = `
+            <div class="page-box">
+                <h2>🎂 Birthday Manager</h2>
+                <p>Add birthdays of your family and friends.</p>
+
+                <div class="birthday-form">
+                    <label for="birthday-name">Person's Name</label>
+                    <input type="text" id="birthday-name"
+                        placeholder="Enter person's name" maxlength="50">
+
+                    <label for="birthday-date">Date of Birth</label>
+                    <input type="date" id="birthday-date">
+
+                    <button type="button" id="add-birthday">
+                        + Add Birthday
+                    </button>
+                </div>
+
+                <div id="birthday-list" class="birthday-list"></div>
+            </div>
+        `;
+
+        pageContent.appendChild(container);
+
+        renderBirthdayList();
+
+        document.getElementById("add-birthday")
+            .addEventListener("click", addBirthday);
+    }
+
+    if (toolPage === "datecalculator") {
+        const container = document.createElement("section");
+
+        container.innerHTML = `
+            <div class="page-box">
+                <h2>📅 Date Calculator</h2>
+                <p>Select any date to calculate days passed or remaining.</p>
+
+                <div class="birthday-form">
+                    <label for="calculator-date">Select a Date</label>
+                    <input type="date" id="calculator-date">
+
+                    <button type="button" id="calculate-date">
+                        Calculate Days
+                    </button>
+
+                    <h3 id="calculator-result">
+                        Your result will appear here.
+                    </h3>
+                </div>
+            </div>
+        `;
+
+        pageContent.appendChild(container);
+
+        document.getElementById("calculate-date")
+            .addEventListener("click", calculateSelectedDate);
+    }
+}
+
+
+// 7. ADD BIRTHDAY
+
+function addBirthday() {
+    const nameInput = document.getElementById("birthday-name");
+    const dateInput = document.getElementById("birthday-date");
+
+    const name = nameInput.value.trim();
+    const date = dateInput.value;
+
+    if (!name || !date) {
+        alert("Please enter the name and date of birth.");
+        return;
+    }
+
+    const selectedDate = getDateFromInput(date);
+
+    const validDate = new Date(Date.UTC(
+        selectedDate.year,
+        selectedDate.month - 1,
+        selectedDate.day
+    ));
+
+    if (
+        validDate.getUTCFullYear() !== selectedDate.year ||
+        validDate.getUTCMonth() + 1 !== selectedDate.month ||
+        validDate.getUTCDate() !== selectedDate.day
+    ) {
+        alert("Please select a valid date.");
+        return;
+    }
+
+    birthdays.push({
+        id: Date.now().toString() +
+            Math.random().toString(16).slice(2),
+        name,
+        date
+    });
+
+    saveBirthdays();
+
+    nameInput.value = "";
+    dateInput.value = "";
+
+    renderBirthdayList();
+    renderBirthdayDashboard();
+
+    alert("Birthday added successfully!");
+}
+
+// 8. SHOW BIRTHDAY LIST
+
+function renderBirthdayList() {
+    const list = document.getElementById("birthday-list");
+
+    if (!list) return;
+
+    list.innerHTML = "";
+
+    if (birthdays.length === 0) {
+        const message = document.createElement("p");
+        message.textContent = "No birthdays added yet.";
+        list.appendChild(message);
+        return;
+    }
+
+    birthdays.forEach(person => {
+        const card = document.createElement("div");
+        card.className = "birthday-person";
+
+        const name = document.createElement("h3");
+        name.textContent = person.name;
+
+        const date = document.createElement("p");
+        date.textContent =
+            `Date of Birth: ${formatBirthdayDate(person.date)}`;
+
+        const countdown = document.createElement("p");
+        const result = getNextBirthday(person);
+
+        countdown.textContent = result.isToday
+            ? "🎉 Birthday is today!"
+            : `${result.daysLeft} days remaining`;
+
+        const actions = document.createElement("div");
+        actions.className = "birthday-actions";
+
+        const editButton = document.createElement("button");
+        editButton.textContent = "Edit";
+
+        editButton.addEventListener("click", () => {
+            editBirthday(person.id);
+        });
+
+        const deleteButton = document.createElement("button");
+        deleteButton.textContent = "Delete";
+
+        deleteButton.addEventListener("click", () => {
+            deleteBirthday(person.id);
+        });
+
+        actions.append(editButton, deleteButton);
+
+        card.append(name, date, countdown, actions);
+        list.appendChild(card);
+    });
+}
+
+// 9. EDIT BIRTHDAY
+
+function editBirthday(id) {
+    const person = birthdays.find(item => item.id === id);
+
+    if (!person) return;
+
+    const newName = prompt(
+        "Enter the person's name:",
+        person.name
+    );
+
+    if (newName === null) return;
+
+    const newDate = prompt(
+        "Enter date of birth (YYYY-MM-DD):",
+        person.date
+    );
+
+    if (newDate === null) return;
+
+    const datePattern = /^\d{4}-\d{2}-\d{2}$/;
+
+    if (!datePattern.test(newDate)) {
+        alert("Please enter the date in YYYY-MM-DD format.");
+        return;
+    }
+
+    const parsed = getDateFromInput(newDate);
+
+    const check = new Date(Date.UTC(
+        parsed.year,
+        parsed.month - 1,
+        parsed.day
+    ));
+
+    if (
+        check.getUTCFullYear() !== parsed.year ||
+        check.getUTCMonth() + 1 !== parsed.month ||
+        check.getUTCDate() !== parsed.day ||
+        !newName.trim()
+    ) {
+        alert("Please enter valid details.");
+        return;
+    }
+
+    person.name = newName.trim();
+    person.date = newDate;
+
+    saveBirthdays();
+    renderBirthdayList();
+    renderBirthdayDashboard();
+}
+
+// 10. DELETE BIRTHDAY
+
+function deleteBirthday(id) {
+    const confirmed = confirm(
+        "Are you sure you want to delete this birthday?"
+    );
+
+    if (!confirmed) return;
+
+    birthdays = birthdays.filter(
+        person => person.id !== id
+    );
+
+    saveBirthdays();
+    renderBirthdayList();
+    renderBirthdayDashboard();
+}
+
+// 11. DATE CALCULATOR
+
+function calculateSelectedDate() {
+    const input = document.getElementById("calculator-date");
+    const result = document.getElementById("calculator-result");
+
+    if (!input.value) {
+        result.textContent = "Please select a date first.";
+        return;
+    }
+
+    const selected = getDateFromInput(input.value);
+    const todayDate = getNepalToday();
+
+    const selectedNumber = dateToNumber(
+        selected.year,
+        selected.month,
+        selected.day
+    );
+
+    const todayNumber = dateToNumber(
+        todayDate.year,
+        todayDate.month,
+        todayDate.day
+    );
+
+    const difference = selectedNumber - todayNumber;
+
+    if (difference > 0) {
+        result.textContent =
+            `${difference} days remaining until this date.`;
+    } else if (difference < 0) {
+        result.textContent =
+            `${Math.abs(difference)} days have passed since this date.`;
+    } else {
+        result.textContent = "Aaj hi! Today is the selected date. 🎉";
+    }
+}
+
+// 12. INITIAL DASHBOARD UPDATE
+
+renderBirthdayDashboard();
 showPage("dashboard");
+// =====================================
+// ROMAN HINDI TRANSLATION SYSTEM
+// BY GURU
+// =====================================
+
+const romanHindiTranslations = {
+    "Dashboard": "Dashboard",
+    "Your daily Islamic companion": "Aapka rozana Islamic saathi",
+    "Islamic Calendar": "Islami Calendar",
+    "Explore Gregorian and Hijri dates": "Gregorian aur Hijri tareekhein dekhein",
+    "Islamic Events": "Islami Events",
+    "Important events in the Islamic calendar": "Islamic calendar ke aham events",
+    "Reminders": "Reminders",
+    "Manage your personal reminders": "Apni personal reminders manage karein",
+    "Birthday Reminder": "Janamdin Reminder",
+    "Manage birthdays of family and friends": "Family aur doston ke janamdin manage karein",
+    "Date Calculator": "Tareekh Calculator",
+    "Calculate days between today and any date": "Aaj aur kisi bhi tareekh ke beech din ginein",
+    "Favourites": "Pasandeeda",
+    "Your saved Islamic events": "Aapke save kiye hue Islamic events",
+    "Language": "Bhasa",
+    "Choose your preferred language": "Apni pasand ki Bhasa chunein",
+    "Appearance": "Dikhawat",
+    "Customize your calendar theme": "Calendar ki theme badlein",
+    "Settings": "Settings",
+    "Application information and preferences": "Application ki jaankari aur preferences",
+
+    "All Islamic Events": "Tamam Islamic Events",
+    "Explore important dates and occasions in the Hijri calendar.": "Hijri calendar ki aham tareekhein aur mauke dekhein.",
+    "View Details": "Details Dekhein",
+    "Hijri Date:": "Hijri Tareekh:",
+    "Favourite": "Pasandeeda",
+    "★ Favourite": "★ Pasandeeda",
+    "☆ Favourite": "☆ Pasandeeda",
+    "← Back to Events": "← Events par Wapas",
+    "Importance": "Ahmiyat",
+    "Good Deeds": "Nek Kaam",
+    "★ Remove from Favourites": "★ Pasandeeda se Hatayein",
+    "☆ Add to Favourites": "☆ Pasandeeda mein Jodein",
+    "Your Favourite Events": "Aapke Pasandeeda Events",
+    "You have not added any favourite events yet.": "Aapne abhi tak koi event pasandeeda mein nahi joda hai.",
+
+    "Monthly Calendar": "Mahine ka Calendar",
+    "← Previous": "← Pichhla",
+    "Next →": "Agla →",
+    "Today": "Aaj",
+    "Date Information": "Tareekh ki Jaankari",
+    "Select a date to see its information.": "Jaankari dekhne ke liye tareekh chunein.",
+    "Selected Date Information": "Chuni Hui Tareekh ki Jaankari",
+    "Gregorian Date:": "Gregorian Tareekh:",
+    "Day:": "Din:",
+    "Hijri Date:": "Hijri Tareekh:",
+    "☪ Islamic Event": "☪ Islamic Event",
+    "No event from the current event list matches this date.": "Is tareekh par event list mein koi event nahi hai.",
+    "Sun": "Ravi",
+    "Mon": "Som",
+    "Tue": "Mangal",
+    "Wed": "Budh",
+    "Thu": "Guru",
+    "Fri": "Shukr",
+    "Sat": "Shani",
+
+    "My Reminders": "Meri Reminders",
+    "Add and manage your personal reminders.": "Apni personal reminders jodein aur manage karein.",
+    "Reminder Title": "Reminder ka Naam",
+    "Enter reminder title": "Reminder ka naam likhein",
+    "Reminder Date": "Reminder ki Tareekh",
+    "Add Reminder": "Reminder Jodein",
+    "No reminders added yet.": "Abhi tak koi reminder nahi joda gaya.",
+    "Date:": "Tareekh:",
+    "Delete": "Delete Karein",
+    "Please enter both reminder title and date.": "Reminder ka naam aur tareekh dono likhein.",
+
+    "Language Settings": "Zubaan ki Settings",
+    "Choose your preferred application language.": "Application ke liye apni pasand ki zubaan chunein.",
+    "English": "English",
+    "Hindi": "Roman Hindi",
+    "Arabic": "Arabic",
+    "Save Language": "Bhasa Save Karein",
+    "Language preference saved.": "Bhasa ki setting save ho gayi.",
+    "Roman Hindi language save ho gayi!": "Roman Hindi bhasa save ho gayi!",
+
+    "Appearance Settings": "Dikhawat ki Settings",
+    "Choose how your Islamic Calendar looks.": "Apne Islamic Calendar ki dikhawat chunein.",
+    "☀ Light Mode": "☀ Light Mode",
+    "☾ Dark Mode": "☾ Dark Mode",
+
+    "Application Settings": "Application ki Settings",
+    "Version 1.0": "Version 1.0",
+    "A personal calendar for Hijri dates, Islamic events and reminders.": "Hijri tareekhon, Islamic events aur reminders ke liye personal calendar.",
+    "Calendar Information": "Calendar ki Jaankari",
+    "This application uses the Umm al-Qura Hijri calendar provided by your browser.": "Yeh application browser ke Umm al-Qura Hijri calendar ka istemal karti hai.",
+    "Hijri dates may differ according to local moon sighting.": "Hijri tareekhein local chand dekhne ke mutabiq alag ho sakti hain.",
+    "Technology": "Technology",
+    "HTML, CSS, JavaScript and Local Storage.": "HTML, CSS, JavaScript aur Local Storage.",
+    "Created By": "Banaya Gaya",
+
+    "🎂 Birthday Reminders": "🎂 Janamdin ki Yaad-dihani",
+    "No birthdays added yet. Open Settings to add birthdays.": "Abhi koi janamdin nahi joda gaya. Janamdin jodne ke liye Birthday Reminder kholein.",
+    "Birthday Manager": "Janamdin Manager",
+    "Add birthdays of your family and friends.": "Apne family aur doston ke janamdin jodein.",
+    "Person's Name": "Naam",
+    "Enter person's name": "Naam likhein",
+    "Date of Birth": "Paidaish ki Tareekh",
+    "+ Add Birthday": "+ Janamdin Jodein",
+    "No birthdays added yet.": "Abhi tak koi janamdin nahi joda gaya.",
+    "Edit": "Badlein",
+    "Please enter the name and date of birth.": "Naam aur paidaish ki tareekh likhein.",
+    "Please select a valid date.": "Sahi tareekh chunein.",
+    "Birthday added successfully!": "Janamdin kamyabi se jod diya gaya!",
+    "Enter the person's name:": "Is shakhs ka naam likhein:",
+    "Enter date of birth (YYYY-MM-DD):": "Paidaish ki tareekh likhein (YYYY-MM-DD):",
+    "Please enter the date in YYYY-MM-DD format.": "Tareekh YYYY-MM-DD format mein likhein.",
+    "Please enter valid details.": "Sahi jaankari likhein.",
+    "Are you sure you want to delete this birthday?": "Kya aap waqai yeh janamdin delete karna chahte hain?",
+    "🎉 Birthday is today!": "🎉 Aaj janamdin hai!",
+    "Your result will appear here.": "Aapka result yahan dikhega.",
+
+    "Select any date to calculate days passed or remaining.": "Guzre hue ya baaki din jaanne ke liye koi bhi tareekh chunein.",
+    "Select a Date": "Tareekh Chunein",
+    "Calculate Days": "Din Ginein",
+    "Please select a date first.": "Pehle koi tareekh chunein.",
+    "Aaj hi! Today is the selected date. 🎉": "Aaj hi! Chuni hui tareekh aaj ki hai. 🎉",
+
+    "May Allah bless you with happiness, success and barakah.": "Allah aapko khushiyan, kamyabi aur barkat ata farmaye.",
+    "— BY GURU": "— GURU KI TARAF SE",
+    "Unavailable": "Maujood Nahi",
+    "Hijri date not supported": "Hijri tareekh support nahi karti"
+};
+
+const englishToRomanHindi = Object.fromEntries(
+    Object.entries(romanHindiTranslations).map(
+        ([english, hindi]) => [hindi, english]
+    )
+);
+
+function translateText(value, language) {
+    const trimmed = value.trim();
+
+    if (!trimmed) return value;
+
+    let translated = trimmed;
+
+    if (language === "hi") {
+        translated = romanHindiTranslations[trimmed] || trimmed;
+
+        // Dynamic birthday greetings
+        translated = translated.replace(
+            /^🎉 Happy Birthday, (.+)!$/,
+            "🎉 Janamdin Mubarak, $1!"
+        );
+
+        // Dynamic birthday countdown
+        translated = translated.replace(
+            /^(\d+) days remaining 🎂$/,
+            "$1 din baaki hain 🎂"
+        );
+
+        translated = translated.replace(
+            /^(\d+) days remaining$/,
+            "$1 din baaki hain"
+        );
+
+        translated = translated.replace(
+            /^(\d+) days have passed since this date\\.$/,
+            "Is tareekh ko guzre $1 din ho gaye."
+        );
+
+        translated = translated.replace(
+            /^(\d+) days remaining until this date\\.$/,
+            "Is tareekh tak $1 din baaki hain."
+        );
+
+        translated = translated.replace(
+            /^Birthday: (.+)$/,
+            "Janamdin: $1"
+        );
+
+        translated = translated.replace(
+            /^Date of Birth: (.+)$/,
+            "Paidaish ki Tareekh: $1"
+        );
+
+        translated = translated.replace(
+            /^Hijri Year (.+)$/,
+            "Hijri Saal $1"
+        );
+    }
+
+    if (language === "en") {
+        translated = englishToRomanHindi[trimmed] || trimmed;
+
+        translated = translated.replace(
+            /^🎉 Janamdin Mubarak, (.+)!$/,
+            "🎉 Happy Birthday, $1!"
+        );
+
+        translated = translated.replace(
+            /^(\d+) din baaki hain 🎂$/,
+            "$1 days remaining 🎂"
+        );
+
+        translated = translated.replace(
+            /^(\d+) din baaki hain$/,
+            "$1 days remaining"
+        );
+
+        translated = translated.replace(
+            /^Is tareekh ko guzre (\d+) din ho gaye\\.$/,
+            "$1 days have passed since this date."
+        );
+
+        translated = translated.replace(
+            /^Is tareekh tak (\d+) din baaki hain\\.$/,
+            "$1 days remaining until this date."
+        );
+
+        translated = translated.replace(
+            /^Janamdin: (.+)$/,
+            "Birthday: $1"
+        );
+
+        translated = translated.replace(
+            /^Paidaish ki Tareekh: (.+)$/,
+            "Date of Birth: $1"
+        );
+
+        translated = translated.replace(
+            /^Hijri Saal (.+)$/,
+            "Hijri Year $1"
+        );
+    }
+
+    return value.replace(trimmed, translated);
+}
+
+function applyLanguage() {
+    const language = localStorage.getItem("guru-language") || "en";
+
+    // Arabic translation abhi add nahi ki gayi hai.
+    // Arabic select karne par English text hi rahega.
+    const activeLanguage = language === "hi" ? "hi" : "en";
+
+    const walker = document.createTreeWalker(
+        document.body,
+        NodeFilter.SHOW_TEXT
+    );
+
+    let node;
+
+    while (node = walker.nextNode()) {
+        const parent = node.parentElement;
+
+        if (!parent) continue;
+
+        if (
+            ["SCRIPT", "STYLE", "NOSCRIPT"].includes(parent.tagName)
+        ) {
+            continue;
+        }
+
+       const originalText = node.textContent;
+
+const translatedText = translateText(
+    originalText,
+    activeLanguage
+);
+
+if (translatedText !== originalText) {
+    node.textContent = translatedText;
+}
+    }
+
+    // Input placeholders aur tooltips translate karein
+    document.querySelectorAll(
+        "input, button, select, textarea, [title]"
+    ).forEach(element => {
+        ["placeholder", "title"].forEach(attribute => {
+            if (element.hasAttribute(attribute)) {
+                element.setAttribute(
+                    attribute,
+                    translateText(
+                        element.getAttribute(attribute),
+                        activeLanguage
+                    )
+                );
+            }
+        });
+    });
+}
+
+// Page load hone par saved language apply karein
+applyLanguage();
+
+// Naye dynamically created content ko bhi translate karein
+const languageObserver = new MutationObserver(() => {
+    applyLanguage();
+});
+
+languageObserver.observe(document.body, {
+    childList: true,
+    subtree: true,
+    characterData: true
+});
