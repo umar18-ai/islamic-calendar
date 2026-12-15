@@ -1058,3 +1058,175 @@ body.dark-mode .birthday-person {
     background: #172536;
     border-color: #29394A;
 }
+
+/* =====================================
+   NAMAZ GUIDE — BY GURU
+===================================== */
+
+.namaz-guide {
+    width: 100%;
+}
+
+.namaz-hero {
+    background: linear-gradient(120deg, #055B43, #087F5B, #0D9870);
+    color: white;
+    padding: 30px;
+    border-radius: 16px;
+    margin-bottom: 25px;
+}
+
+.namaz-hero h2 {
+    color: #F1D58D;
+    font-size: 26px;
+    margin-bottom: 12px;
+}
+
+.namaz-hero p {
+    color: #E5F3ED;
+    line-height: 1.7;
+}
+
+.namaz-categories {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin-top: 20px;
+}
+
+.namaz-category {
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px;
+    transition: 0.25s;
+}
+
+.namaz-category:hover {
+    transform: translateY(-4px);
+    border-color: var(--gold);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+}
+
+.namaz-category h3 {
+    color: var(--emerald);
+    font-size: 17px;
+    margin-bottom: 12px;
+}
+
+.namaz-category p {
+    font-size: 13px;
+    line-height: 1.7;
+    margin-bottom: 18px;
+}
+
+.namaz-category button {
+    background: var(--emerald);
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-size: 12px;
+}
+
+.namaz-category button:hover {
+    background: var(--emerald-dark);
+}
+
+.dark-mode .namaz-category {
+    background: #101C2C;
+    border-color: #29384A;
+}
+
+.dark-mode .namaz-category h3 {
+    color: #65D6A8;
+}
+
+@media (max-width: 900px) {
+    .namaz-categories {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 550px) {
+    .namaz-categories {
+        grid-template-columns: 1fr;
+    }
+
+    .namaz-hero {
+        padding: 22px;
+    }
+
+    .namaz-hero h2 {
+        font-size: 22px;
+    }
+}
+
+/* =====================================
+   PRAYER DETAILS DESIGN
+===================================== */
+
+.namaz-language-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.namaz-language-buttons button {
+    background: var(--emerald);
+    color: white;
+    border: none;
+    padding: 11px 17px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.namaz-language-buttons button:hover {
+    background: var(--emerald-dark);
+}
+
+.prayer-step {
+    padding: 18px;
+    margin-top: 15px;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--gold);
+    border-radius: 10px;
+    background: var(--background);
+}
+
+.prayer-step h3 {
+    color: var(--emerald);
+    margin-bottom: 10px;
+    font-size: 16px;
+}
+
+.prayer-step p {
+    line-height: 1.8;
+    color: var(--text);
+}
+
+[dir="rtl"] .prayer-step {
+    border-left: 1px solid var(--border);
+    border-right: 4px solid var(--gold);
+}
+
+[dir="rtl"] .prayer-step h3,
+[dir="rtl"] .prayer-step p {
+    text-align: right;
+}
+
+.dark-mode .prayer-step {
+    background: #172436;
+    border-color: #35465C;
+    border-left-color: var(--gold);
+}
+
+@media (max-width: 550px) {
+    .namaz-language-buttons button {
+        flex: 1 1 40%;
+    }
+
+    .prayer-step {
+        padding: 14px;
+    }
+}

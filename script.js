@@ -289,6 +289,10 @@ const pageInformation = {
         title: "Reminders",
         subtitle: "Manage your personal reminders"
     },
+    namazguide: {
+    title: "Namaz Guide",
+    subtitle: "Learn Namaz and Islamic practices"
+},
     birthdays: {
         title: "Birthday Reminder",
         subtitle: "Manage birthdays of family and friends"
@@ -354,6 +358,10 @@ function showPage(pageName) {
 
         case "reminders":
             renderReminders();
+            break;
+
+        case "namazguide":
+            renderNamazGuide();
             break;
 
         case "favourites":
@@ -957,6 +965,9 @@ function renderAppearance() {
 function renderSettings() {
     pageContent.innerHTML = `
         <h2>Application Settings</h2>
+        <button onclick="showPrayerRecitations()">
+    📖 Learn Namaz Recitations
+      </button>
 
         <div class="page-box">
             <h3>Islamic Calendar — By GURU</h3>
@@ -1848,3 +1859,1116 @@ languageObserver.observe(document.body, {
     subtree: true,
     characterData: true
 });
+
+/* =====================================
+   NAMAZ GUIDE — BY GURU
+   Hanafi learning guide
+===================================== */
+
+// 1. NAMAZ GUIDE MAIN PAGE
+
+function renderNamazGuide() {
+    const content = document.getElementById("page-content");
+
+    content.innerHTML = `
+        <div class="namaz-guide">
+            <div class="namaz-hero">
+                <h2>🕌 Namaz Guide</h2>
+                <p>Learn Namaz step by step according to Hanafi Fiqh.</p>
+            </div>
+
+            <div class="namaz-categories">
+
+                <div class="namaz-category">
+                    <h3>🕋 Five Daily Namaz</h3>
+                    <p>Fajr, Zuhr, Asr, Maghrib and Isha.</p>
+                    <button onclick="showNamazCategory('daily')">Explore Namaz</button>
+                </div>
+
+                <div class="namaz-category">
+                    <h3>🤲 Wuzu & Ghusl</h3>
+                    <p>Learn the steps of purification.</p>
+                    <button onclick="showNamazCategory('purification')">Learn More</button>
+                </div>
+
+                <div class="namaz-category">
+                    <h3>📿 Duas & Azkar</h3>
+                    <p>Daily duas and Islamic remembrance.</p>
+                    <button onclick="showNamazCategory('duas')">Explore Duas</button>
+                </div>
+
+                <div class="namaz-category">
+                    <h3>💚 Durood Sharif</h3>
+                    <p>Different forms of Durood.</p>
+                    <button onclick="showNamazCategory('durood')">Read Durood</button>
+                </div>
+
+                <div class="namaz-category">
+                    <h3>🌙 Istighfar & Tauba</h3>
+                    <p>Learn about seeking forgiveness.</p>
+                    <button onclick="showNamazCategory('istighfar')">Explore</button>
+                </div>
+
+                <div class="namaz-category">
+                    <h3>📖 Quranic Duas</h3>
+                    <p>Important supplications from the Quran.</p>
+                    <button onclick="showNamazCategory('quran')">Read Duas</button>
+                </div>
+
+                <div class="namaz-category">
+                    <h3>✨ Tasbeeh & Zikr</h3>
+                    <p>Learn daily Tasbeeh and Zikr.</p>
+                    <button onclick="showNamazCategory('zikr')">Explore</button>
+                </div>
+
+                <div class="namaz-category">
+                    <h3>99 Names of Allah</h3>
+                    <p>Learn the beautiful names of Allah.</p>
+                    <button onclick="showNamazCategory('names')">Explore Names</button>
+                </div>
+
+                <div class="namaz-category">
+                    <h3>☀️ Islamic Daily Routine</h3>
+                    <p>Build a daily routine with Islamic practices.</p>
+                    <button onclick="showNamazCategory('routine')">View Routine</button>
+                </div>
+
+                <div class="namaz-category">
+                    <h3>📖 Namaz Recitations</h3>
+                    <p>Learn Sana, Taawwudh, Tasmiyah and Surah Fatiha.</p>
+                    <button onclick="showPrayerRecitations()">Learn Recitations</button>
+                </div>
+
+            </div>
+        </div>
+    `;
+}
+
+
+// 2. FIVE DAILY NAMAZ DATA
+
+const prayerDetails = {
+    fajr: {
+        name: "Fajr",
+        rakats: "2 Sunnah Muakkadah + 2 Farz"
+    },
+
+    zuhr: {
+        name: "Zuhr",
+        rakats: "4 Sunnah Muakkadah + 4 Farz + 2 Sunnah Muakkadah + 2 Nafl"
+    },
+
+    asr: {
+        name: "Asr",
+        rakats: "4 Sunnah Ghair Muakkadah + 4 Farz"
+    },
+
+    maghrib: {
+        name: "Maghrib",
+        rakats: "3 Farz + 2 Sunnah Muakkadah"
+    },
+
+    isha: {
+        name: "Isha",
+        rakats: "4 Sunnah Ghair Muakkadah + 4 Farz + 2 Sunnah Muakkadah + 2 Nafl + 3 Witr Wajib + 2 Nafl"
+    }
+};
+
+let selectedPrayer = "fajr";
+let selectedPrayerLanguage = "en";
+
+
+// 3. NAMAZ LANGUAGE DATA
+
+const prayerLanguages = {
+    en: {
+        title: "How to Perform Namaz",
+        niyat: "Intention (Niyyah)",
+        niyatText: "Make the intention in your heart for the prayer you are performing.",
+        takbeer: "Takbeer-e-Tahrima",
+        takbeerText: "Say Allahu Akbar to begin the prayer.",
+        qiyam: "Qiyam",
+        qiyamText: "Stand and recite Sana, Taawwudh, Tasmiyah, Surah Fatiha and another Surah.",
+        ruku: "Ruku",
+        rukuText: "Bow and recite Subhana Rabbiyal Azeem.",
+        qaumah: "Qaumah",
+        qaumahText: "Stand straight after Ruku.",
+        sajdah: "Sajdah",
+        sajdahText: "Perform two prostrations and recite Subhana Rabbiyal A'la.",
+        qaadah: "Qa'dah and Salam",
+        qaadahText: "In the final sitting, recite Attahiyyat, Durood and Dua, then perform Salam."
+    },
+
+    hi: {
+        title: "Namaz Padhne Ka Tarika",
+        niyat: "Niyat",
+        niyatText: "Dil mein jis namaz ko padhna hai uski niyat karein.",
+        takbeer: "Takbeer-e-Tahrima",
+        takbeerText: "Allahu Akbar kehkar namaz shuru karein.",
+        qiyam: "Qiyam",
+        qiyamText: "Khade hokar Sana, Taawwudh, Tasmiyah, Surah Fatiha aur ek doosri Surah padhein.",
+        ruku: "Ruku",
+        rukuText: "Ruku karein aur Subhana Rabbiyal Azeem padhein.",
+        qaumah: "Qaumah",
+        qaumahText: "Ruku se seedhe khade ho jayein.",
+        sajdah: "Sajdah",
+        sajdahText: "Do Sajdah karein aur Subhana Rabbiyal A'la padhein.",
+        qaadah: "Qa'dah aur Salam",
+        qaadahText: "Aakhri baithak mein Attahiyyat, Durood aur Dua padhein, phir Salam pherein."
+    },
+
+    ur: {
+        title: "نماز پڑھنے کا طریقہ",
+        niyat: "نیت",
+        niyatText: "دل میں نماز ادا کرنے کی نیت کریں۔",
+        takbeer: "تکبیر تحریمہ",
+        takbeerText: "اللہ اکبر کہہ کر نماز شروع کریں۔",
+        qiyam: "قیام",
+        qiyamText: "کھڑے ہو کر ثنا، تعوذ، تسمیہ، سورۃ فاتحہ اور دوسری سورت پڑھیں۔",
+        ruku: "رکوع",
+        rukuText: "رکوع کریں اور سبحان ربی العظیم پڑھیں۔",
+        qaumah: "قومہ",
+        qaumahText: "رکوع سے سیدھے کھڑے ہو جائیں۔",
+        sajdah: "سجدہ",
+        sajdahText: "دو سجدے کریں اور سبحان ربی الاعلیٰ پڑھیں۔",
+        qaadah: "قعدہ اور سلام",
+        qaadahText: "آخری قعدے میں التحیات، درود اور دعا پڑھیں، پھر سلام پھیریں۔"
+    },
+
+    ar: {
+        title: "كيفية أداء الصلاة",
+        niyat: "النية",
+        niyatText: "انوِ الصلاة بقلبك.",
+        takbeer: "تكبيرة الإحرام",
+        takbeerText: "ابدأ الصلاة بقول الله أكبر.",
+        qiyam: "القيام",
+        qiyamText: "اقرأ الثناء والتعوذ والتسمية وسورة الفاتحة وسورة أخرى.",
+        ruku: "الركوع",
+        rukuText: "اركع وقل سبحان ربي العظيم.",
+        qaumah: "القومة",
+        qaumahText: "اعتدل قائماً بعد الركوع.",
+        sajdah: "السجود",
+        sajdahText: "اسجد سجدتين وقل سبحان ربي الأعلى.",
+        qaadah: "القعدة والسلام",
+        qaadahText: "اقرأ التحيات والصلاة الإبراهيمية والدعاء ثم سلّم."
+    }
+};
+
+
+// 4. NIYAT AND TAKBEER DETAILS
+
+const prayerBasics = {
+    niyat: {
+        title: {
+            en: "Intention (Niyyah)",
+            hi: "Niyat",
+            ur: "نیت",
+            ar: "النية"
+        },
+
+        arabic: "النِّيَّةُ مَحَلُّهَا الْقَلْبُ",
+        roman: "Niyat dil ka irada hai.",
+
+        meaning: {
+            en: "Intention is in the heart.",
+            hi: "Niyat dil ka irada hota hai.",
+            ur: "نیت دل کا ارادہ ہے۔"
+        },
+
+        note: {
+            en: "No fixed Arabic sentence is obligatory for Niyyah. Make the intention in your heart.",
+            hi: "Niyat ke liye koi khaas Arabic jumla zaroori nahi. Dil mein namaz ka irada karein.",
+            ur: "نیت کے لیے کوئی خاص عربی جملہ ضروری نہیں۔ دل میں نماز کا ارادہ کریں۔",
+            ar: "النية تكون في القلب ولا يلزم لها لفظ معين."
+        }
+    },
+
+    takbeer: {
+        title: {
+            en: "Takbeer-e-Tahrima",
+            hi: "Takbeer-e-Tahrima",
+            ur: "تکبیر تحریمہ",
+            ar: "تكبيرة الإحرام"
+        },
+
+        arabic: "اللَّهُ أَكْبَرُ",
+        roman: "Allahu Akbar",
+
+        meaning: {
+            en: "Allah is the Greatest.",
+            hi: "Allah sabse bada hai.",
+            ur: "اللہ سب سے بڑا ہے۔"
+        },
+
+        note: {
+            en: "Say Allahu Akbar to begin the prayer.",
+            hi: "Allahu Akbar kehkar namaz shuru karein.",
+            ur: "اللہ اکبر کہہ کر نماز شروع کریں۔",
+            ar: "ابدأ الصلاة بقول الله أكبر."
+        }
+    }
+};
+
+
+// 5. NAMAZ GUIDE — ALL OTHER CATEGORIES
+
+const islamicGuideData = {
+
+    purification: {
+        title: "🤲 Wuzu & Ghusl",
+        intro: "Paaki aur taharat ke zaroori tareeqe.",
+        sections: [
+            {
+                title: "Wuzu ka Tarika",
+                items: [
+                    "Dil mein wuzu ki niyat karein.",
+                    "Bismillah padhein.",
+                    "Dono haath kalai tak teen baar dhoyein.",
+                    "Teen baar kulli karein.",
+                    "Naak mein paani daal kar saaf karein.",
+                    "Chehra teen baar dhoyein.",
+                    "Dono haath kohniyon samet teen baar dhoyein.",
+                    "Geelay haath se sar ka masah karein.",
+                    "Kaanon ka masah karein.",
+                    "Dono paon takhnon samet teen baar dhoyein."
+                ]
+            },
+            {
+                title: "Wuzu ke Farz (Hanafi)",
+                items: [
+                    "Poora chehra ek baar dhona.",
+                    "Dono haath kohniyon samet ek baar dhona.",
+                    "Sar ke chauthai hisse ka masah karna.",
+                    "Dono paon takhnon samet ek baar dhona."
+                ]
+            },
+            {
+                title: "Wuzu ke Baad ki Dua",
+                arabic: "أَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ",
+                roman: "Ash-hadu alla ilaha illallahu wahdahu la shareeka lahu wa ash-hadu anna Muhammadan abduhu wa rasooluhu.",
+                meaning: "Main gawahi deta hoon ke Allah ke siwa koi mabood nahi, Woh akela hai, uska koi shareek nahi. Aur Muhammad ﷺ Allah ke bande aur Rasool hain."
+            },
+            {
+                title: "Ghusl ka Tarika (Hanafi)",
+                items: [
+                    "Dil mein paaki hasil karne ki niyat karein.",
+                    "Dono haath dhoyein.",
+                    "Jism par lagi hui napaaki saaf karein.",
+                    "Namaz ke wuzu ki tarah wuzu karein.",
+                    "Poore badan par paani bahayein.",
+                    "Sar aur baalon ki jaron tak paani pahunchayein.",
+                    "Pehle daayein aur phir baayein taraf paani bahayein.",
+                    "Yaqeen karein ke badan ka koi hissa sookha na rahe."
+                ]
+            },
+            {
+                title: "Ghusl ke 3 Farz (Hanafi)",
+                items: [
+                    "Munh mein paani pahunchana aur kulli karna.",
+                    "Naak ke andar naram hissa tak paani pahunchana.",
+                    "Poore badan par paani bahana."
+                ]
+            }
+        ]
+    },
+
+    duas: {
+        title: "📿 Duas & Azkar",
+        intro: "Rozmarra zindagi ki kuch zaroori Duas.",
+        sections: [
+            {
+                title: "Subah Uthne ki Dua",
+                arabic: "الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ",
+                roman: "Alhamdu lillahil-ladhi ahyana ba'da ma amatana wa ilayhin-nushoor.",
+                meaning: "Tamam tareef Allah ke liye hai jisne humein maut jaisi neend ke baad zindagi di aur usi ki taraf lautna hai.",
+                reference: "Sahih al-Bukhari 6312"
+            },
+            {
+                title: "Sone ki Dua",
+                arabic: "بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا",
+                roman: "Bismika Allahumma amootu wa ahya.",
+                meaning: "Aye Allah! Tere naam ke saath main sota hoon aur jaagta hoon.",
+                reference: "Sahih al-Bukhari 6324"
+            },
+            {
+                title: "Khana Shuru Karne ki Dua",
+                arabic: "بِسْمِ اللَّهِ",
+                roman: "Bismillah.",
+                meaning: "Allah ke naam se.",
+                reference: "Sahih al-Bukhari 5376"
+            },
+            {
+                title: "Khana Khatam Karne ki Dua",
+                arabic: "الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنِي هَذَا وَرَزَقَنِيهِ مِنْ غَيْرِ حَوْلٍ مِنِّي وَلَا قُوَّةٍ",
+                roman: "Alhamdu lillahil-ladhi at'amani hadha wa razaqanihi min ghayri hawlin minni wa la quwwah.",
+                meaning: "Tamam tareef Allah ke liye hai jisne mujhe ye khana diya aur meri kisi taqat ke baghair mujhe rizq ata kiya.",
+                reference: "Jami at-Tirmidhi 3458"
+            },
+            {
+                title: "Ghar se Nikalne ki Dua",
+                arabic: "بِسْمِ اللَّهِ تَوَكَّلْتُ عَلَى اللَّهِ وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ",
+                roman: "Bismillahi tawakkaltu alallah wa la hawla wa la quwwata illa billah.",
+                meaning: "Allah ke naam se, maine Allah par bharosa kiya. Allah ke siwa na koi taqat hai aur na quwwat.",
+                reference: "Sunan Abi Dawud 5095"
+            },
+            {
+                title: "Masjid Mein Dakhil Hone ki Dua",
+                arabic: "اللَّهُمَّ افْتَحْ لِي أَبْوَابَ رَحْمَتِكَ",
+                roman: "Allahummaftah li abwaba rahmatik.",
+                meaning: "Aye Allah! Mere liye apni rehmat ke darwaze khol de.",
+                reference: "Sahih Muslim 713"
+            },
+            {
+                title: "Masjid se Nikalne ki Dua",
+                arabic: "اللَّهُمَّ إِنِّي أَسْأَلُكَ مِنْ فَضْلِكَ",
+                roman: "Allahumma inni as'aluka min fadlik.",
+                meaning: "Aye Allah! Main Tujhse Tera fazl maangta hoon.",
+                reference: "Sahih Muslim 713"
+            },
+            {
+                title: "Chheenk Aane par",
+                arabic: "الْحَمْدُ لِلَّهِ",
+                roman: "Alhamdulillah.",
+                meaning: "Sab tareef Allah ke liye hai.",
+                reference: "Sahih al-Bukhari 6224"
+            }
+        ]
+    },
+
+    durood: {
+        title: "💚 Durood Sharif",
+        intro: "Nabi Muhammad ﷺ par durood bhejne ke mashhoor alfaaz.",
+        sections: [
+            {
+                title: "Durood-e-Ibrahimi",
+                arabic: "اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ كَمَا صَلَّيْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ إِنَّكَ حَمِيدٌ مَجِيدٌ اللَّهُمَّ بَارِكْ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ كَمَا بَارَكْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ إِنَّكَ حَمِيدٌ مَجِيدٌ",
+                roman: "Allahumma salli ala Muhammadin wa ala aali Muhammad, kama sallayta ala Ibrahima wa ala aali Ibrahim, innaka Hameedum Majeed. Allahumma barik ala Muhammadin wa ala aali Muhammad, kama barakta ala Ibrahima wa ala aali Ibrahim, innaka Hameedum Majeed.",
+                meaning: "Aye Allah! Muhammad ﷺ aur unki aal par rehmat nazil farma, jaise Tune Ibrahim aur unki aal par rehmat nazil farmayi. Beshak Tu tareef ke laiq aur buzurgi wala hai.",
+                reference: "Sahih al-Bukhari 3370"
+            },
+            {
+                title: "Mukhtasar Durood",
+                arabic: "صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ",
+                roman: "Sallallahu alayhi wa sallam.",
+                meaning: "Allah un par rehmat aur salam nazil farmaye."
+            }
+        ]
+    },
+
+    istighfar: {
+        title: "🌙 Istighfar & Tauba",
+        intro: "Allah se maghfirat maangne aur tauba karne ki Duas.",
+        sections: [
+            {
+                title: "Astaghfirullah",
+                arabic: "أَسْتَغْفِرُ اللَّهَ",
+                roman: "Astaghfirullah.",
+                meaning: "Main Allah se maghfirat maangta hoon."
+            },
+            {
+                title: "Sayyidul Istighfar",
+                arabic: "اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَٰهَ إِلَّا أَنْتَ خَلَقْتَنِي وَأَنَا عَبْدُكَ وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ",
+                roman: "Allahumma anta Rabbi la ilaha illa anta, khalaqtani wa ana abduka, wa ana ala ahdika wa wa'dika mastata'tu, a'udhu bika min sharri ma sana'tu, abu'u laka bini'matika alayya wa abu'u bidhanbi, faghfir li fa innahu la yaghfirudh-dhunuba illa anta.",
+                meaning: "Aye Allah! Tu mera Rab hai. Tere siwa koi mabood nahi. Tune mujhe paida kiya aur main Tera banda hoon. Main apni taqat ke mutabiq Tere ahd par qayam hoon. Apne kiye ke shar se Teri panah maangta hoon. Apne gunah ka iqraar karta hoon, mujhe maaf farma. Tere siwa koi gunah maaf nahi kar sakta.",
+                reference: "Sahih al-Bukhari 6306"
+            },
+            {
+                title: "Tauba ki Bunyadi Baatein",
+                items: [
+                    "Gunah ko chhod dena.",
+                    "Apne gunah par dil se nadamat karna.",
+                    "Dobara gunah na karne ka pakka irada karna.",
+                    "Agar kisi insaan ka haq maara ho to uska haq wapas karna ya maafi maangna."
+                ]
+            }
+        ]
+    },
+
+    quran: {
+        title: "📖 Quranic Duas",
+        intro: "Quran Majeed mein aane wali kuch khoobsurat Duas.",
+        sections: [
+            {
+                title: "Duniya aur Aakhirat ki Bhalai",
+                arabic: "رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ",
+                roman: "Rabbana atina fid-dunya hasanatan wa fil-akhirati hasanatan wa qina adhaban-nar.",
+                meaning: "Aye hamare Rab! Humein duniya mein bhalai de, aakhirat mein bhi bhalai de aur humein aag ke azaab se bacha.",
+                reference: "Surah Al-Baqarah 2:201"
+            },
+            {
+                title: "Ilm mein Izafa ki Dua",
+                arabic: "رَبِّ زِدْنِي عِلْمًا",
+                roman: "Rabbi zidni ilma.",
+                meaning: "Aye mere Rab! Mere ilm mein izafa farma.",
+                reference: "Surah Taha 20:114"
+            },
+            {
+                title: "Mushkil Aasaan Hone ki Dua",
+                arabic: "رَبِّ اشْرَحْ لِي صَدْرِي وَيَسِّرْ لِي أَمْرِي",
+                roman: "Rabbishrah li sadri wa yassir li amri.",
+                meaning: "Aye mere Rab! Mera seena khol de aur mera kaam aasaan farma.",
+                reference: "Surah Taha 20:25-26"
+            },
+            {
+                title: "Walidain ke Liye Dua",
+                arabic: "رَبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا",
+                roman: "Rabbirhamhuma kama rabbayani sagheera.",
+                meaning: "Aye mere Rab! Mere walidain par reham farma, jaise unhone bachpan mein mujhe paala.",
+                reference: "Surah Al-Isra 17:24"
+            },
+            {
+                title: "Hidayat ke Liye Dua",
+                arabic: "اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ",
+                roman: "Ihdinas-siratal-mustaqeem.",
+                meaning: "Humein seedha raasta dikha.",
+                reference: "Surah Al-Fatiha 1:6"
+            }
+        ]
+    },
+
+    zikr: {
+        title: "✨ Tasbeeh & Zikr",
+        intro: "Allah ko yaad karne ke kuch masnoon alfaaz.",
+        sections: [
+            {
+                title: "SubhanAllah",
+                arabic: "سُبْحَانَ اللَّهِ",
+                roman: "SubhanAllah.",
+                meaning: "Allah har kami aur aib se paak hai."
+            },
+            {
+                title: "Alhamdulillah",
+                arabic: "الْحَمْدُ لِلَّهِ",
+                roman: "Alhamdulillah.",
+                meaning: "Tamam tareef Allah ke liye hai."
+            },
+            {
+                title: "Allahu Akbar",
+                arabic: "اللَّهُ أَكْبَرُ",
+                roman: "Allahu Akbar.",
+                meaning: "Allah sabse bada hai."
+            },
+            {
+                title: "La ilaha illallah",
+                arabic: "لَا إِلَٰهَ إِلَّا اللَّهُ",
+                roman: "La ilaha illallah.",
+                meaning: "Allah ke siwa koi ibadat ke laiq nahi."
+            },
+            {
+                title: "Tasbeeh after Farz Salah",
+                items: [
+                    "SubhanAllah — 33 baar.",
+                    "Alhamdulillah — 33 baar.",
+                    "Allahu Akbar — 34 baar."
+                ],
+                note: "Ye 33, 33 aur 34 wala zikr Sahih Muslim 597 mein aaya hai. Dusre sahih tareeqe bhi riwayat mein milte hain."
+            },
+            {
+                title: "La hawla wa la quwwata illa billah",
+                arabic: "لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ",
+                roman: "La hawla wa la quwwata illa billah.",
+                meaning: "Allah ki madad ke baghair na koi taqat hai aur na quwwat."
+            }
+        ]
+    },
+
+    names: {
+        title: "99 Names of Allah",
+        intro: "Allah Ta'ala ke Asma-ul-Husna aur unke meanings.",
+        sections: [
+            {
+                title: "Asma-ul-Husna",
+                names: [
+                    ["الرَّحْمَٰنُ", "Ar-Rahman", "Nihayat Meherban"],
+                    ["الرَّحِيمُ", "Ar-Raheem", "Baar Baar Reham Karne Wala"],
+                    ["الْمَلِكُ", "Al-Malik", "Asal Badshah"],
+                    ["الْقُدُّوسُ", "Al-Quddus", "Nihayat Paak"],
+                    ["السَّلَامُ", "As-Salam", "Salamati Dene Wala"],
+                    ["الْمُؤْمِنُ", "Al-Mumin", "Aman Dene Wala"],
+                    ["الْمُهَيْمِنُ", "Al-Muhaymin", "Nigrani Karne Wala"],
+                    ["الْعَزِيزُ", "Al-Aziz", "Zabardast Ghalib"],
+                    ["الْجَبَّارُ", "Al-Jabbar", "Sab Par Ghalib"],
+                    ["الْمُتَكَبِّرُ", "Al-Mutakabbir", "Buzurgi Wala"],
+                    ["الْخَالِقُ", "Al-Khaliq", "Paida Karne Wala"],
+                    ["الْبَارِئُ", "Al-Bari", "Wujood Dene Wala"],
+                    ["الْمُصَوِّرُ", "Al-Musawwir", "Soorat Banane Wala"],
+                    ["الْغَفَّارُ", "Al-Ghaffar", "Bahut Maaf Karne Wala"],
+                    ["الْقَهَّارُ", "Al-Qahhar", "Sab Par Ghalib"],
+                    ["الْوَهَّابُ", "Al-Wahhab", "Bahut Ata Karne Wala"],
+                    ["الرَّزَّاقُ", "Ar-Razzaq", "Rizq Dene Wala"],
+                    ["الْفَتَّاحُ", "Al-Fattah", "Darwaze Kholne Wala"],
+                    ["الْعَلِيمُ", "Al-Alim", "Sab Kuch Jaanne Wala"],
+                    ["الْقَابِضُ", "Al-Qabid", "Tang Karne Wala"],
+                    ["الْبَاسِطُ", "Al-Basit", "Kushadgi Dene Wala"],
+                    ["الْخَافِضُ", "Al-Khafid", "Past Karne Wala"],
+                    ["الرَّافِعُ", "Ar-Rafi", "Buland Karne Wala"],
+                    ["الْمُعِزُّ", "Al-Muizz", "Izzat Dene Wala"],
+                    ["الْمُذِلُّ", "Al-Mudhill", "Zillat Dene Wala"],
+                    ["السَّمِيعُ", "As-Sami", "Sab Sunne Wala"],
+                    ["الْبَصِيرُ", "Al-Basir", "Sab Dekhne Wala"],
+                    ["الْحَكَمُ", "Al-Hakam", "Faisla Karne Wala"],
+                    ["الْعَدْلُ", "Al-Adl", "Insaf Karne Wala"],
+                    ["اللَّطِيفُ", "Al-Latif", "Bareek Been aur Meherban"],
+                    ["الْخَبِيرُ", "Al-Khabir", "Har Baat se Khabardar"],
+                    ["الْحَلِيمُ", "Al-Halim", "Bardasht Karne Wala"],
+                    ["الْعَظِيمُ", "Al-Azim", "Azmat Wala"],
+                    ["الْغَفُورُ", "Al-Ghafur", "Bakhshne Wala"],
+                    ["الشَّكُورُ", "Ash-Shakur", "Qadr Karne Wala"],
+                    ["الْعَلِيُّ", "Al-Ali", "Buland Martabe Wala"],
+                    ["الْكَبِيرُ", "Al-Kabir", "Sabse Bada"],
+                    ["الْحَفِيظُ", "Al-Hafiz", "Hifazat Karne Wala"],
+                    ["الْمُقِيتُ", "Al-Muqit", "Rizq aur Quwwat Dene Wala"],
+                    ["الْحَسِيبُ", "Al-Hasib", "Hisab Lene Wala"],
+                    ["الْجَلِيلُ", "Al-Jalil", "Jalal Wala"],
+                    ["الْكَرِيمُ", "Al-Karim", "Karam Karne Wala"],
+                    ["الرَّقِيبُ", "Ar-Raqib", "Nigran"],
+                    ["الْمُجِيبُ", "Al-Mujib", "Dua Qubool Karne Wala"],
+                    ["الْوَاسِعُ", "Al-Wasi", "Wus'at Wala"],
+                    ["الْحَكِيمُ", "Al-Hakim", "Hikmat Wala"],
+                    ["الْوَدُودُ", "Al-Wadud", "Mohabbat Karne Wala"],
+                    ["الْمَجِيدُ", "Al-Majid", "Buzurgi Wala"],
+                    ["الْبَاعِثُ", "Al-Baith", "Dobara Uthane Wala"],
+                    ["الشَّهِيدُ", "Ash-Shahid", "Gawah"],
+                    ["الْحَقُّ", "Al-Haqq", "Haqeeqi Haq"],
+                    ["الْوَكِيلُ", "Al-Wakil", "Kaarsaaz"],
+                    ["الْقَوِيُّ", "Al-Qawiyy", "Bahut Taqatwar"],
+                    ["الْمَتِينُ", "Al-Matin", "Mazboot"],
+                    ["الْوَلِيُّ", "Al-Waliyy", "Hami aur Dost"],
+                    ["الْحَمِيدُ", "Al-Hamid", "Tareef ke Laaiq"],
+                    ["الْمُحْصِي", "Al-Muhsi", "Shumar Karne Wala"],
+                    ["الْمُبْدِئُ", "Al-Mubdi", "Pehli Baar Paida Karne Wala"],
+                    ["الْمُعِيدُ", "Al-Muid", "Dobara Paida Karne Wala"],
+                    ["الْمُحْيِي", "Al-Muhyi", "Zindagi Dene Wala"],
+                    ["الْمُمِيتُ", "Al-Mumit", "Maut Dene Wala"],
+                    ["الْحَيُّ", "Al-Hayy", "Hamesha Zinda"],
+                    ["الْقَيُّومُ", "Al-Qayyum", "Sabko Qayam Rakhne Wala"],
+                    ["الْوَاجِدُ", "Al-Wajid", "Paane Wala"],
+                    ["الْمَاجِدُ", "Al-Majid", "Buzurgi Wala"],
+                    ["الْوَاحِدُ", "Al-Wahid", "Ek"],
+                    ["الصَّمَدُ", "As-Samad", "Be-Niyaz"],
+                    ["الْقَادِرُ", "Al-Qadir", "Qudrat Wala"],
+                    ["الْمُقْتَدِرُ", "Al-Muqtadir", "Poori Qudrat Wala"],
+                    ["الْمُقَدِّمُ", "Al-Muqaddim", "Aage Karne Wala"],
+                    ["الْمُؤَخِّرُ", "Al-Muakhkhir", "Peeche Karne Wala"],
+                    ["الْأَوَّلُ", "Al-Awwal", "Sabse Pehla"],
+                    ["الْآخِرُ", "Al-Akhir", "Sabse Aakhri"],
+                    ["الظَّاهِرُ", "Az-Zahir", "Zaahir"],
+                    ["الْبَاطِنُ", "Al-Batin", "Posheeda"],
+                    ["الْوَالِي", "Al-Wali", "Hukm Chalane Wala"],
+                    ["الْمُتَعَالِي", "Al-Mutaali", "Bahut Buland"],
+                    ["الْبَرُّ", "Al-Barr", "Neki Karne Wala"],
+                    ["التَّوَّابُ", "At-Tawwab", "Tauba Qubool Karne Wala"],
+                    ["الْمُنْتَقِمُ", "Al-Muntaqim", "Insaf ke Saath Badla Lene Wala"],
+                    ["الْعَفُوُّ", "Al-Afuww", "Maaf Karne Wala"],
+                    ["الرَّؤُوفُ", "Ar-Rauf", "Nihayat Shafeeq"],
+                    ["مَالِكُ الْمُلْكِ", "Malikul-Mulk", "Saari Badshahi ka Malik"],
+                    ["ذُو الْجَلَالِ وَالْإِكْرَامِ", "Dhul-Jalali wal-Ikram", "Jalal aur Izzat Wala"],
+                    ["الْمُقْسِطُ", "Al-Muqsit", "Insaf Karne Wala"],
+                    ["الْجَامِعُ", "Al-Jami", "Jama Karne Wala"],
+                    ["الْغَنِيُّ", "Al-Ghani", "Be-Niyaz"],
+                    ["الْمُغْنِي", "Al-Mughni", "Ghani Karne Wala"],
+                    ["الْمَانِعُ", "Al-Mani", "Rokne Wala"],
+                    ["الضَّارُّ", "Ad-Darr", "Nuqsan Par Qudrat Rakhne Wala"],
+                    ["النَّافِعُ", "An-Nafi", "Nafa Dene Wala"],
+                    ["النُّورُ", "An-Nur", "Noor"],
+                    ["الْهَادِي", "Al-Hadi", "Hidayat Dene Wala"],
+                    ["الْبَدِيعُ", "Al-Badi", "Be-Misaal Paida Karne Wala"],
+                    ["الْبَاقِي", "Al-Baqi", "Hamesha Baqi Rehne Wala"],
+                    ["الْوَارِثُ", "Al-Warith", "Sabka Waris"],
+                    ["الرَّشِيدُ", "Ar-Rashid", "Seedha Raasta Dikhane Wala"],
+                    ["الصَّبُورُ", "As-Sabur", "Bahut Sabr Wala"]
+                ]
+            }
+        ]
+    },
+
+    routine: {
+        title: "☀️ Islamic Daily Routine",
+        intro: "Rozana zindagi mein ibadat aur achhe aamaal ka routine.",
+        sections: [
+            {
+                title: "Subah",
+                items: [
+                    "Fajr se pehle uthne ki koshish karein.",
+                    "Wuzu karke Fajr ki namaz ada karein.",
+                    "Subah ke masnoon Azkar padhein.",
+                    "Quran Majeed ki tilawat karein.",
+                    "Apne din ki shuruaat Allah ke naam se karein."
+                ]
+            },
+            {
+                title: "Din ke Waqt",
+                items: [
+                    "Zuhr aur Asr ki namaz waqt par padhein.",
+                    "Padhai aur kaam imandari se karein.",
+                    "Walidain aur doosron ke saath achha bartao karein.",
+                    "Jhoot, gheebat aur bure akhlaq se bachein.",
+                    "Halal rizq aur achhe aamaal ki koshish karein."
+                ]
+            },
+            {
+                title: "Shaam aur Raat",
+                items: [
+                    "Maghrib aur Isha ki namaz ada karein.",
+                    "Shaam ke masnoon Azkar padhein.",
+                    "Apne din ke aamaal par gaur karein.",
+                    "Allah se maghfirat maangein.",
+                    "Sone se pehle masnoon Duas padhein."
+                ]
+            }
+        ]
+    }
+};
+
+
+// 6. COMMON CONTENT DISPLAY FUNCTION
+
+function showNamazCategory(category) {
+
+    const content = document.getElementById("page-content");
+
+    // Five daily Namaz page
+    if (category === "daily") {
+
+        content.innerHTML = `
+            <button onclick="renderNamazGuide()">
+                ← Back to Namaz Guide
+            </button>
+
+            <div class="namaz-hero">
+                <h2>🕌 Five Daily Namaz</h2>
+                <p>Learn the five daily prayers according to Hanafi Fiqh.</p>
+            </div>
+
+            <div class="namaz-categories">
+
+                <div class="namaz-category">
+                    <h3>🌅 Fajr</h3>
+                    <p>2 Sunnah + 2 Farz</p>
+                    <button onclick="showPrayerDetails('fajr')">Learn Fajr</button>
+                </div>
+
+                <div class="namaz-category">
+                    <h3>☀️ Zuhr</h3>
+                    <p>4 Sunnah + 4 Farz + 2 Sunnah</p>
+                    <button onclick="showPrayerDetails('zuhr')">Learn Zuhr</button>
+                </div>
+
+                <div class="namaz-category">
+                    <h3>🌤️ Asr</h3>
+                    <p>4 Sunnah Ghair Muakkadah + 4 Farz</p>
+                    <button onclick="showPrayerDetails('asr')">Learn Asr</button>
+                </div>
+
+                <div class="namaz-category">
+                    <h3>🌇 Maghrib</h3>
+                    <p>3 Farz + 2 Sunnah</p>
+                    <button onclick="showPrayerDetails('maghrib')">Learn Maghrib</button>
+                </div>
+
+                <div class="namaz-category">
+                    <h3>🌙 Isha</h3>
+                    <p>4 Sunnah Ghair Muakkadah + 4 Farz + 2 Sunnah + 3 Witr</p>
+                    <button onclick="showPrayerDetails('isha')">Learn Isha</button>
+                </div>
+
+            </div>
+        `;
+
+        return;
+    }
+
+    const data = islamicGuideData[category];
+
+    if (!data) {
+        console.error("Category not found:", category);
+        return;
+    }
+
+    let html = `
+        <button onclick="renderNamazGuide()">
+            ← Back to Namaz Guide
+        </button>
+
+        <div class="namaz-hero">
+            <h2>${data.title}</h2>
+            <p>${data.intro}</p>
+        </div>
+    `;
+
+    data.sections.forEach(section => {
+
+        html += `
+            <div class="page-box">
+                <h3>${section.title}</h3>
+        `;
+
+        // Arabic text and Dua
+        if (section.arabic) {
+            html += `
+                <h2 class="arabic-text"
+                    dir="rtl"
+                    style="line-height:2.2; white-space:pre-line;">
+                    ${section.arabic}
+                </h2>
+            `;
+        }
+
+        if (section.roman) {
+            html += `
+                <div class="prayer-step">
+                    <h4>Roman Pronunciation</h4>
+                    <p>${section.roman}</p>
+                </div>
+            `;
+        }
+
+        if (section.meaning) {
+            html += `
+                <div class="prayer-step">
+                    <h4>Meaning (Roman Hindi)</h4>
+                    <p>${section.meaning}</p>
+                </div>
+            `;
+        }
+
+        if (section.reference) {
+            html += `
+                <p><strong>Reference:</strong> ${section.reference}</p>
+            `;
+        }
+
+        // Normal step lists
+        if (section.items) {
+            html += `<ol>`;
+
+            section.items.forEach(item => {
+                html += `<li>${item}</li>`;
+            });
+
+            html += `</ol>`;
+        }
+
+        // 99 Names of Allah
+        if (section.names) {
+            html += `<div class="namaz-categories">`;
+
+            section.names.forEach((name, index) => {
+                html += `
+                    <div class="namaz-category">
+                        <h3>${index + 1}. ${name[0]}</h3>
+                        <h4>${name[1]}</h4>
+                        <p>${name[2]}</p>
+                    </div>
+                `;
+            });
+
+            html += `</div>`;
+        }
+
+        if (section.note) {
+            html += `
+                <p><strong>Note:</strong> ${section.note}</p>
+            `;
+        }
+
+        html += `</div>`;
+    });
+
+    content.innerHTML = html;
+}
+// 6. OPEN A SELECTED PRAYER
+
+function showPrayerDetails(prayer) {
+    if (!prayerDetails[prayer]) {
+        console.error("Prayer details not found:", prayer);
+        return;
+    }
+
+    selectedPrayer = prayer;
+    selectedPrayerLanguage = "en";
+
+    renderPrayerDetails();
+}
+
+
+// 7. CHANGE PRAYER LANGUAGE
+
+function setPrayerLanguage(language) {
+    if (!prayerLanguages[language]) return;
+
+    selectedPrayerLanguage = language;
+    renderPrayerDetails();
+}
+
+
+// 8. DISPLAY PRAYER DETAILS
+
+function renderPrayerDetails() {
+    const content = document.getElementById("page-content");
+    const prayer = prayerDetails[selectedPrayer];
+
+    if (!prayer) {
+        content.innerHTML = "<p>Prayer details not found.</p>";
+        return;
+    }
+
+    const item = prayerLanguages[selectedPrayerLanguage] || prayerLanguages.en;
+
+    const rtl = selectedPrayerLanguage === "ar" || selectedPrayerLanguage === "ur";
+
+    const steps = [
+        [item.niyat, item.niyatText],
+        [item.takbeer, item.takbeerText],
+        [item.qiyam, item.qiyamText],
+        [item.ruku, item.rukuText],
+        [item.qaumah, item.qaumahText],
+        [item.sajdah, item.sajdahText],
+        [item.qaadah, item.qaadahText]
+    ];
+
+    const basicsHTML = Object.keys(prayerBasics).map(key => {
+        const data = prayerBasics[key];
+
+        return `
+            <div class="prayer-step">
+                <h3>${data.title[selectedPrayerLanguage]}</h3>
+
+                <h2 class="arabic-text" dir="rtl">${data.arabic}</h2>
+
+                <p><strong>Pronunciation:</strong> ${data.roman}</p>
+
+                <p><strong>English:</strong> ${data.meaning.en}</p>
+                <p><strong>Hindi:</strong> ${data.meaning.hi}</p>
+                <p><strong>Urdu:</strong> ${data.meaning.ur}</p>
+
+                <p>${data.note[selectedPrayerLanguage]}</p>
+            </div>
+        `;
+    }).join("");
+
+    content.innerHTML = `
+        <div class="namaz-hero">
+            <h2>${prayer.name} Namaz</h2>
+
+            <div class="namaz-language-buttons">
+                <button onclick="setPrayerLanguage('en')">English</button>
+                <button onclick="setPrayerLanguage('hi')">Hindi (Roman)</button>
+                <button onclick="setPrayerLanguage('ur')">اردو</button>
+                <button onclick="setPrayerLanguage('ar')">العربية</button>
+            </div>
+
+            <p>Rakats: ${prayer.rakats}</p>
+
+            <button onclick="showNamazCategory('daily')">← Back</button>
+        </div>
+
+        <div class="page-box" dir="${rtl ? "rtl" : "ltr"}">
+            <h3>${item.title}</h3>
+
+            ${basicsHTML}
+
+            <h3>📖 Namaz Steps</h3>
+
+            ${steps.map((step, index) => `
+                <div class="prayer-step">
+                    <h4>${index + 1}. ${step[0]}</h4>
+                    <p>${step[1]}</p>
+                </div>
+            `).join("")}
+
+            <button onclick="showPrayerRecitations()">
+                Learn Namaz Recitations
+            </button>
+        </div>
+    `;
+}
+
+
+// 9. NAMAZ RECITATIONS DATA
+
+const namazRecitations = {
+    sana: {
+        title: {
+            en: "Sana – Opening Supplication",
+            hi: "Sana – Shuruaati Dua",
+            ur: "ثناء",
+            ar: "دعاء الاستفتاح"
+        },
+
+        arabic: "سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ وَتَبَارَكَ اسْمُكَ وَتَعَالَى جَدُّكَ وَلَا إِلَهَ غَيْرُكَ",
+
+        roman: "Subhanaka Allahumma wa bihamdika, wa tabarakasmuka, wa ta'ala jadduka, wa la ilaha ghayruk.",
+
+        meaning: {
+            en: "Glory and praise belong to You, O Allah. Blessed is Your name, exalted is Your majesty, and there is no god besides You.",
+            hi: "Aye Allah! Tu paak hai aur Teri hi tareef hai. Tera naam barkat wala hai, Teri shaan buland hai aur Tere siwa koi mabood nahi.",
+            ur: "اے اللہ! تو پاک ہے اور تیری ہی تعریف ہے۔ تیرا نام بابرکت ہے، تیری شان بلند ہے اور تیرے سوا کوئی معبود نہیں۔"
+        }
+    },
+
+    taawwudh: {
+        title: {
+            en: "Taawwudh",
+            hi: "Taawwudh",
+            ur: "تعوذ",
+            ar: "التعوذ"
+        },
+
+        arabic: "أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ",
+
+        roman: "A'udhu billahi minash-shaytanir-rajeem.",
+
+        meaning: {
+            en: "I seek refuge in Allah from Satan, the rejected.",
+            hi: "Main Allah ki panah maangta hoon shaitan mardood se.",
+            ur: "میں اللہ کی پناہ مانگتا ہوں شیطان مردود سے۔"
+        }
+    },
+
+    tasmiyah: {
+        title: {
+            en: "Tasmiyah",
+            hi: "Tasmiyah",
+            ur: "تسمیہ",
+            ar: "التسمية"
+        },
+
+        arabic: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",
+
+        roman: "Bismillahir-Rahmanir-Raheem.",
+
+        meaning: {
+            en: "In the name of Allah, the Most Compassionate, the Most Merciful.",
+            hi: "Allah ke naam se shuru, jo bahut Meherban aur Nihayat Raham karne wala hai.",
+            ur: "اللہ کے نام سے شروع جو نہایت مہربان، بے حد رحم کرنے والا ہے۔"
+        }
+    },
+
+    fatiha: {
+        title: {
+            en: "Surah Al-Fatiha",
+            hi: "Surah Al-Fatiha",
+            ur: "سورۃ الفاتحہ",
+            ar: "سورة الفاتحة"
+        },
+
+        arabic: `بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
+الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ
+الرَّحْمَٰنِ الرَّحِيمِ
+مَالِكِ يَوْمِ الدِّينِ
+إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ
+اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ
+صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ
+غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ`,
+
+        roman: `Bismillahir-Rahmanir-Raheem.
+Alhamdu lillahi Rabbil Aalameen.
+Ar-Rahmanir-Raheem.
+Maliki Yawmid-Deen.
+Iyyaka na'budu wa iyyaka nasta'een.
+Ihdinas-siratal-mustaqeem.
+Siratal-lazeena an'amta alayhim,
+ghayril-maghdoobi alayhim wa lad-daalleen.`,
+
+        meaning: {
+            en: "All praise belongs to Allah, Lord of all worlds. You alone we worship, and You alone we ask for help. Guide us to the straight path.",
+            hi: "Sab tareef Allah ke liye hai, jo tamam jahano ka Rab hai. Hum sirf Teri ibadat karte hain aur Tujhse madad maangte hain. Humein seedha raasta dikha.",
+            ur: "تمام تعریفیں اللہ کے لیے ہیں جو تمام جہانوں کا رب ہے۔ ہم تیری ہی عبادت کرتے ہیں اور تجھ ہی سے مدد مانگتے ہیں۔ ہمیں سیدھا راستہ دکھا۔"
+        }
+    }
+};
+
+
+// 10. RECITATION PAGE
+
+function showPrayerRecitations() {
+    renderRecitation("sana", "en");
+}
+
+function renderRecitation(name, language) {
+    const content = document.getElementById("page-content");
+    const data = namazRecitations[name];
+
+    if (!data) return;
+
+    const labels = {
+        en: "Meaning",
+        hi: "Matlab",
+        ur: "ترجمہ",
+        ar: "المعنى"
+    };
+
+    const rtl = language === "ar" || language === "ur";
+
+    const buttons = ["sana", "taawwudh", "tasmiyah", "fatiha"];
+
+    const names = {
+        sana: "Sana",
+        taawwudh: "Taawwudh",
+        tasmiyah: "Tasmiyah",
+        fatiha: "Surah Fatiha"
+    };
+
+    content.innerHTML = `
+        <button onclick="renderPrayerDetails()">← Back to Namaz</button>
+
+        <div class="namaz-hero">
+            <h2>📖 ${data.title[language]}</h2>
+            <p>Learn Namaz recitations.</p>
+        </div>
+
+        <div class="page-box">
+
+            <div class="namaz-language-buttons">
+                <button onclick="renderRecitation('${name}','en')">English</button>
+                <button onclick="renderRecitation('${name}','hi')">Hindi (Roman)</button>
+                <button onclick="renderRecitation('${name}','ur')">اردو</button>
+                <button onclick="renderRecitation('${name}','ar')">العربية</button>
+            </div>
+
+            <h2 class="arabic-text" dir="rtl"
+                style="white-space:pre-line;line-height:2;">
+                ${data.arabic}
+            </h2>
+
+            <div class="prayer-step">
+                <h3>Roman Pronunciation</h3>
+                <p>${data.roman}</p>
+            </div>
+
+            <div class="prayer-step" dir="${rtl ? "rtl" : "ltr"}">
+                <h3>${labels[language]}</h3>
+                <p>${data.meaning[language]}</p>
+            </div>
+
+            <h3>Other Recitations</h3>
+
+            ${buttons.map(key => `
+                <button onclick="renderRecitation('${key}','${language}')">
+                    ${names[key]}
+                </button>
+            `).join("")}
+
+        </div>
+    `;
+}
+
+
+// 11. RECITATION SHORTCUT FUNCTIONS
+
+function showSana(language = "en") {
+    renderRecitation("sana", language);
+}
+
+function showTaawwudh(language = "ar") {
+    renderRecitation("taawwudh", language);
+}
+
+function showTasmiyah(language = "ar") {
+    renderRecitation("tasmiyah", language);
+}
+
+function showSurahFatiha(language = "ar") {
+    renderRecitation("fatiha", language);
+}
