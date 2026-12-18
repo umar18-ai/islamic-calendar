@@ -1874,14 +1874,14 @@ function renderNamazGuide() {
         <div class="namaz-guide">
             <div class="namaz-hero">
                 <h2>🕌 Namaz Guide</h2>
-                <p>Learn Namaz step by step according to Hanafi Fiqh.</p>
+                <p>Learn how to perform Namaz step by step with easy-to-follow guidance.</p>
             </div>
 
             <div class="namaz-categories">
 
                 <div class="namaz-category">
                     <h3>🕋 Five Daily Namaz</h3>
-                    <p>Fajr, Zuhr, Asr, Maghrib and Isha.</p>
+                    <p>Fajr, Zuhr, Asar, Maghrib and Isha.</p>
                     <button onclick="showNamazCategory('daily')">Explore Namaz</button>
                 </div>
 
