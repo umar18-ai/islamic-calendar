@@ -291,7 +291,25 @@ const pageInformation = {
     },
     namazguide: {
     title: "Namaz Guide",
-    subtitle: "Learn Namaz and Islamic practices"
+     subtitle: "Learn Namaz and Islamic practices"
+},
+qiblafinder: {
+    title: "Qibla Finder",
+    subtitle: "Find the direction of the Holy Kaaba"
+},
+
+tasbeeh: {
+    title: "Digital Tasbeeh",
+    subtitle: "Count your daily Dhikr and Tasbeeh"
+},
+
+dailyduas: {
+    title: "Daily Duas",
+    subtitle: "Daily Islamic supplications and remembrance"
+},
+islamicquiz: {
+    title: "Islamic Knowledge & Quiz",
+    subtitle: "Learn Islamic knowledge through interactive quizzes"
 },
     birthdays: {
         title: "Birthday Reminder",
@@ -363,6 +381,22 @@ function showPage(pageName) {
         case "namazguide":
             renderNamazGuide();
             break;
+
+        case "qiblafinder":
+            renderQiblaFinder();
+            break;
+
+        case "tasbeeh":
+            renderTasbeeh();
+             break;
+
+        case "dailyduas":
+          renderDailyDuas();
+             break;
+
+        case "islamicquiz":
+          renderIslamicQuiz();
+             break;
 
         case "favourites":
             renderFavourites();
@@ -1168,6 +1202,7 @@ function getNextBirthday(birthday) {
 
 // 5. DASHBOARD BIRTHDAY SECTION
 
+
 function renderBirthdayDashboard() {
     if (!dashboardPage) return;
 
@@ -1175,6 +1210,15 @@ function renderBirthdayDashboard() {
         "birthday-dashboard-section"
     );
 
+    // No birthdays: completely hide the section
+    if (!birthdays || birthdays.length === 0) {
+        if (section) {
+            section.remove();
+        }
+        return;
+    }
+
+    // Create section only when birthdays exist
     if (!section) {
         section = document.createElement("section");
         section.id = "birthday-dashboard-section";
@@ -1195,17 +1239,7 @@ function renderBirthdayDashboard() {
 
     const heading = document.createElement("h2");
     heading.textContent = "🎂 Birthday Reminders";
-
     section.appendChild(heading);
-
-    if (birthdays.length === 0) {
-        const message = document.createElement("p");
-        message.textContent =
-            "No birthdays added yet. Open Settings to add birthdays.";
-
-        section.appendChild(message);
-        return;
-    }
 
     const todayBirthdays = birthdays.filter(person =>
         getNextBirthday(person).isToday
@@ -1262,6 +1296,7 @@ function renderBirthdayDashboard() {
         section.appendChild(card);
     });
 }
+
 
 // 6. BIRTHDAY MANAGEMENT PAGE
 
@@ -2971,4 +3006,1270 @@ function showTasmiyah(language = "ar") {
 
 function showSurahFatiha(language = "ar") {
     renderRecitation("fatiha", language);
+}
+
+// =====================================
+// PRAYER TIMES — BY GURU
+// =====================================
+
+const prayerLocation = {
+    city: "Kathmandu",
+    country: "Nepal",
+    method: 3
+};
+
+async function loadPrayerTimes() {
+    const today = new Date();
+
+    const date = `${String(today.getDate()).padStart(2, "0")}-${String(today.getMonth() + 1).padStart(2, "0")}-${today.getFullYear()}`;
+
+    const url = `https://api.aladhan.com/v1/timingsByCity/${date}?city=${prayerLocation.city}&country=${prayerLocation.country}&method=${prayerLocation.method}`;
+
+    try {
+        const response = await fetch(url);
+        if (!response.ok) throw new Error("Prayer times unavailable");
+
+        const result = await response.json();
+
+        if (result.code !== 200) {
+            throw new Error("Invalid prayer time data");
+        }
+
+        const timings = result.data.timings;
+
+        const prayerData = {
+        
+    Fajr: timings.Fajr,
+    Zuhr: timings.Dhuhr,
+    Asr: timings.Asr,
+    Maghrib: timings.Maghrib,
+    Isha: timings.Isha
+        };
+
+        localStorage.setItem(
+            "guru-prayer-times",
+            JSON.stringify(prayerData)
+        );
+
+        console.log("Prayer Times loaded:", prayerData);
+        console.log("Countdown data:", prayerData);
+
+        if (typeof renderPrayerTimes === "function") {
+            renderPrayerTimes(prayerData);
+            updateNextPrayerCountdown(prayerData);
+        }
+
+        return prayerData;
+
+    } catch (error) {
+        console.error("Prayer Times Error:", error);
+        return null;
+    }
+}
+
+function renderPrayerTimes(prayerData) {
+    const container = document.getElementById("prayer-times-content");
+
+    if (!container) return;
+
+    container.innerHTML = Object.entries(prayerData)
+        .map(([name, time]) => `
+            <div class="prayer-time-row">
+                <span>${name}</span>
+                <strong>${time}</strong>
+            </div>
+        `)
+        .join("");
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+    loadPrayerTimes();
+});
+
+// =====================================
+// NEXT PRAYER COUNTDOWN — BY GURU
+// =====================================
+
+let prayerCountdownInterval = null;
+
+function updateNextPrayerCountdown(prayerData) {
+    const nameElement = document.getElementById("next-prayer-name");
+    const timerElement = document.getElementById("next-prayer-timer");
+
+    if (!nameElement || !timerElement) return;
+
+    const prayerNames = ["Fajr", "Zuhr", "Asr", "Maghrib", "Isha"];
+
+    function updateCountdown() {
+        const now = new Date();
+        let nextPrayer = null;
+        let nextPrayerTime = null;
+
+        for (const name of prayerNames) {
+            const time = prayerData[name].split(" ")[0];
+            const [hours, minutes] = time.split(":").map(Number);
+
+            const prayerDate = new Date(now);
+            prayerDate.setHours(hours, minutes, 0, 0);
+
+            if (prayerDate > now) {
+                nextPrayer = name;
+                nextPrayerTime = prayerDate;
+                break;
+            }
+        }
+
+        if (!nextPrayer) {
+            nextPrayer = "Fajr";
+            nextPrayerTime = new Date(now);
+            nextPrayerTime.setDate(nextPrayerTime.getDate() + 1);
+
+            const [hours, minutes] = prayerData.Fajr
+                .split(" ")[0].split(":").map(Number);
+
+            nextPrayerTime.setHours(hours, minutes, 0, 0);
+        }
+
+        const difference = Math.max(0, nextPrayerTime - now);
+
+        const hoursLeft = Math.floor(difference / 3600000);
+        const minutesLeft = Math.floor((difference % 3600000) / 60000);
+        const secondsLeft = Math.floor((difference % 60000) / 1000);
+
+        nameElement.textContent = nextPrayer;
+        timerElement.textContent =
+            `${String(hoursLeft).padStart(2, "0")}:` +
+            `${String(minutesLeft).padStart(2, "0")}:` +
+            `${String(secondsLeft).padStart(2, "0")}`;
+    }
+
+    updateCountdown();
+
+    if (prayerCountdownInterval) {
+        clearInterval(prayerCountdownInterval);
+    }
+
+    prayerCountdownInterval = setInterval(updateCountdown, 1000);
+}
+// ========================================
+// AYAH OF THE DAY — BY GURU
+// ========================================
+
+async function loadAyahOfTheDay() {
+    const arabicElement = document.getElementById("ayah-arabic");
+    const transliterationElement = document.getElementById("ayah-transliteration");
+    const translationElement = document.getElementById("ayah-translation");
+    const referenceElement = document.getElementById("ayah-reference");
+
+    if (
+        !arabicElement ||
+        !transliterationElement ||
+        !translationElement ||
+        !referenceElement
+    ) return;
+
+    try {
+        const ayahDate = new Date();
+
+        const dayNumber = Math.floor(
+            Date.UTC(
+                ayahDate.getFullYear(),
+                ayahDate.getMonth(),
+                ayahDate.getDate()
+            ) / 86400000
+        );
+
+        const ayahNumber = (dayNumber % 6236) + 1;
+
+        const cacheKey = `guru-ayah-${ayahDate.getFullYear()}-${ayahDate.getMonth()}-${ayahDate.getDate()}`;
+
+        const cachedAyah = localStorage.getItem(cacheKey);
+
+        if (cachedAyah) {
+            displayAyahOfTheDay(JSON.parse(cachedAyah));
+            return;
+        }
+
+        arabicElement.textContent = "Loading...";
+        transliterationElement.textContent = "Loading...";
+        translationElement.textContent = "Loading...";
+
+        const apiUrl =
+            `https://api.alquran.cloud/v1/ayah/${ayahNumber}/editions/quran-uthmani,en.transliteration,en.sahih`;
+
+        const response = await fetch(apiUrl);
+
+        if (!response.ok) {
+            throw new Error("Ayah API request failed");
+        }
+
+        const result = await response.json();
+
+        if (result.code !== 200 || !Array.isArray(result.data)) {
+            throw new Error("Invalid Ayah data");
+        }
+
+        const editions = result.data;
+
+        const arabic = editions.find(
+            item => item.edition.identifier === "quran-uthmani"
+        );
+
+        const transliteration = editions.find(
+            item => item.edition.identifier === "en.transliteration"
+        );
+
+        const translation = editions.find(
+            item => item.edition.identifier === "en.sahih"
+        );
+
+        if (!arabic || !transliteration || !translation) {
+            throw new Error("Required Ayah editions not found");
+        }
+
+        const ayahData = {
+            arabic: arabic.text,
+            transliteration: transliteration.text,
+            translation: translation.text,
+            surah: arabic.surah.englishName,
+            ayah: arabic.numberInSurah
+        };
+
+        localStorage.setItem(cacheKey, JSON.stringify(ayahData));
+
+        displayAyahOfTheDay(ayahData);
+
+    } catch (error) {
+        console.error("Ayah of the Day Error:", error);
+
+        arabicElement.textContent = "Ayah could not be loaded.";
+        transliterationElement.textContent = "Please check your internet connection.";
+        translationElement.textContent = "";
+        referenceElement.textContent = "Please refresh the page.";
+    }
+}
+
+function displayAyahOfTheDay(data) {
+    document.getElementById("ayah-arabic").textContent = data.arabic;
+
+    document.getElementById("ayah-transliteration").textContent =
+        data.transliteration;
+
+    document.getElementById("ayah-translation").textContent =
+        data.translation;
+
+    document.getElementById("ayah-reference").textContent =
+        `Surah ${data.surah} · Ayah ${data.ayah}`;
+}
+
+// Load today's Ayah
+loadAyahOfTheDay();
+
+// ========================================
+// DIGITAL TASBEEH — BY GURU
+// ========================================
+
+function renderTasbeeh() {
+    const container = document.getElementById("page-content");
+    if (!container) return;
+
+    let savedState = {};
+
+    try {
+        savedState = JSON.parse(
+            localStorage.getItem("guru-tasbeeh-state") || "{}"
+        );
+    } catch (error) {
+        savedState = {};
+    }
+
+    const zikrList = [
+        { name: "SubhanAllah", arabic: "سُبْحَانَ اللّٰهِ" },
+        { name: "Alhamdulillah", arabic: "الْحَمْدُ لِلّٰهِ" },
+        { name: "Allahu Akbar", arabic: "اللّٰهُ أَكْبَرُ" },
+        { name: "Astaghfirullah", arabic: "أَسْتَغْفِرُ اللّٰهَ" },
+        { name: "La ilaha illallah", arabic: "لَا إِلَٰهَ إِلَّا اللّٰهُ" },
+        { name: "SubhanAllahi wa bihamdihi", arabic: "سُبْحَانَ اللّٰهِ وَبِحَمْدِهِ" }
+    ];
+
+    const state = {
+        zikr: zikrList.some(item => item.name === savedState.zikr)
+            ? savedState.zikr : zikrList[0].name,
+        count: Math.max(0, Number(savedState.count) || 0),
+        target: [33, 99, 100].includes(Number(savedState.target))
+            ? Number(savedState.target) : 33
+    };
+
+    container.innerHTML = `
+        <div class="tasbeeh-page">
+
+            <div class="tasbeeh-hero">
+                <span class="tasbeeh-hero-icon">📿</span>
+                <h2>Digital Tasbeeh</h2>
+                <p>Your personal Dhikr counter</p>
+            </div>
+
+            <div class="tasbeeh-card">
+
+                <label for="tasbeeh-zikr">SELECT ZIKR</label>
+
+                <select id="tasbeeh-zikr">
+                    ${zikrList.map(item => `
+                        <option value="${item.name}"
+                            ${item.name === state.zikr ? "selected" : ""}>
+                            ${item.name}
+                        </option>
+                    `).join("")}
+                </select>
+
+                <div id="tasbeeh-arabic" class="tasbeeh-arabic"></div>
+
+                <div class="tasbeeh-counter">
+                    <span class="tasbeeh-count-label">YOUR COUNT</span>
+                    <div id="tasbeeh-count">${state.count}</div>
+                    <span id="tasbeeh-target-label">Target: ${state.target}</span>
+                </div>
+
+                <div class="tasbeeh-progress">
+                    <div id="tasbeeh-progress-bar"></div>
+                </div>
+
+                <p id="tasbeeh-progress-text"></p>
+
+                <div class="tasbeeh-targets">
+                    <span>SET TARGET</span>
+                    <div>
+                        <button class="tasbeeh-target-btn" data-target="33">33</button>
+                        <button class="tasbeeh-target-btn" data-target="99">99</button>
+                        <button class="tasbeeh-target-btn" data-target="100">100</button>
+                    </div>
+                </div>
+
+                <button id="tasbeeh-add" class="tasbeeh-add-btn">
+                    + 
+                </button>
+
+                <p class="tasbeeh-tap-text">Tap to count</p>
+
+                <button id="tasbeeh-reset" class="tasbeeh-reset-btn">
+                    ↻ Reset Counter
+                </button>
+
+                <p class="tasbeeh-saved">✓ Your count is automatically saved</p>
+
+            </div>
+        </div>
+    `;
+
+    const zikrSelect = document.getElementById("tasbeeh-zikr");
+    const countElement = document.getElementById("tasbeeh-count");
+    const targetLabel = document.getElementById("tasbeeh-target-label");
+    const progressBar = document.getElementById("tasbeeh-progress-bar");
+    const progressText = document.getElementById("tasbeeh-progress-text");
+    const arabicElement = document.getElementById("tasbeeh-arabic");
+
+    function saveState() {
+        localStorage.setItem("guru-tasbeeh-state", JSON.stringify(state));
+    }
+
+    function updateDisplay() {
+        const selected = zikrList.find(item => item.name === state.zikr);
+        const percentage = Math.min((state.count / state.target) * 100, 100);
+
+        countElement.textContent = state.count;
+        targetLabel.textContent = `Target: ${state.target}`;
+        arabicElement.textContent = selected.arabic;
+        progressBar.style.width = `${percentage}%`;
+
+        progressText.textContent = state.count >= state.target
+            ? "Target completed! Alhamdulillah."
+            : `${state.target - state.count} remaining`;
+
+        document.querySelectorAll(".tasbeeh-target-btn").forEach(button => {
+            button.classList.toggle(
+                "active",
+                Number(button.dataset.target) === state.target
+            );
+        });
+
+        saveState();
+    }
+
+    document.getElementById("tasbeeh-add").addEventListener("click", () => {
+        state.count++;
+        updateDisplay();
+    });
+
+    document.getElementById("tasbeeh-reset").addEventListener("click", () => {
+        state.count = 0;
+        updateDisplay();
+    });
+
+    zikrSelect.addEventListener("change", () => {
+        state.zikr = zikrSelect.value;
+        state.count = 0;
+        updateDisplay();
+    });
+
+    document.querySelectorAll(".tasbeeh-target-btn").forEach(button => {
+        button.addEventListener("click", () => {
+            state.target = Number(button.dataset.target);
+            updateDisplay();
+        });
+    });
+
+    updateDisplay();
+}
+
+/* ========================================
+   DAILY DUAS — BY GURU
+======================================== */
+
+const dailyDuaCategories = [
+    {
+        id: "morning",
+        name: "Morning Duas",
+        icon: "🌅",
+        description: "Subah padhne wali Duas"
+    },
+    {
+        id: "evening",
+        name: "Evening Duas",
+        icon: "🌙",
+        description: "Shaam padhne wali Duas"
+    },
+    {
+        id: "daily",
+        name: "Daily Life Duas",
+        icon: "🤲",
+        description: "Rozmarra zindagi ki Duas"
+    },
+    {
+        id: "eating",
+        name: "Eating & Drinking",
+        icon: "🍽️",
+        description: "Khana aur peene ki Duas"
+    },
+    {
+        id: "travel",
+        name: "Travel Duas",
+        icon: "✈️",
+        description: "Safar ki Duas"
+    },
+    {
+        id: "sleep",
+        name: "Sleeping & Waking",
+        icon: "🛏️",
+        description: "Sone aur uthne ki Duas"
+    },
+    {
+        id: "protection",
+        name: "Protection Duas",
+        icon: "🛡️",
+        description: "Hifazat ki Duas"
+    }
+];
+
+const dailyDuas = [
+    {
+        category: "daily",
+        title: "Before Starting Anything",
+        arabic: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",
+        pronunciation: "Bismillahir-Rahmanir-Raheem",
+        english: "In the name of Allah, the Most Gracious, the Most Merciful.",
+        hindi: "Allah ke naam se shuru, jo bahut Meherban aur Nihayat Raham karne wala hai.",
+        reference: "Quran · Surah Al-Fatihah 1:1"
+    },
+    {
+        category: "eating",
+        title: "Before Eating",
+        arabic: "بِسْمِ اللَّهِ",
+        pronunciation: "Bismillah",
+        english: "In the name of Allah.",
+        hindi: "Allah ke naam se.",
+        reference: "Sunan Abi Dawud 3767"
+    },
+    {
+        category: "eating",
+        title: "After Eating",
+        arabic: "الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنِي هَذَا وَرَزَقَنِيهِ مِنْ غَيْرِ حَوْلٍ مِنِّي وَلَا قُوَّةٍ",
+        pronunciation: "Alhamdu lillahil-ladhi at'amani hadha wa razaqanihi min ghayri hawlin minni wa la quwwah.",
+        english: "All praise belongs to Allah who fed me this and provided it for me without any power or strength from me.",
+        hindi: "Tamam tareef Allah ke liye hai jisne mujhe ye khana diya aur meri apni taqat ke baghair rizq diya.",
+        reference: "Jami at-Tirmidhi 3458"
+    },
+    {
+        category: "sleep",
+        title: "Before Sleeping",
+        arabic: "بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا",
+        pronunciation: "Bismika Allahumma amootu wa ahya.",
+        english: "In Your name, O Allah, I die and I live.",
+        hindi: "Ae Allah! Tere naam ke saath main sota hoon aur jaagta hoon.",
+        reference: "Sahih al-Bukhari 6324"
+    },
+    {
+        category: "sleep",
+        title: "After Waking Up",
+        arabic: "الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ",
+        pronunciation: "Alhamdu lillahil-ladhi ahyana ba'da ma amatana wa ilayhin-nushoor.",
+        english: "All praise belongs to Allah who gave us life after causing us to die, and to Him is the resurrection.",
+        hindi: "Allah ka shukr hai jisne humein neend ke baad jagaya, aur Usi ki taraf lautna hai.",
+        reference: "Sahih al-Bukhari 6324"
+    },
+    {
+        category: "travel",
+        title: "Dua When Travelling",
+        arabic: "سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ وَإِنَّا إِلَىٰ رَبِّنَا لَمُنقَلِبُونَ",
+        pronunciation: "Subhanalladhi sakhkhara lana hadha wa ma kunna lahu muqrinin. Wa inna ila Rabbina lamunqaliboon.",
+        english: "Glory be to the One who has subjected this to us, and we could not have controlled it ourselves. Surely, to our Lord we will return.",
+        hindi: "Paak hai Woh jisne is sawari ko hamare qaboo mein diya. Aur humein apne Rab ki taraf lautna hai.",
+        reference: "Quran · Surah Az-Zukhruf 43:13–14"
+    },
+    {
+        category: "daily",
+        title: "Entering the Home",
+        arabic: "بِسْمِ اللَّهِ وَلَجْنَا وَبِسْمِ اللَّهِ خَرَجْنَا وَعَلَى اللَّهِ رَبِّنَا تَوَكَّلْنَا",
+        pronunciation: "Bismillahi walajna wa bismillahi kharajna wa 'alallahi Rabbina tawakkalna.",
+        english: "In the name of Allah we enter, in the name of Allah we leave, and upon our Lord we rely.",
+        hindi: "Allah ke naam se hum dakhil hue, Allah ke naam se nikle aur apne Rab par bharosa kiya.",
+        reference: "Sunan Abi Dawud 5096"
+    },
+    {
+        category: "daily",
+        title: "Leaving the Home",
+        arabic: "بِسْمِ اللَّهِ تَوَكَّلْتُ عَلَى اللَّهِ وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ",
+        pronunciation: "Bismillahi tawakkaltu 'alallah, wa la hawla wa la quwwata illa billah.",
+        english: "In the name of Allah, I place my trust in Allah. There is no power or strength except through Allah.",
+        hindi: "Allah ke naam se, maine Allah par bharosa kiya. Taqat aur quwwat sirf Allah ki taraf se hai.",
+        reference: "Sunan Abi Dawud 5095"
+    },
+    {
+        category: "daily",
+        title: "Entering the Mosque",
+        arabic: "اللَّهُمَّ افْتَحْ لِي أَبْوَابَ رَحْمَتِكَ",
+        pronunciation: "Allahumma-ftah li abwaba rahmatik.",
+        english: "O Allah, open the gates of Your mercy for me.",
+        hindi: "Ae Allah! Mere liye apni rahmat ke darwaze khol de.",
+        reference: "Sahih Muslim 713"
+    },
+    {
+        category: "daily",
+        title: "Leaving the Mosque",
+        arabic: "اللَّهُمَّ إِنِّي أَسْأَلُكَ مِنْ فَضْلِكَ",
+        pronunciation: "Allahumma inni as'aluka min fadlik.",
+        english: "O Allah, I ask You for Your bounty.",
+        hindi: "Ae Allah! Main Tujhse tera fazl maangta hoon.",
+        reference: "Sahih Muslim 713"
+    },
+    {
+        category: "protection",
+        title: "Seeking Protection",
+        arabic: "أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ",
+        pronunciation: "A'udhu bi kalimatillahit-tammati min sharri ma khalaq.",
+        english: "I seek refuge in the perfect words of Allah from the evil of what He has created.",
+        hindi: "Main Allah ke mukammal kalimaat ke zariye uski makhlooq ke shar se panah maangta hoon.",
+        reference: "Sahih Muslim 2708"
+    },
+    {
+        category: "morning",
+        title: "Morning Remembrance",
+        arabic: "أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ وَالْحَمْدُ لِلَّهِ",
+        pronunciation: "Asbahna wa asbahal-mulku lillahi walhamdu lillah.",
+        english: "We have entered the morning, and all dominion belongs to Allah. All praise belongs to Allah.",
+        hindi: "Humne subah ki aur tamam hukumat Allah hi ki hai. Saari tareef Allah ke liye hai.",
+        reference: "Sahih Muslim 2723"
+    },
+    {
+        category: "evening",
+        title: "Evening Remembrance",
+        arabic: "أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ وَالْحَمْدُ لِلَّهِ",
+        pronunciation: "Amsayna wa amsal-mulku lillahi walhamdu lillah.",
+        english: "We have entered the evening, and all dominion belongs to Allah. All praise belongs to Allah.",
+        hindi: "Humne shaam ki aur tamam hukumat Allah hi ki hai. Saari tareef Allah ke liye hai.",
+        reference: "Sahih Muslim 2723"
+    },
+    {
+        category: "protection",
+        title: "Dua for Forgiveness",
+        arabic: "رَبِّ اغْفِرْ لِي وَتُبْ عَلَيَّ إِنَّكَ أَنْتَ التَّوَّابُ الرَّحِيمُ",
+        pronunciation: "Rabbighfir li wa tub 'alayya innaka antat-Tawwabur-Raheem.",
+        english: "My Lord, forgive me and accept my repentance. Surely, You are the Accepter of repentance, the Most Merciful.",
+        hindi: "Ae mere Rab! Mujhe maaf farma aur meri tauba qubool farma. Beshak Tu Tauba qubool karne wala, Raham karne wala hai.",
+        reference: "Sunan Abi Dawud 1516"
+    }
+];
+
+function renderDailyDuas() {
+    const container = document.getElementById("page-content");
+    if (!container) return;
+
+    container.innerHTML = `
+        <div class="daily-duas-page">
+
+            <div class="duas-hero">
+                <div class="duas-hero-icon">🤲</div>
+                <h2>Daily Duas Collection</h2>
+                <p>Remember Allah throughout your day</p>
+                <span>DAILY ISLAMIC REMINDERS</span>
+            </div>
+
+            <div class="duas-category-grid">
+                ${dailyDuaCategories.map(category => `
+                    <button class="duas-category-card"
+                        data-category="${category.id}">
+                        <span class="duas-category-icon">${category.icon}</span>
+                        <strong>${category.name}</strong>
+                        <small>${category.description}</small>
+                    </button>
+                `).join("")}
+            </div>
+
+            <div id="duas-content">
+                <div class="duas-section-title">
+                    <h3>All Duas</h3>
+                    <p>Select a category to explore</p>
+                </div>
+                ${renderDuaCards(dailyDuas)}
+            </div>
+        </div>
+    `;
+
+    container.querySelectorAll(".duas-category-card").forEach(button => {
+        button.addEventListener("click", () => {
+            const categoryId = button.dataset.category;
+            const category = dailyDuaCategories.find(
+                item => item.id === categoryId
+            );
+
+            const filteredDuas = dailyDuas.filter(
+                dua => dua.category === categoryId
+            );
+
+            container.querySelectorAll(".duas-category-card")
+                .forEach(card => card.classList.remove("active"));
+
+            button.classList.add("active");
+
+            const content = document.getElementById("duas-content");
+            content.innerHTML = `
+                <div class="duas-section-title">
+                    <h3>${category.icon} ${category.name}</h3>
+                    <p>${filteredDuas.length} Duas available</p>
+                </div>
+                ${renderDuaCards(filteredDuas)}
+            `;
+
+            attachDuaButtons();
+        });
+    });
+
+    attachDuaButtons();
+}
+
+function renderDuaCards(duas) {
+    if (!duas.length) {
+        return `<p>No Duas available in this category yet.</p>`;
+    }
+
+    return duas.map((dua, index) => `
+        <article class="dua-card">
+            <div class="dua-card-heading">
+                <span>DUA ${index + 1}</span>
+                <strong>${dua.title}</strong>
+            </div>
+
+            <div class="dua-arabic" dir="rtl">${dua.arabic}</div>
+
+            <div class="dua-info">
+                <span>PRONUNCIATION</span>
+                <p>${dua.pronunciation}</p>
+            </div>
+
+            <div class="dua-info">
+                <span>ENGLISH MEANING</span>
+                <p>${dua.english}</p>
+            </div>
+
+            <div class="dua-info">
+                <span>HINDI MEANING</span>
+                <p>${dua.hindi}</p>
+            </div>
+
+            <div class="dua-reference">${dua.reference}</div>
+
+            <button class="dua-copy-btn" data-dua-index="${index}">
+                📋 Copy Dua
+            </button>
+        </article>
+    `).join("");
+}
+
+function attachDuaButtons() {
+    document.querySelectorAll(".dua-copy-btn").forEach(button => {
+        button.addEventListener("click", async () => {
+            const index = Number(button.dataset.duaIndex);
+            const cards = document.querySelectorAll(".dua-card");
+            const card = cards[index];
+
+            if (!card) return;
+
+            const text = [
+                card.querySelector(".dua-card-heading strong").textContent,
+                card.querySelector(".dua-arabic").textContent,
+                card.querySelectorAll(".dua-info")[0].innerText,
+                card.querySelectorAll(".dua-info")[1].innerText,
+                card.querySelectorAll(".dua-info")[2].innerText,
+                card.querySelector(".dua-reference").textContent
+            ].join("\n\n");
+
+            try {
+                await navigator.clipboard.writeText(text);
+                button.textContent = "✓ Copied!";
+                setTimeout(() => {
+                    button.textContent = "📋 Copy Dua";
+                }, 1800);
+            } catch (error) {
+                button.textContent = "Copy unavailable";
+            }
+        });
+    });
+}
+
+/* ========================================
+   ISLAMIC KNOWLEDGE & QUIZ — BY GURU
+======================================== */
+
+const islamicQuizData = [
+    {
+        category: "quran",
+        question: "How many Surahs are there in the Holy Quran?",
+        options: ["110", "112", "114", "116"],
+        answer: 2,
+        explanation: "The Holy Quran contains 114 Surahs."
+    },
+    {
+        category: "quran",
+        question: "Which is the first Surah of the Quran?",
+        options: ["Al-Baqarah", "Al-Fatihah", "Al-Ikhlas", "An-Nas"],
+        answer: 1,
+        explanation: "Surah Al-Fatihah is the first Surah of the Quran."
+    },
+    {
+        category: "quran",
+        question: "Which Surah is the longest in the Quran?",
+        options: ["Al-Imran", "An-Nisa", "Al-Baqarah", "Al-Maidah"],
+        answer: 2,
+        explanation: "Surah Al-Baqarah is the longest Surah."
+    },
+    {
+        category: "quran",
+        question: "Which Surah is known as the Heart of the Quran?",
+        options: ["Yaseen", "Al-Falaq", "Al-Kahf", "Ar-Rahman"],
+        answer: 0,
+        explanation: "Surah Yaseen is popularly known by this title."
+    },
+    {
+        category: "quran",
+        question: "Which month was the Quran first revealed in?",
+        options: ["Muharram", "Rajab", "Ramadan", "Shawwal"],
+        answer: 2,
+        explanation: "The Quran's revelation began in Ramadan."
+    },
+    {
+        category: "hadith",
+        question: "What does Hadith refer to?",
+        options: [
+            "Stories of kings",
+            "Reports about the Prophet's words and actions",
+            "A type of prayer",
+            "A calendar"
+        ],
+        answer: 1,
+        explanation: "Hadith reports the sayings, actions and approvals of Prophet Muhammad ﷺ."
+    },
+    {
+        category: "hadith",
+        question: "Which collection is known as Sahih al-Bukhari?",
+        options: [
+            "A Quran translation",
+            "A Hadith collection",
+            "A history book",
+            "A prayer book"
+        ],
+        answer: 1,
+        explanation: "Sahih al-Bukhari is a famous Hadith collection."
+    },
+    {
+        category: "hadith",
+        question: "What is the meaning of Sunnah?",
+        options: [
+            "The Prophet's example and way",
+            "A month",
+            "A place",
+            "A language"
+        ],
+        answer: 0,
+        explanation: "Sunnah refers to the Prophet's example, teachings and way."
+    },
+    {
+        category: "seerah",
+        question: "In which city was Prophet Muhammad ﷺ born?",
+        options: ["Madinah", "Makkah", "Taif", "Jerusalem"],
+        answer: 1,
+        explanation: "Prophet Muhammad ﷺ was born in Makkah."
+    },
+    {
+        category: "seerah",
+        question: "What was the name of the Prophet's father?",
+        options: ["Abu Talib", "Abdullah", "Abdul Muttalib", "Hamza"],
+        answer: 1,
+        explanation: "His father's name was Abdullah ibn Abdul Muttalib."
+    },
+    {
+        category: "seerah",
+        question: "What was the name of the cave where the first revelation came?",
+        options: ["Thawr", "Hira", "Uhud", "Safaa"],
+        answer: 1,
+        explanation: "The first revelation came in the Cave of Hira."
+    },
+    {
+        category: "seerah",
+        question: "What was the migration from Makkah to Madinah called?",
+        options: ["Hijrah", "Hajj", "Umrah", "Jihad"],
+        answer: 0,
+        explanation: "The migration is known as Hijrah."
+    },
+    {
+        category: "prayer",
+        question: "How many obligatory daily prayers are there?",
+        options: ["3", "4", "5", "6"],
+        answer: 2,
+        explanation: "Muslims are obligated to perform five daily prayers."
+    },
+    {
+        category: "prayer",
+        question: "How many Farz Rak'ahs are in Fajr prayer?",
+        options: ["2", "3", "4", "5"],
+        answer: 0,
+        explanation: "Fajr has 2 obligatory Farz Rak'ahs."
+    },
+    {
+        category: "prayer",
+        question: "Which direction do Muslims face during Salah?",
+        options: ["North", "South", "Qiblah", "East"],
+        answer: 2,
+        explanation: "Muslims face towards the Kaaba in Makkah."
+    },
+    {
+        category: "prayer",
+        question: "What is the call to prayer called?",
+        options: ["Iqamah", "Adhan", "Khutbah", "Tasbeeh"],
+        answer: 1,
+        explanation: "The call announcing prayer time is called Adhan."
+    }
+];
+
+const islamicQuizCategories = [
+    {
+        id: "quran",
+        title: "Quran Quiz",
+        icon: "📖",
+        description: "Test your Quran knowledge"
+    },
+    {
+        id: "hadith",
+        title: "Hadith Quiz",
+        icon: "📚",
+        description: "Learn about Hadith"
+    },
+    {
+        id: "seerah",
+        title: "Seerah Quiz",
+        icon: "🕌",
+        description: "Learn about the Prophet ﷺ"
+    },
+    {
+        id: "prayer",
+        title: "Namaz Quiz",
+        icon: "🤲",
+        description: "Test your prayer knowledge"
+    }
+];
+
+let currentQuizQuestions = [];
+let currentQuizIndex = 0;
+let currentQuizScore = 0;
+let currentQuizAnswered = false;
+
+function renderIslamicQuiz() {
+    const container = document.getElementById("page-content");
+    if (!container) return;
+
+    container.innerHTML = `
+        <div class="islamic-quiz-page">
+
+            <div class="quiz-hero">
+                <div class="quiz-hero-icon">🧠</div>
+                <h2>Islamic Knowledge & Quiz</h2>
+                <p>Learn something new every day</p>
+                <span>LEARN • TEST • IMPROVE</span>
+            </div>
+
+            <div id="quiz-main-content">
+                <div class="quiz-section-heading">
+                    <h3>Choose Your Quiz</h3>
+                    <p>Select a topic to begin learning</p>
+                </div>
+
+                <div class="quiz-category-grid">
+                    ${islamicQuizCategories.map(category => `
+                        <button class="quiz-category-card"
+                            data-category="${category.id}">
+                            <span>${category.icon}</span>
+                            <strong>${category.title}</strong>
+                            <small>${category.description}</small>
+                        </button>
+                    `).join("")}
+                </div>
+
+                <div class="quiz-info-card">
+                    <strong>📌 How to Play</strong>
+                    <p>Choose the correct answer from four options. Each correct answer earns one point. Read the explanation after every question.</p>
+                </div>
+            </div>
+        </div>
+    `;
+
+    container.querySelectorAll(".quiz-category-card").forEach(button => {
+        button.addEventListener("click", () => {
+            startIslamicQuiz(button.dataset.category);
+        });
+    });
+}
+
+function startIslamicQuiz(category) {
+    currentQuizQuestions = islamicQuizData.filter(
+        question => question.category === category
+    );
+
+    currentQuizQuestions = [...currentQuizQuestions].sort(
+        () => Math.random() - 0.5
+    );
+
+    currentQuizIndex = 0;
+    currentQuizScore = 0;
+    currentQuizAnswered = false;
+
+    renderQuizQuestion();
+}
+
+function renderQuizQuestion() {
+    const content = document.getElementById("quiz-main-content");
+    if (!content) return;
+
+    if (currentQuizIndex >= currentQuizQuestions.length) {
+        renderQuizResult();
+        return;
+    }
+
+    const question = currentQuizQuestions[currentQuizIndex];
+
+    content.innerHTML = `
+        <div class="quiz-question-card">
+
+            <button class="quiz-back-btn" id="quiz-back">
+                ← All Categories
+            </button>
+
+            <div class="quiz-progress-info">
+                <span>Question ${currentQuizIndex + 1} of ${currentQuizQuestions.length}</span>
+                <span>Score: ${currentQuizScore}</span>
+            </div>
+
+            <div class="quiz-progress-bar">
+                <div style="width:${((currentQuizIndex + 1) / currentQuizQuestions.length) * 100}%"></div>
+            </div>
+
+            <h3 class="quiz-question">${question.question}</h3>
+
+            <div class="quiz-options">
+                ${question.options.map((option, index) => `
+                    <button class="quiz-option" data-answer="${index}">
+                        <span>${String.fromCharCode(65 + index)}</span>
+                        ${option}
+                    </button>
+                `).join("")}
+            </div>
+
+            <div id="quiz-feedback"></div>
+
+            <button id="quiz-next" class="quiz-next-btn" hidden>
+                Next Question →
+            </button>
+        </div>
+    `;
+
+    document.getElementById("quiz-back").addEventListener("click", () => {
+        renderIslamicQuiz();
+    });
+
+    content.querySelectorAll(".quiz-option").forEach(button => {
+        button.addEventListener("click", () => {
+            checkQuizAnswer(Number(button.dataset.answer));
+        });
+    });
+
+    document.getElementById("quiz-next").addEventListener("click", () => {
+        currentQuizIndex++;
+        currentQuizAnswered = false;
+        renderQuizQuestion();
+    });
+}
+
+function checkQuizAnswer(selectedAnswer) {
+    if (currentQuizAnswered) return;
+
+    currentQuizAnswered = true;
+
+    const question = currentQuizQuestions[currentQuizIndex];
+    const correct = selectedAnswer === question.answer;
+
+    if (correct) currentQuizScore++;
+
+    document.querySelectorAll(".quiz-option").forEach((button, index) => {
+        button.disabled = true;
+
+        if (index === question.answer) {
+            button.classList.add("correct");
+        } else if (index === selectedAnswer) {
+            button.classList.add("incorrect");
+        }
+    });
+
+    const feedback = document.getElementById("quiz-feedback");
+
+    feedback.innerHTML = `
+        <div class="quiz-explanation ${correct ? "correct" : "incorrect"}">
+            <strong>${correct ? "✓ Correct Answer!" : "✗ Correct answer shown above"}</strong>
+            <p>${question.explanation}</p>
+        </div>
+    `;
+
+    const nextButton = document.getElementById("quiz-next");
+    nextButton.hidden = false;
+
+    nextButton.textContent =
+        currentQuizIndex === currentQuizQuestions.length - 1
+            ? "See My Result →"
+            : "Next Question →";
+}
+
+function renderQuizResult() {
+    const content = document.getElementById("quiz-main-content");
+    if (!content) return;
+
+    const total = currentQuizQuestions.length;
+    const percentage = Math.round((currentQuizScore / total) * 100);
+
+    let message = "Keep learning! Every step brings more knowledge.";
+
+    if (percentage === 100) {
+        message = "Excellent! You answered every question correctly.";
+    } else if (percentage >= 70) {
+        message = "Great work! You have learned a lot.";
+    } else if (percentage >= 40) {
+        message = "Good effort! Keep improving your knowledge.";
+    }
+
+    content.innerHTML = `
+        <div class="quiz-result-card">
+            <div class="quiz-result-icon">🏆</div>
+            <h2>Quiz Completed!</h2>
+
+            <div class="quiz-result-score">${currentQuizScore}/${total}</div>
+
+            <h3>${percentage}% Correct</h3>
+
+            <p>${message}</p>
+
+            <button id="quiz-retry" class="quiz-next-btn">
+                ↻ Try Again
+            </button>
+
+            <button id="quiz-home" class="quiz-back-btn">
+                All Categories
+            </button>
+        </div>
+    `;
+
+    document.getElementById("quiz-retry").addEventListener("click", () => {
+        startIslamicQuiz(currentQuizQuestions[0].category);
+    });
+
+    document.getElementById("quiz-home").addEventListener("click", () => {
+        renderIslamicQuiz();
+    });
+}
+// ========================================
+// QIBLA FINDER — BY GURU
+// ========================================
+
+function renderQiblaFinder() {
+    const content = document.getElementById("page-content");
+    if (!content) return;
+
+    content.innerHTML = `
+        <div class="qibla-page">
+            <div class="qibla-hero">
+                <div class="qibla-icon">🧭</div>
+                <h2>Qibla Finder</h2>
+                <p>Find the direction of the Holy Kaaba</p>
+            </div>
+
+            <div class="qibla-card">
+                <div class="qibla-compass" id="qibla-compass">
+                    <div class="compass-north">N</div>
+                    <div class="compass-east">E</div>
+                    <div class="compass-south">S</div>
+                    <div class="compass-west">W</div>
+                    <div class="compass-needle" id="qibla-needle">
+                        <span>▲</span>
+                        <span>▼</span>
+                    </div>
+                    <div class="compass-center">🕋</div>
+                </div>
+
+                <div class="qibla-direction" id="qibla-direction">
+                    --°
+                </div>
+
+                <div class="qibla-indicator" id="qibla-indicator">
+                   🕋 Qibla direction will appear here
+                </div>
+
+                <p class="qibla-status" id="qibla-status">
+                    Location permission is required.
+                </p>
+
+                <button class="qibla-button" id="qibla-start">
+                    📍 Find Qibla Direction
+                </button>
+
+                <p class="qibla-note">
+                    Keep your phone flat and away from magnetic objects.
+                    Calibrate your compass if the direction seems inaccurate.
+                </p>
+            </div>
+        </div>
+    `;
+
+   document.getElementById("qibla-start").onclick = function () {
+    console.log("Qibla button clicked");
+    findQiblaDirection();
+};
+}
+
+// ========================================
+// REAL-TIME QIBLA COMPASS
+// ========================================
+
+let currentQiblaBearing = null;
+let currentCompassHeading = null;
+let compassListening = false;
+
+function updateQiblaCompass() {
+    if (
+        currentQiblaBearing === null ||
+        currentCompassHeading === null
+    ) return;
+
+    const relativeDirection =
+        (currentQiblaBearing - currentCompassHeading + 360) % 360;
+
+    const needle = document.getElementById("qibla-needle");
+    const indicator = document.getElementById("qibla-indicator");
+
+    if (needle) {
+        needle.style.transform = `rotate(${relativeDirection}deg)`;
+    }
+
+    if (indicator) {
+        let direction = "";
+
+        if (relativeDirection <= 15 || relativeDirection >= 345) {
+            direction = "You are facing Qibla!";
+        } else if (relativeDirection < 180) {
+            direction = "Turn your phone RIGHT towards Qibla";
+        } else {
+            direction = "Turn your phone LEFT towards Qibla";
+        }
+
+        indicator.textContent = "🕋 " + direction;
+    }
+}
+// ========================================
+// QIBLA FINDER - MAIN FUNCTION
+// ========================================
+
+async function findQiblaDirection() {
+    const status = document.getElementById("qibla-status");
+    const button = document.getElementById("qibla-start");
+
+    if (!status || !button) return;
+
+    button.disabled = true;
+    status.textContent = "Getting your location...";
+
+    if (!navigator.geolocation) {
+        status.textContent = "Location is not supported by your browser.";
+        button.disabled = false;
+        return;
+    }
+
+    navigator.geolocation.getCurrentPosition(
+        async position => {
+            const lat = position.coords.latitude;
+            const lon = position.coords.longitude;
+
+            const toRad = d => d * Math.PI / 180;
+            const toDeg = r => r * 180 / Math.PI;
+
+            const lat1 = toRad(lat);
+            const lat2 = toRad(21.4225);
+            const deltaLon = toRad(39.8262 - lon);
+
+            const y = Math.sin(deltaLon) * Math.cos(lat2);
+
+            const x =
+                Math.cos(lat1) * Math.sin(lat2) -
+                Math.sin(lat1) * Math.cos(lat2) * Math.cos(deltaLon);
+
+            currentQiblaBearing =
+                (toDeg(Math.atan2(y, x)) + 360) % 360;
+
+            document.getElementById("qibla-direction").textContent =
+                currentQiblaBearing.toFixed(1) + "°";
+
+            status.textContent = "Qibla direction calculated.";
+
+            if (typeof startRealTimeCompass === "function") {
+                await startRealTimeCompass();
+            }
+
+            button.disabled = false;
+        },
+        error => {
+            status.textContent =
+                error.code === 1
+                    ? "Please allow location permission."
+                    : "Unable to get location. Please try again.";
+
+            button.disabled = false;
+        },
+        {
+            enableHighAccuracy: true,
+            timeout: 15000,
+            maximumAge: 60000
+        }
+    );
 }

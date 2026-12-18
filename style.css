@@ -1230,3 +1230,2007 @@ body.dark-mode .birthday-person {
         padding: 14px;
     }
 }
+
+/* =====================================
+   PRAYER TIMES — BY GURU
+===================================== */
+
+.prayer-times-section {
+    margin: 25px 0;
+    padding: 22px;
+    background: var(--card-bg, #ffffff);
+    border: 1px solid rgba(8, 127, 91, 0.18);
+    border-radius: 16px;
+}
+
+.prayer-times-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 20px;
+}
+
+.prayer-time-row {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 20px 10px;
+    background: rgba(8, 127, 91, 0.08);
+    border: 1px solid rgba(8, 127, 91, 0.15);
+    border-radius: 12px;
+    text-align: center;
+}
+
+.prayer-time-row span {
+    font-weight: 600;
+    color: var(--text-color, #101c2c);
+}
+
+.prayer-time-row strong {
+    color: #087F5B;
+    font-size: 18px;
+}
+
+@media (max-width: 768px) {
+    .prayer-times-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .prayer-times-section {
+        padding: 16px;
+    }
+}
+
+@media (max-width: 380px) {
+    .prayer-times-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =========================================
+   GURU PREMIUM DASHBOARD COLOR UPGRADE
+   LIGHT + DARK MODE
+========================================= */
+
+/* LIGHT MODE */
+:root {
+    --background: #F3F7F4;
+    --white: #FFFFFF;
+    --text: #24352E;
+    --muted: #75857D;
+    --border: #E1EAE4;
+    --emerald: #087F5B;
+    --emerald-dark: #055B43;
+    --gold: #D6AD60;
+    --navy: #101C2C;
+}
+
+/* MAIN BACKGROUND */
+body {
+    background: var(--background);
+    color: var(--text);
+}
+
+/* TOP BAR */
+.topbar h1 {
+    color: var(--navy);
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+.icon-button,
+.profile-button,
+.menu-toggle {
+    border-radius: 13px;
+    box-shadow: 0 4px 14px rgba(16, 28, 44, 0.06);
+}
+
+/* WELCOME HERO */
+.welcome-section {
+    background:
+        radial-gradient(circle at 85% 20%, rgba(214,173,96,0.22), transparent 28%),
+        linear-gradient(120deg, #064B39 0%, #087F5B 55%, #119873 100%);
+    border: 1px solid rgba(214,173,96,0.25);
+    box-shadow: 0 12px 30px rgba(8,127,91,0.16);
+}
+
+.welcome-label {
+    color: #F0D18C;
+}
+
+.welcome-section h2 {
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+.crescent-decoration {
+    text-shadow: 0 5px 25px rgba(214,173,96,0.25);
+}
+
+/* DATE CARDS */
+.date-card {
+    background: linear-gradient(145deg, #FFFFFF, #F8FBF8);
+    border: 1px solid #DFEAE2;
+    border-radius: 18px;
+    box-shadow: 0 7px 22px rgba(25, 65, 45, 0.045);
+    transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.date-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 26px rgba(8,127,91,0.10);
+}
+
+.date-card h2 {
+    color: #173C30;
+    font-weight: 800;
+}
+
+.hijri-card {
+    border-left: 5px solid var(--gold);
+}
+
+/* SECTION HEADINGS */
+.section-heading h2 {
+    color: #173C30;
+    font-weight: 800;
+    letter-spacing: -0.3px;
+}
+
+.section-heading a {
+    font-weight: 700;
+}
+
+/* PRAYER TIMES */
+.prayer-times-section {
+    background: linear-gradient(145deg, #FFFFFF, #F3F8F4);
+    border: 1px solid #DDEAE1;
+    border-radius: 19px;
+    box-shadow: 0 8px 24px rgba(25,65,45,0.05);
+}
+
+.prayer-time-row {
+    background: linear-gradient(145deg, #EAF5EE, #F5F9F5);
+    border: 1px solid #D5E8DA;
+    border-radius: 14px;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.prayer-time-row:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 7px 16px rgba(8,127,91,0.10);
+}
+
+.prayer-time-row span {
+    color: #315B48;
+}
+
+.prayer-time-row strong {
+    color: #087F5B;
+    font-weight: 800;
+}
+
+/* NEXT PRAYER COUNTDOWN */
+.next-prayer-countdown {
+    background: linear-gradient(120deg, #064B39, #087F5B);
+    color: #FFFFFF;
+    border: 1px solid rgba(214,173,96,0.35);
+    border-radius: 15px;
+    padding: 20px;
+    margin-top: 18px;
+    text-align: center;
+    box-shadow: 0 7px 20px rgba(8,127,91,0.12);
+}
+
+.next-prayer-countdown p {
+    color: #E5F3ED;
+}
+
+.next-prayer-countdown h3 {
+    color: #F0D18C;
+}
+
+.next-prayer-countdown h2 {
+    color: #FFFFFF;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+/* ISLAMIC EVENT CARDS */
+.event-card {
+    background: linear-gradient(145deg, #FFFFFF, #F8FBF8);
+    border: 1px solid #E0EAE3;
+    border-radius: 17px;
+    box-shadow: 0 6px 20px rgba(25,65,45,0.04);
+    transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.event-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(8,127,91,0.10);
+}
+
+.event-icon {
+    background: #E5F3E9;
+    color: #087F5B;
+    border: 1px solid #D5E9DA;
+}
+
+/* BIRTHDAY SECTION */
+.birthday-person {
+    background: linear-gradient(145deg, #FFFFFF, #F7FAF7);
+    border: 1px solid #E0EAE3;
+    border-radius: 15px;
+    box-shadow: 0 5px 18px rgba(25,65,45,0.04);
+}
+
+.birthday-person h3 {
+    color: #087F5B;
+}
+
+/* BUTTONS */
+.event-actions button,
+.page-box button,
+.action-button,
+.namaz-category button {
+    background: linear-gradient(135deg, #087F5B, #0B9870);
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(8,127,91,0.12);
+    transition: 0.2s;
+}
+
+.event-actions button:hover,
+.page-box button:hover,
+.action-button:hover,
+.namaz-category button:hover {
+    background: linear-gradient(135deg, #055B43, #087F5B);
+    transform: translateY(-2px);
+}
+
+/* =========================================
+   PREMIUM DARK MODE
+========================================= */
+
+body.dark-mode {
+    --background: #0B1421;
+    --white: #172638;
+    --text: #E8F0F4;
+    --muted: #A3B2BE;
+    --border: #2B3D4E;
+    --emerald: #16A77A;
+    --emerald-dark: #087F5B;
+    --gold: #E5C46B;
+    --navy: #E8F0F4;
+
+    background: #0B1421;
+    color: #E8F0F4;
+}
+
+/* DARK TOP BAR */
+.dark-mode .topbar h1 {
+    color: #F1F5F9;
+}
+
+.dark-mode .icon-button,
+.dark-mode .menu-toggle {
+    background: #172638;
+    color: #E8F0F4;
+    border-color: #304457;
+}
+
+/* DARK DATE CARDS */
+.dark-mode .date-card,
+.dark-mode .event-card,
+.dark-mode .birthday-person {
+    background: linear-gradient(145deg, #172638, #1B2D40);
+    border-color: #304457;
+    box-shadow: 0 7px 22px rgba(0,0,0,0.14);
+}
+
+.dark-mode .date-card h2,
+.dark-mode .section-heading h2,
+.dark-mode .event-card h3 {
+    color: #F1F5F9;
+}
+
+.dark-mode .date-card span {
+    color: #65D6A8;
+}
+
+/* DARK PRAYER TIMES */
+.dark-mode .prayer-times-section {
+    background: linear-gradient(145deg, #172638, #1A2B3D);
+    border-color: #304457;
+}
+
+.dark-mode .prayer-time-row {
+    background: linear-gradient(145deg, #20384A, #1A3040);
+    border-color: #355568;
+}
+
+.dark-mode .prayer-time-row span {
+    color: #D5E5E8;
+}
+
+.dark-mode .prayer-time-row strong {
+    color: #65D6A8;
+}
+
+/* DARK EVENTS */
+.dark-mode .event-icon {
+    background: #1C4037;
+    color: #65D6A8;
+    border-color: #285B49;
+}
+
+.dark-mode .event-card p {
+    color: #B0BEC9;
+}
+
+/* DARK BIRTHDAYS */
+.dark-mode .birthday-person h3 {
+    color: #65D6A8;
+}
+
+/* DARK PAGE BOXES */
+.dark-mode .page-content {
+    background: #172638;
+    border-color: #304457;
+}
+
+.dark-mode .page-box {
+    background: #101C2C;
+    border-color: #304457;
+}
+
+/* DARK NAMAZ CATEGORIES */
+.dark-mode .namaz-category {
+    background: #172638;
+    border-color: #304457;
+}
+
+.dark-mode .namaz-category h3 {
+    color: #65D6A8;
+}
+
+/* DARK HOVER */
+.dark-mode .event-card:hover,
+.dark-mode .date-card:hover {
+    box-shadow: 0 12px 25px rgba(0,0,0,0.25);
+}
+
+/* SMOOTH COLOUR TRANSITION */
+body,
+.date-card,
+.event-card,
+.prayer-times-section,
+.prayer-time-row,
+.birthday-person,
+.page-content,
+.page-box,
+.namaz-category {
+    transition: background 0.25s ease,
+                color 0.25s ease,
+                border-color 0.25s ease,
+                box-shadow 0.25s ease;
+}
+
+/* =====================================
+   DARK MODE - SIDEBAR & DASHBOARD FIX
+===================================== */
+
+body.dark-mode {
+    background: #0B1421;
+    color: #E8F0F4;
+}
+
+/* MAIN MENU / SIDEBAR */
+.dark-mode .sidebar {
+    background: #101C2C;
+    color: #F1F5F9;
+    border-right: 1px solid #293B4D;
+}
+
+.dark-mode .brand {
+    border-bottom-color: #293B4D;
+}
+
+.dark-mode .menu-title {
+    color: #91A3B5;
+}
+
+.dark-mode .menu-item {
+    color: #C5D1DC;
+}
+
+.dark-mode .menu-item:hover,
+.dark-mode .menu-item.active {
+    background: #087F5B;
+    color: #FFFFFF;
+}
+
+.dark-mode .sidebar-footer {
+    color: #E5C46B;
+}
+
+/* DASHBOARD BACKGROUND */
+.dark-mode .main-content {
+    background: #0B1421;
+}
+
+.dark-mode .topbar h1,
+.dark-mode .section-heading h2 {
+    color: #F1F5F9;
+}
+
+/* DASHBOARD CARDS */
+.dark-mode .date-card,
+.dark-mode .event-card,
+.dark-mode .prayer-times-section,
+.dark-mode .birthday-person {
+    background: #172638;
+    border: 1px solid #304457;
+    color: #E8F0F4;
+}
+
+/* CARD TEXT */
+.dark-mode .date-card h2,
+.dark-mode .event-card h3 {
+    color: #F1F5F9;
+}
+
+.dark-mode .date-card p,
+.dark-mode .event-card p {
+    color: #AAB9C7;
+}
+
+/* PRAYER TIME BOXES */
+.dark-mode .prayer-time-row {
+    background: #20384A;
+    border-color: #355568;
+}
+
+.dark-mode .prayer-time-row span {
+    color: #E0EAF0;
+}
+
+.dark-mode .prayer-time-row strong {
+    color: #65D6A8;
+}
+
+/* DASHBOARD FOOTER */
+.dark-mode .main-footer {
+    border-top-color: #293B4D;
+    color: #A3B2BE;
+}
+
+/* =========================================
+   PREMIUM DASHBOARD — BY GURU
+========================================= */
+
+/* MAIN BACKGROUND */
+body {
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+.main-content {
+    background: var(--background);
+}
+
+/* TOPBAR */
+.topbar h1 {
+    font-weight: 800;
+    letter-spacing: -0.6px;
+}
+
+.icon-button,
+.profile-button {
+    border-radius: 15px;
+    transition: all 0.25s ease;
+}
+
+.icon-button:hover,
+.profile-button:hover {
+    transform: translateY(-2px);
+}
+
+/* PREMIUM WELCOME BANNER */
+.welcome-section {
+    position: relative;
+    isolation: isolate;
+    background: linear-gradient(
+        120deg,
+        #064E3B 0%,
+        #087F5B 55%,
+        #13A078 100%
+    );
+    border: 1px solid rgba(214, 173, 96, 0.35);
+    border-radius: 24px;
+    box-shadow: 0 14px 35px rgba(8, 127, 91, 0.18);
+    overflow: hidden;
+}
+
+.welcome-section::after {
+    content: "";
+    position: absolute;
+    width: 220px;
+    height: 220px;
+    right: -75px;
+    top: -100px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 50%;
+    box-shadow:
+        0 0 0 25px rgba(255,255,255,0.025),
+        0 0 0 50px rgba(255,255,255,0.02);
+    z-index: -1;
+}
+
+.welcome-label {
+    color: #F0D99D;
+    font-weight: 600;
+}
+
+.welcome-section h2 {
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+.crescent-decoration {
+    color: #E5C46B;
+    text-shadow: 0 5px 25px rgba(229, 196, 107, 0.25);
+}
+
+/* PREMIUM DATE CARDS */
+.date-card {
+    position: relative;
+    border-radius: 21px;
+    padding: 27px;
+    border: 1px solid var(--border);
+    box-shadow: 0 8px 24px rgba(16, 28, 44, 0.055);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    overflow: hidden;
+}
+
+.date-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 30px rgba(16, 28, 44, 0.10);
+}
+
+.hijri-card {
+    border-left: 4px solid #D6AD60;
+}
+
+.date-card p {
+    font-weight: 600;
+    letter-spacing: 2px;
+}
+
+.date-card h2 {
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+/* PRAYER TIMES */
+.prayer-times-section {
+    border-radius: 22px;
+    padding: 25px;
+    border: 1px solid rgba(8, 127, 91, 0.18);
+    box-shadow: 0 8px 25px rgba(16, 28, 44, 0.055);
+}
+
+.prayer-time-row {
+    border-radius: 15px;
+    padding: 18px 12px;
+    transition: all 0.25s ease;
+}
+
+.prayer-time-row:hover {
+    transform: translateY(-3px);
+    border-color: #D6AD60;
+}
+
+.prayer-time-row strong {
+    font-weight: 800;
+}
+
+/* NEXT PRAYER COUNTDOWN */
+#next-prayer-countdown {
+    margin-top: 20px;
+    padding: 22px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #087F5B, #055B43);
+    color: #FFFFFF;
+    box-shadow: 0 8px 22px rgba(8, 127, 91, 0.16);
+}
+
+#next-prayer-countdown h3 {
+    color: #F0D99D;
+    font-weight: 800;
+}
+
+#next-prayer-countdown h2 {
+    color: #FFFFFF;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+/* EVENT CARDS */
+.event-card {
+    border-radius: 19px;
+    transition: all 0.25s ease;
+    box-shadow: 0 6px 20px rgba(16, 28, 44, 0.04);
+}
+
+.event-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 13px 28px rgba(16, 28, 44, 0.09);
+}
+
+/* SIDEBAR */
+.sidebar {
+    transition: background 0.3s ease;
+}
+
+.menu-item {
+    border-radius: 11px;
+    transition: all 0.2s ease;
+}
+
+/* =========================================
+   PREMIUM DARK MODE
+========================================= */
+
+body.dark-mode {
+    --background: #091522;
+    --white: #142538;
+    --text: #EDF3F7;
+    --muted: #A6B5C4;
+    --border: #293D50;
+
+    background: #091522;
+    color: #EDF3F7;
+}
+
+.dark-mode .main-content {
+    background: #091522;
+}
+
+.dark-mode .topbar h1,
+.dark-mode .section-heading h2 {
+    color: #F5F7FA;
+}
+
+.dark-mode .topbar p {
+    color: #A6B5C4;
+}
+
+.dark-mode .icon-button {
+    background: #172B3D;
+    border-color: #30465A;
+    color: #F5F7FA;
+}
+
+/* DARK SIDEBAR */
+.dark-mode .sidebar {
+    background: #0D1B2A;
+    color: #F1F5F9;
+    border-right: 1px solid #263A4D;
+}
+
+.dark-mode .menu-item {
+    color: #C5D1DC;
+}
+
+.dark-mode .menu-item:hover,
+.dark-mode .menu-item.active {
+    background: linear-gradient(100deg, #087F5B, #0B9870);
+    color: #FFFFFF;
+}
+
+/* DARK DATE CARDS */
+.dark-mode .date-card,
+.dark-mode .event-card,
+.dark-mode .prayer-times-section {
+    background: linear-gradient(145deg, #172B3D, #132436);
+    border: 1px solid #30465A;
+    box-shadow: 0 9px 25px rgba(0, 0, 0, 0.16);
+}
+
+.dark-mode .date-card h2,
+.dark-mode .event-card h3 {
+    color: #F5F7FA;
+}
+
+.dark-mode .date-card p,
+.dark-mode .event-card p {
+    color: #AAB9C7;
+}
+
+.dark-mode .date-card span {
+    color: #72D6AF;
+}
+
+/* DARK PRAYER BOXES */
+.dark-mode .prayer-time-row {
+    background: #20384A;
+    border: 1px solid #355268;
+}
+
+.dark-mode .prayer-time-row span {
+    color: #E8F0F5;
+}
+
+.dark-mode .prayer-time-row strong {
+    color: #72D6AF;
+}
+
+/* DARK FOOTER */
+.dark-mode .main-footer {
+    border-top-color: #293D50;
+    color: #A6B5C4;
+}
+
+/* MOBILE REFINEMENT */
+@media (max-width: 650px) {
+    .welcome-section {
+        border-radius: 21px;
+        padding: 25px;
+        min-height: 205px;
+    }
+
+    .date-card {
+        border-radius: 20px;
+        padding: 25px;
+    }
+
+    .date-card h2 {
+        font-size: 23px;
+    }
+
+    .prayer-times-section {
+        border-radius: 20px;
+        padding: 19px;
+    }
+
+    .event-card {
+        border-radius: 18px;
+    }
+}
+
+/* =====================================
+   PREMIUM SIDEBAR TYPOGRAPHY
+===================================== */
+
+.sidebar {
+    font-family: "Inter", "Segoe UI", sans-serif;
+}
+
+.brand {
+    letter-spacing: -0.4px;
+}
+
+.menu-title {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+}
+
+.menu-item {
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.1px;
+}
+
+.menu-item.active {
+    font-weight: 700;
+}
+
+.menu-item i,
+.menu-item svg {
+    width: 19px;
+    height: 19px;
+}
+
+.sidebar-footer {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+}
+
+/* DARK MODE */
+.dark-mode .menu-title {
+    color: #D6AD60;
+}
+
+.dark-mode .menu-item {
+    color: #D5E0E8;
+}
+
+.dark-mode .menu-item.active {
+    color: #FFFFFF;
+}
+/* ========================================
+   AYAH OF THE DAY — PREMIUM DESIGN
+======================================== */
+
+.ayah-section {
+    margin: 28px 0;
+}
+
+.ayah-section .section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.ayah-section .section-heading h2 {
+    color: var(--text);
+    font-size: 22px;
+    font-weight: 750;
+    margin-bottom: 5px;
+}
+
+.ayah-section .section-heading p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.ayah-badge {
+    background: rgba(8, 127, 91, 0.12);
+    color: var(--emerald);
+    border: 1px solid rgba(8, 127, 91, 0.2);
+    border-radius: 30px;
+    padding: 7px 13px;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    white-space: nowrap;
+}
+
+.ayah-card {
+    position: relative;
+    overflow: hidden;
+    padding: 28px;
+    border-radius: 20px;
+    background: linear-gradient(
+        135deg,
+        #087F5B 0%,
+        #055B43 55%,
+        #101C2C 100%
+    );
+    color: #FFFFFF;
+    box-shadow: 0 12px 30px rgba(8, 127, 91, 0.16);
+}
+
+.ayah-card::after {
+    content: "۞";
+    position: absolute;
+    right: 18px;
+    top: 8px;
+    font-size: 100px;
+    color: rgba(255, 255, 255, 0.07);
+    pointer-events: none;
+}
+
+.ayah-label {
+    position: relative;
+    z-index: 1;
+    color: #E5C987;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+    margin: 14px 0 10px;
+}
+
+.ayah-label:first-child {
+    margin-top: 0;
+}
+
+.ayah-arabic {
+    position: relative;
+    z-index: 1;
+    color: #FFFFFF;
+    font-family: "Traditional Arabic", "Noto Naskh Arabic", serif;
+    font-size: 32px;
+    line-height: 2;
+    text-align: center;
+    padding: 15px 5px;
+}
+
+.ayah-divider {
+    height: 1px;
+    background: rgba(255, 255, 255, 0.2);
+    margin: 12px 0 18px;
+}
+
+.ayah-transliteration {
+    position: relative;
+    z-index: 1;
+    color: #F1E8D4;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.ayah-translation {
+    position: relative;
+    z-index: 1;
+    color: #FFFFFF;
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+.ayah-reference {
+    position: relative;
+    z-index: 1;
+    display: inline-block;
+    margin-top: 20px;
+    padding: 8px 14px;
+    border-radius: 30px;
+    background: rgba(255, 255, 255, 0.12);
+    color: #F5D995;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* Mobile responsive */
+@media (max-width: 600px) {
+    .ayah-section {
+        margin: 20px 0;
+    }
+
+    .ayah-section .section-heading h2 {
+        font-size: 19px;
+    }
+
+    .ayah-card {
+        padding: 20px 16px;
+        border-radius: 16px;
+    }
+
+    .ayah-arabic {
+        font-size: 27px;
+        line-height: 1.9;
+    }
+
+    .ayah-transliteration,
+    .ayah-translation {
+        font-size: 14px;
+    }
+}
+
+/* Dark mode */
+body.dark-mode .ayah-card {
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+}
+
+body.dark-mode .ayah-badge {
+    background: rgba(8, 127, 91, 0.2);
+    color: #69D6AE;
+    border-color: rgba(105, 214, 174, 0.25);
+}
+/* ========================================
+   DIGITAL TASBEEH — PREMIUM DESIGN
+======================================== */
+
+.tasbeeh-page {
+    max-width: 850px;
+    margin: 25px auto;
+    padding: 10px;
+}
+
+.tasbeeh-hero {
+    text-align: center;
+    padding: 30px 20px;
+    margin-bottom: 22px;
+    border-radius: 22px;
+    background: linear-gradient(135deg, #087F5B, #055B43);
+    color: white;
+}
+
+.tasbeeh-hero-icon {
+    font-size: 42px;
+}
+
+.tasbeeh-hero h2 {
+    margin: 12px 0 6px;
+    font-size: 27px;
+    font-weight: 800;
+}
+
+.tasbeeh-hero p {
+    margin: 0;
+    color: #E2F5EC;
+}
+
+.tasbeeh-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 30px 22px;
+    text-align: center;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.06);
+}
+
+.tasbeeh-card label,
+.tasbeeh-targets > span {
+    display: block;
+    text-align: left;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+}
+
+#tasbeeh-zikr {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--background);
+    color: var(--text);
+    font-size: 15px;
+    font-weight: 600;
+    outline: none;
+}
+
+.tasbeeh-arabic {
+    margin: 28px 0;
+    color: var(--gold);
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 1.8;
+    direction: rtl;
+}
+
+.tasbeeh-counter {
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 25px 15px;
+}
+
+.tasbeeh-count-label {
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+#tasbeeh-count {
+    color: var(--emerald);
+    font-size: 68px;
+    font-weight: 800;
+    line-height: 1.3;
+    font-variant-numeric: tabular-nums;
+}
+
+#tasbeeh-target-label {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.tasbeeh-progress {
+    width: 100%;
+    height: 9px;
+    background: var(--border);
+    border-radius: 20px;
+    overflow: hidden;
+    margin-top: 20px;
+}
+
+#tasbeeh-progress-bar {
+    width: 0;
+    height: 100%;
+    background: linear-gradient(90deg, #087F5B, #D6AD60);
+    border-radius: 20px;
+    transition: width 0.3s ease;
+}
+
+#tasbeeh-progress-text {
+    color: var(--muted);
+    font-size: 13px;
+    margin: 10px 0 25px;
+}
+
+.tasbeeh-targets {
+    margin-bottom: 25px;
+}
+
+.tasbeeh-targets > div {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+}
+
+.tasbeeh-target-btn {
+    min-width: 65px;
+    padding: 11px 18px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--background);
+    color: var(--text);
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.tasbeeh-target-btn.active {
+    background: var(--emerald);
+    border-color: var(--emerald);
+    color: white;
+}
+
+.tasbeeh-add-btn {
+    width: 135px;
+    height: 135px;
+    border: 8px solid rgba(214, 173, 96, 0.25);
+    border-radius: 50%;
+    background: linear-gradient(145deg, #087F5B, #055B43);
+    color: white;
+    font-size: 55px;
+    font-weight: 400;
+    cursor: pointer;
+    box-shadow: 0 8px 22px rgba(8, 127, 91, 0.25);
+    transition: transform 0.15s ease;
+}
+
+.tasbeeh-add-btn:active {
+    transform: scale(0.94);
+}
+
+.tasbeeh-tap-text {
+    color: var(--muted);
+    font-size: 13px;
+    margin: 10px 0 22px;
+}
+
+.tasbeeh-reset-btn {
+    padding: 11px 22px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: transparent;
+    color: var(--text);
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.tasbeeh-saved {
+    color: var(--emerald);
+    font-size: 12px;
+    margin: 22px 0 0;
+}
+
+body.dark-mode .tasbeeh-card {
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.18);
+}
+
+body.dark-mode .tasbeeh-add-btn {
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+@media (max-width: 600px) {
+    .tasbeeh-page {
+        margin: 12px auto;
+        padding: 5px;
+    }
+
+    .tasbeeh-card {
+        padding: 22px 15px;
+    }
+
+    .tasbeeh-hero h2 {
+        font-size: 23px;
+    }
+
+    .tasbeeh-arabic {
+        font-size: 25px;
+    }
+
+    #tasbeeh-count {
+        font-size: 58px;
+    }
+}
+
+/* ========================================
+   DAILY DUAS — PREMIUM GURU DESIGN
+======================================== */
+
+.daily-duas-page {
+    max-width: 1100px;
+    margin: 20px auto;
+    padding: 8px;
+}
+
+.duas-hero {
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+    padding: 38px 20px;
+    margin-bottom: 25px;
+    border-radius: 22px;
+    background: linear-gradient(135deg, #087F5B, #055B43, #101C2C);
+    color: #FFFFFF;
+}
+
+.duas-hero::before {
+    content: "";
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    border: 1px solid rgba(214, 173, 96, 0.25);
+    border-radius: 50%;
+    top: -95px;
+    right: -45px;
+}
+
+.duas-hero-icon {
+    font-size: 42px;
+    margin-bottom: 10px;
+}
+
+.duas-hero h2 {
+    font-size: 27px;
+    font-weight: 800;
+    margin: 5px 0 8px;
+}
+
+.duas-hero p {
+    color: #E2F5EC;
+    margin: 0 0 18px;
+}
+
+.duas-hero > span {
+    display: inline-block;
+    color: #D6AD60;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    border: 1px solid rgba(214, 173, 96, 0.5);
+    border-radius: 30px;
+    padding: 8px 15px;
+}
+
+.duas-category-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.duas-category-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+    gap: 9px;
+    padding: 20px;
+    min-height: 145px;
+    border: 1px solid var(--border);
+    border-radius: 17px;
+    background: var(--white);
+    color: var(--text);
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.duas-category-card:hover,
+.duas-category-card.active {
+    border-color: var(--emerald);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 22px rgba(8, 127, 91, 0.10);
+}
+
+.duas-category-card.active {
+    background: rgba(8, 127, 91, 0.07);
+}
+
+.duas-category-icon {
+    font-size: 27px;
+}
+
+.duas-category-card strong {
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.duas-category-card small {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.duas-section-title {
+    margin: 25px 0 18px;
+}
+
+.duas-section-title h3 {
+    color: var(--text);
+    font-size: 21px;
+    font-weight: 800;
+    margin: 0 0 5px;
+}
+
+.duas-section-title p {
+    color: var(--muted);
+    font-size: 13px;
+    margin: 0;
+}
+
+.dua-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 19px;
+    padding: 24px;
+    margin-bottom: 18px;
+    box-shadow: 0 7px 22px rgba(0, 0, 0, 0.04);
+}
+
+.dua-card-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid var(--border);
+}
+
+.dua-card-heading span {
+    color: var(--gold);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.dua-card-heading strong {
+    color: var(--text);
+    font-size: 15px;
+    text-align: right;
+}
+
+.dua-arabic {
+    color: var(--emerald);
+    font-size: 27px;
+    font-weight: 700;
+    line-height: 2;
+    text-align: center;
+    padding: 25px 8px;
+    border-bottom: 1px solid var(--border);
+}
+
+.dua-info {
+    margin-top: 20px;
+}
+
+.dua-info span {
+    color: var(--gold);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.dua-info p {
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.8;
+    margin: 7px 0 0;
+}
+
+.dua-reference {
+    margin-top: 20px;
+    padding: 11px 13px;
+    border-radius: 10px;
+    background: var(--background);
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.dua-copy-btn {
+    margin-top: 17px;
+    padding: 11px 17px;
+    border: 1px solid var(--emerald);
+    border-radius: 10px;
+    background: transparent;
+    color: var(--emerald);
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.dua-copy-btn:hover {
+    background: var(--emerald);
+    color: #FFFFFF;
+}
+
+body.dark-mode .duas-category-card.active {
+    background: rgba(8, 127, 91, 0.18);
+}
+
+body.dark-mode .dua-card {
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.16);
+}
+
+@media (max-width: 700px) {
+    .duas-category-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .duas-category-card {
+        padding: 15px;
+        min-height: 130px;
+    }
+
+    .duas-hero {
+        padding: 30px 15px;
+    }
+
+    .duas-hero h2 {
+        font-size: 23px;
+    }
+
+    .dua-card {
+        padding: 18px 15px;
+    }
+
+    .dua-arabic {
+        font-size: 23px;
+    }
+}
+
+@media (max-width: 380px) {
+    .duas-category-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ========================================
+   ISLAMIC QUIZ — PREMIUM GURU DESIGN
+======================================== */
+
+.islamic-quiz-page {
+    max-width: 1000px;
+    margin: 20px auto;
+    padding: 8px;
+}
+
+.quiz-hero {
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+    padding: 38px 20px;
+    margin-bottom: 25px;
+    border-radius: 22px;
+    background: linear-gradient(135deg, #087F5B, #055B43, #101C2C);
+    color: #FFFFFF;
+}
+
+.quiz-hero-icon {
+    font-size: 43px;
+    margin-bottom: 10px;
+}
+
+.quiz-hero h2 {
+    font-size: 27px;
+    font-weight: 800;
+    margin: 5px 0 8px;
+}
+
+.quiz-hero p {
+    color: #E2F5EC;
+    margin: 0 0 17px;
+}
+
+.quiz-hero > span {
+    display: inline-block;
+    color: #D6AD60;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    border: 1px solid rgba(214, 173, 96, 0.5);
+    border-radius: 30px;
+    padding: 8px 15px;
+}
+
+.quiz-section-heading {
+    margin: 25px 0 18px;
+}
+
+.quiz-section-heading h3 {
+    color: var(--text);
+    font-size: 21px;
+    font-weight: 800;
+    margin: 0 0 6px;
+}
+
+.quiz-section-heading p {
+    color: var(--muted);
+    font-size: 13px;
+    margin: 0;
+}
+
+.quiz-category-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.quiz-category-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    min-height: 155px;
+    padding: 22px;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    background: var(--white);
+    color: var(--text);
+    text-align: left;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.quiz-category-card:hover {
+    border-color: var(--emerald);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 22px rgba(8, 127, 91, 0.10);
+}
+
+.quiz-category-card > span {
+    font-size: 30px;
+}
+
+.quiz-category-card strong {
+    font-size: 16px;
+    font-weight: 800;
+}
+
+.quiz-category-card small {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.quiz-info-card {
+    margin-top: 24px;
+    padding: 20px;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--gold);
+    border-radius: 14px;
+    background: var(--white);
+}
+
+.quiz-info-card strong {
+    color: var(--text);
+}
+
+.quiz-info-card p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+    margin-bottom: 0;
+}
+
+.quiz-question-card,
+.quiz-result-card {
+    padding: 25px;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    background: var(--white);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.05);
+}
+
+.quiz-back-btn {
+    padding: 10px 15px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--background);
+    color: var(--text);
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.quiz-progress-info {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 25px;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.quiz-progress-bar {
+    width: 100%;
+    height: 8px;
+    margin: 12px 0 28px;
+    overflow: hidden;
+    border-radius: 20px;
+    background: var(--border);
+}
+
+.quiz-progress-bar > div {
+    height: 100%;
+    border-radius: 20px;
+    background: linear-gradient(90deg, #087F5B, #D6AD60);
+    transition: width 0.3s ease;
+}
+
+.quiz-question {
+    color: var(--text);
+    font-size: 20px;
+    line-height: 1.6;
+    margin-bottom: 23px;
+}
+
+.quiz-options {
+    display: grid;
+    gap: 12px;
+}
+
+.quiz-option {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    width: 100%;
+    padding: 15px;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    background: var(--background);
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.quiz-option:hover:not(:disabled) {
+    border-color: var(--emerald);
+    background: rgba(8, 127, 91, 0.07);
+}
+
+.quiz-option > span {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+    background: var(--white);
+    color: var(--emerald);
+    font-weight: 800;
+}
+
+.quiz-option.correct {
+    border-color: #16A34A;
+    background: rgba(22, 163, 74, 0.10);
+}
+
+.quiz-option.incorrect {
+    border-color: #DC5656;
+    background: rgba(220, 86, 86, 0.10);
+}
+
+.quiz-explanation {
+    margin-top: 20px;
+    padding: 17px;
+    border-radius: 13px;
+    background: var(--background);
+    color: var(--text);
+}
+
+.quiz-explanation.correct {
+    border-left: 4px solid #16A34A;
+}
+
+.quiz-explanation.incorrect {
+    border-left: 4px solid #DC5656;
+}
+
+.quiz-explanation p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+    margin-bottom: 0;
+}
+
+.quiz-next-btn {
+    display: block;
+    width: 100%;
+    margin-top: 20px;
+    padding: 14px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #087F5B, #055B43);
+    color: white;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.quiz-result-card {
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.quiz-result-icon {
+    font-size: 55px;
+}
+
+.quiz-result-card h2 {
+    color: var(--text);
+    font-size: 25px;
+    margin: 15px 0;
+}
+
+.quiz-result-score {
+    color: var(--emerald);
+    font-size: 65px;
+    font-weight: 900;
+    margin: 15px 0 5px;
+}
+
+.quiz-result-card h3 {
+    color: var(--gold);
+}
+
+.quiz-result-card p {
+    color: var(--muted);
+    line-height: 1.7;
+    margin: 15px 0 25px;
+}
+
+.quiz-result-card .quiz-back-btn {
+    display: block;
+    width: 100%;
+    margin-top: 12px;
+}
+
+body.dark-mode .quiz-category-card:hover {
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.2);
+}
+
+@media (max-width: 600px) {
+    .islamic-quiz-page {
+        margin: 12px auto;
+        padding: 5px;
+    }
+
+    .quiz-hero {
+        padding: 30px 15px;
+    }
+
+    .quiz-hero h2 {
+        font-size: 23px;
+    }
+
+    .quiz-category-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .quiz-category-card {
+        min-height: 130px;
+        padding: 18px;
+    }
+
+    .quiz-question-card {
+        padding: 18px 14px;
+    }
+
+    .quiz-question {
+        font-size: 18px;
+    }
+
+    .quiz-option {
+        padding: 12px;
+    }
+}
+/* UNIFORM MAIN MENU FONT SIZE */
+.menu-item,
+.menu-item .menu-text {
+    font-size: 14px !important;
+    font-weight: 600;
+}
+/* ========================================
+   QIBLA FINDER — PREMIUM DESIGN
+======================================== */
+
+.qibla-page {
+    max-width: 750px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.qibla-hero {
+    text-align: center;
+    padding: 30px 20px;
+    background: linear-gradient(135deg, #087F5B, #055B43);
+    color: white;
+    border-radius: 20px;
+    margin-bottom: 25px;
+}
+
+.qibla-icon {
+    font-size: 45px;
+    margin-bottom: 10px;
+}
+
+.qibla-hero h2 {
+    margin: 0 0 8px;
+    font-size: 26px;
+}
+
+.qibla-hero p {
+    margin: 0;
+    opacity: 0.85;
+}
+
+.qibla-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 30px 20px;
+    text-align: center;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
+}
+
+.qibla-compass {
+    width: 260px;
+    height: 260px;
+    max-width: 100%;
+    margin: 0 auto 25px;
+    border: 8px solid var(--emerald);
+    border-radius: 50%;
+    position: relative;
+    background: radial-gradient(circle, var(--white), var(--background));
+    box-shadow: 0 0 0 8px rgba(8, 127, 91, 0.10);
+}
+
+.compass-north,
+.compass-south,
+.compass-east,
+.compass-west {
+    position: absolute;
+    font-weight: 800;
+    color: var(--text);
+}
+
+.compass-north {
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #DC4545;
+}
+
+.compass-south {
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.compass-east {
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.compass-west {
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.compass-needle {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    left: 0;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 55px;
+    color: var(--gold);
+    transition: transform 0.5s ease;
+    pointer-events: none;
+}
+
+.compass-needle span:first-child {
+    color: #087F5B;
+}
+
+.compass-needle span:last-child {
+    color: #DC4545;
+    transform: rotate(180deg);
+}
+
+.compass-center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 25px;
+    background: var(--white);
+    border-radius: 50%;
+    padding: 8px;
+}
+
+.qibla-direction {
+    font-size: 35px;
+    font-weight: 800;
+    color: var(--emerald);
+    margin-bottom: 10px;
+}
+
+.qibla-status {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.qibla-button {
+    background: linear-gradient(135deg, #087F5B, #055B43);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 14px 25px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    width: 100%;
+    max-width: 300px;
+}
+
+.qibla-button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.qibla-note {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.7;
+    margin-top: 22px;
+}
+
+body.dark-mode .qibla-card {
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+
+@media (max-width: 480px) {
+    .qibla-page {
+        padding: 12px;
+    }
+
+    .qibla-compass {
+        width: 230px;
+        height: 230px;
+    }
+}
+/* QIBLA DIRECTION INDICATOR */
+
+.qibla-indicator {
+    margin: 18px auto 5px;
+    padding: 16px;
+    max-width: 380px;
+    border: 1px solid var(--gold);
+    border-radius: 14px;
+    background: rgba(8, 127, 91, 0.10);
+    color: var(--emerald);
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.6;
+    text-align: center;
+}
+
+body.dark-mode .qibla-indicator {
+    background: rgba(8, 127, 91, 0.18);
+    color: #65D6AE;
+}
