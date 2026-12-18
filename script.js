@@ -125,7 +125,7 @@ const pageContent = document.getElementById("page-content");
 const dashboardPage = document.getElementById("dashboard-page");
 const dashboardEvents = document.getElementById("dashboard-events");
 const themeButton = document.getElementById("theme-toggle");
-
+const profileButton = document.querySelector(".profile-button");
 // 4. DISPLAY TODAY'S DATE
 
 function updateTodayDate() {
@@ -971,26 +971,29 @@ function renderAppearance() {
 
     const description = document.createElement("p");
     description.textContent =
-        "Choose how your Islamic Calendar looks.";
+        "Choose your favourite theme for Islamic Calendar.";
 
     const box = document.createElement("div");
     box.className = "page-box";
 
-    const lightButton = document.createElement("button");
-    lightButton.textContent = "☀ Light Mode";
+    const themes = [
+        { name: "☀ Light Mode", value: "light" },
+        { name: "☾ Dark Mode", value: "dark" },
+        { name: "💛 Royal Yellow", value: "yellow" },
+        { name: "🌙 Midnight Navy", value: "midnight" }
+    ];
 
-    const darkButton = document.createElement("button");
-    darkButton.textContent = "☾ Dark Mode";
+    themes.forEach(theme => {
+        const button = document.createElement("button");
 
-    lightButton.addEventListener("click", () => {
-        setTheme("light");
+        button.textContent = theme.name;
+        button.addEventListener("click", () => {
+            setTheme(theme.value);
+        });
+
+        box.appendChild(button);
     });
 
-    darkButton.addEventListener("click", () => {
-        setTheme("dark");
-    });
-
-    box.append(lightButton, darkButton);
     pageContent.append(heading, description, box);
 }
 
@@ -1030,28 +1033,46 @@ function renderSettings() {
 
 // 19. DARK AND LIGHT MODE
 
+
 function setTheme(theme) {
-    const isDark = theme === "dark";
 
-    document.body.classList.toggle("dark-mode", isDark);
+    // Remove all previous theme classes
+    document.body.classList.remove(
+        "dark-mode",
+        "theme-ocean",
+        "theme-yellow",
+        "theme-midnight"
+    );
 
-    if (themeButton) {
-        themeButton.textContent = isDark ? "☀" : "☾";
+    // Apply selected theme
+    switch (theme) {
+
+        case "dark":
+            document.body.classList.add("dark-mode");
+            break;
+
+        case "yellow":
+            document.body.classList.add("theme-yellow");
+            break;
+
+        case "midnight":
+            document.body.classList.add("theme-midnight");
+            break;
+
+        case "light":
+        default:
+            theme = "light";
+            break;
     }
 
+    // Update theme button
+    if (themeButton) {
+        themeButton.textContent =
+            (theme === "dark" || theme === "midnight") ? "☀" : "☾";
+    }
+
+    // Save selected theme
     localStorage.setItem("guru-theme", theme);
-}
-
-const savedTheme = localStorage.getItem("guru-theme") || "light";
-
-setTheme(savedTheme);
-
-if (themeButton) {
-    themeButton.addEventListener("click", () => {
-        const isDark = document.body.classList.contains("dark-mode");
-
-        setTheme(isDark ? "light" : "dark");
-    });
 }
 
 // 20. START APPLICATION
@@ -4272,4 +4293,87 @@ async function findQiblaDirection() {
             maximumAge: 60000
         }
     );
+}
+// =================================
+// ABOUT ME — BY GURU
+// =================================
+
+function renderAboutMe() {
+    pageContent.innerHTML = "";
+
+    const heading = document.createElement("h2");
+    heading.textContent = "☪ About Me — By GURU";
+
+    const description = document.createElement("p");
+    description.textContent = "Student • Technology Enthusiast • Future Developer";
+
+    const box = document.createElement("div");
+    box.className = "page-box about-me-card";
+
+   box.innerHTML = `
+
+    <div class="guru-digital-id">
+        <div class="guru-id-header">
+            <span>☪ GURU</span>
+            <span class="guru-id-label">DIGITAL ID</span>
+        </div>
+
+        <div class="guru-id-profile">
+            <div class="guru-id-avatar">G</div>
+
+            <div class="guru-id-info">
+                <h2>Umar</h2>
+                <p>Technology Enthusiast</p>
+                <span>BY GURU</span>
+            </div>
+        </div>
+
+        <div class="guru-id-divider"></div>
+
+        <div class="guru-id-details">
+            <p><strong>Education:</strong> Grade 12 — Science</p>
+            <p><strong>Country:</strong> Nepal</p>
+            <p><strong>Interests:</strong> Programming & Technology</p>
+        </div>
+
+        <div class="guru-id-footer">
+            DREAM • LEARN • BUILD • GROW
+        </div>
+    </div>
+
+    <h2>GURU</h2>
+
+    <p><strong>Name:</strong> Umar</p>
+    <p><strong>Username:</strong> GURU</p>
+    <p><strong>Education:</strong> Grade 12 — Science</p>
+    <p><strong>Country:</strong> Nepal</p>
+    <p><strong>Interests:</strong> Technology, Computers, Programming, Graphic Design and Cricket</p>
+    <p><strong>Goal:</strong> Become successful and independent, and make my family proud.</p>
+
+    <div class="about-motivation">
+        <h3>✨ My Motivation</h3>
+        <p>
+            Dream big, work hard, stay humble and trust Allah.
+            Every small step you take today brings you closer to
+            your dreams. Never give up, because success is not
+            about how fast you reach your destination, but how
+            consistently you keep moving forward. InshaAllah,
+            one day your hard work will make your family proud.
+        </p>
+    </div>
+`;
+    
+
+    pageTitle.textContent = "About Me";
+    pageSubtitle.textContent = "The person behind GURU";
+
+    dashboardPage.hidden = true;
+    pageContent.hidden = false;
+
+    pageContent.append(heading, description, box);
+}
+
+// Open About Me when G is clicked
+if (profileButton) {
+    profileButton.addEventListener("click", renderAboutMe);
 }

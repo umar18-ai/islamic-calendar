@@ -3234,3 +3234,565 @@ body.dark-mode .qibla-indicator {
     background: rgba(8, 127, 91, 0.18);
     color: #65D6AE;
 }
+
+/* =========================================
+   GURU THEME SYSTEM — OCEAN BLUE & MIDNIGHT NAVY
+========================================= */
+
+/* OCEAN BLUE THEME */
+body.theme-ocean {
+    --emerald: #2457C5;
+    --emerald-dark: #193F98;
+    --gold: #D6AD60;
+    --navy: #17345F;
+    --background: #F1F5FC;
+    --white: #FFFFFF;
+    --text: #1D2D45;
+    --muted: #718096;
+    --border: #DCE5F2;
+}
+
+/* MIDNIGHT NAVY THEME */
+body.theme-midnight {
+    --emerald: #4D91E8;
+    --emerald-dark: #2868B8;
+    --gold: #E5C46B;
+    --navy: #EAF1FA;
+    --background: #091522;
+    --white: #142538;
+    --text: #EDF3F7;
+    --muted: #A6B5C4;
+    --border: #293D50;
+    background: #091522;
+    color: #EDF3F7;
+}
+
+/* THEME SIDEBAR */
+body.theme-ocean .sidebar {
+    background: #17345F;
+}
+
+body.theme-midnight .sidebar {
+    background: #0D1B2A;
+    border-right: 1px solid #293D50;
+}
+
+/* ACTIVE MENU */
+body.theme-ocean .menu-item.active,
+body.theme-ocean .menu-item:hover {
+    background: #2457C5;
+    color: white;
+}
+
+body.theme-midnight .menu-item.active,
+body.theme-midnight .menu-item:hover {
+    background: #2868B8;
+    color: white;
+}
+
+/* HERO SECTIONS */
+body.theme-ocean .welcome-section,
+body.theme-ocean .birthday-card,
+body.theme-ocean .namaz-hero,
+body.theme-ocean .qibla-hero {
+    background: linear-gradient(120deg, #193F98, #2457C5, #4385E8);
+}
+
+body.theme-midnight .welcome-section,
+body.theme-midnight .birthday-card,
+body.theme-midnight .namaz-hero,
+body.theme-midnight .qibla-hero {
+    background: linear-gradient(120deg, #0D1B2A, #17345F, #2457C5);
+}
+
+/* BUTTONS */
+body.theme-ocean .action-button,
+body.theme-ocean .page-box button,
+body.theme-ocean .event-actions button,
+body.theme-ocean .namaz-category button,
+body.theme-ocean .qibla-button {
+    background: linear-gradient(135deg, #2457C5, #4385E8);
+}
+
+body.theme-midnight .action-button,
+body.theme-midnight .page-box button,
+body.theme-midnight .event-actions button,
+body.theme-midnight .namaz-category button,
+body.theme-midnight .qibla-button {
+    background: linear-gradient(135deg, #2868B8, #4385E8);
+}
+
+/* HIGHLIGHT TEXT */
+body.theme-ocean .page-content h2,
+body.theme-ocean .namaz-category h3,
+body.theme-ocean .prayer-step h3,
+body.theme-ocean .date-card span,
+body.theme-ocean .prayer-time-row strong {
+    color: #2457C5;
+}
+
+body.theme-midnight .page-content h2,
+body.theme-midnight .namaz-category h3,
+body.theme-midnight .prayer-step h3,
+body.theme-midnight .date-card span,
+body.theme-midnight .prayer-time-row strong {
+    color: #72B5FF;
+}
+
+/* MIDNIGHT NAVY CARDS */
+body.theme-midnight .date-card,
+body.theme-midnight .event-card,
+body.theme-midnight .page-content,
+body.theme-midnight .birthday-person,
+body.theme-midnight .prayer-times-section,
+body.theme-midnight .tasbeeh-card,
+body.theme-midnight .dua-card,
+body.theme-midnight .quiz-category-card,
+body.theme-midnight .qibla-card {
+    background: #142538;
+    border-color: #293D50;
+    color: #EDF3F7;
+}
+
+/* MIDNIGHT NAVY INPUTS */
+body.theme-midnight input,
+body.theme-midnight select,
+body.theme-midnight textarea {
+    background: #0D1B2A;
+    color: #EDF3F7;
+    border-color: #354B60;
+}
+
+/* SMOOTH THEME CHANGE */
+body,
+body * {
+    transition-property: background-color, color, border-color;
+    transition-duration: 0.25s;
+}
+/* =================================
+   GURU ROYAL YELLOW THEME
+================================= */
+
+body.theme-yellow {
+    --emerald: #D69E00;
+    --emerald-dark: #A87900;
+    --gold: #FFD54F;
+    --navy: #5C4300;
+    --background: #FFF9E8;
+    --white: #FFFFFF;
+    --text: #352900;
+    --muted: #85754B;
+    --border: #F0E2B8;
+}
+
+body.theme-yellow .sidebar {
+    background: #5C4300;
+}
+
+body.theme-yellow .menu-item.active,
+body.theme-yellow .menu-item:hover {
+    background: #D69E00;
+    color: white;
+}
+
+body.theme-yellow .welcome-section,
+body.theme-yellow .birthday-card,
+body.theme-yellow .namaz-hero,
+body.theme-yellow .qibla-hero {
+    background: linear-gradient(120deg, #8A6500, #D69E00, #FFD54F);
+}
+
+body.theme-yellow .action-button,
+body.theme-yellow .page-box button,
+body.theme-yellow .event-actions button,
+body.theme-yellow .namaz-category button,
+body.theme-yellow .qibla-button {
+    background: linear-gradient(135deg, #B78300, #E8B923);
+    color: white;
+}
+
+/* MIDNIGHT NAVY - ISLAMIC DATE VISIBILITY */
+
+body.theme-midnight .hijri-date,
+body.theme-midnight .islamic-date,
+body.theme-midnight .date-card,
+body.theme-midnight .date-card span,
+body.theme-midnight .calendar-day,
+body.theme-midnight .calendar-day .hijri,
+body.theme-midnight .hijri-day {
+    color: #F1F5FF !important;
+}
+
+body.theme-midnight .date-card *,
+body.theme-midnight .calendar-day * {
+    color: #F1F5FF;
+}
+/* APPEARANCE THEME BUTTON SPACING */
+
+#appearancePage .page-box {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+    padding: 20px;
+}
+
+#appearancePage .page-box button {
+    width: 100%;
+    min-height: 65px;
+    margin: 0;
+    border-radius: 14px;
+    padding: 14px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+@media (max-width: 500px) {
+    #appearancePage .page-box {
+        grid-template-columns: 1fr;
+    }
+}
+/* =================================
+   APPEARANCE - SEPARATE THEME CARDS
+================================= */
+
+#page-content .page-box {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    padding: 22px;
+}
+
+#page-content .page-box button {
+    width: 100%;
+    min-height: 75px;
+    margin: 0;
+    padding: 16px;
+    border-radius: 15px;
+    font-size: 15px;
+    font-weight: 600;
+    border: 1px solid rgba(128, 128, 128, 0.2);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+#page-content .page-box button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 7px 18px rgba(0, 0, 0, 0.13);
+}
+
+@media (max-width: 500px) {
+    #page-content .page-box {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+}
+/* MIDNIGHT NAVY - PRAYER TIMES FIX */
+
+body.theme-midnight .prayer-times-section {
+    background: #142538 !important;
+    color: #F1F5FF !important;
+    border-color: #293D50 !important;
+}
+
+body.theme-midnight .prayer-times-section h2,
+body.theme-midnight .prayer-times-section h3,
+body.theme-midnight .prayer-times-section p,
+body.theme-midnight .prayer-times-section span,
+body.theme-midnight .prayer-times-section strong {
+    color: #F1F5FF !important;
+}
+
+body.theme-midnight .prayer-times-grid {
+    background: transparent !important;
+}
+
+body.theme-midnight .prayer-times-grid > * {
+    color: #F1F5FF !important;
+}
+
+body.theme-midnight .next-prayer-countdown {
+    background: #0D1B2A !important;
+    color: #F1F5FF !important;
+    border-color: #354B60 !important;
+}
+
+body.theme-midnight .next-prayer-countdown h2,
+body.theme-midnight .next-prayer-countdown h3,
+body.theme-midnight .next-prayer-countdown p {
+    color: #F1F5FF !important;
+}
+/* MIDNIGHT NAVY - PRAYER TIME ROW FIX */
+
+body.theme-midnight .prayer-times-section .prayer-time-row {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    background: #1B3045 !important;
+    border: 1px solid #354B60 !important;
+    border-radius: 12px !important;
+    padding: 14px 18px !important;
+    margin-bottom: 10px !important;
+    min-height: 48px;
+}
+
+body.theme-midnight .prayer-times-section .prayer-time-row span {
+    color: #FFFFFF !important;
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    opacity: 1 !important;
+}
+
+body.theme-midnight .prayer-times-section .prayer-time-row strong {
+    color: #FFD76A !important;
+    font-size: 16px !important;
+    font-weight: 700 !important;
+    opacity: 1 !important;
+}
+/* =================================
+   GURU THEME-AWARE PROFILE BUTTON
+================================= */
+
+/* Default Emerald / Light */
+.profile-button {
+    width: 46px !important;
+    height: 46px !important;
+    border-radius: 15px !important;
+    background: linear-gradient(145deg, #087F5B, #20B486) !important;
+    color: #FFFFFF !important;
+    border: 2px solid #D6AD60 !important;
+    font-family: Georgia, serif !important;
+    font-size: 27px !important;
+    font-weight: 900 !important;
+    font-style: italic !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-shadow: 0 4px 14px rgba(8, 127, 91, 0.25) !important;
+    transition: all 0.25s ease !important;
+}
+
+/* Dark Mode */
+body.dark-mode .profile-button {
+    background: linear-gradient(145deg, #D6AD60, #F5D98B) !important;
+    color: #101C2C !important;
+    border-color: #F5D98B !important;
+}
+
+/* Ocean Blue - old saved theme compatibility */
+body.theme-ocean .profile-button {
+    background: linear-gradient(145deg, #2457C5, #4385E8) !important;
+    color: #FFFFFF !important;
+    border-color: #D6AD60 !important;
+}
+
+/* Royal Yellow */
+body.theme-yellow .profile-button {
+    background: linear-gradient(145deg, #FFD54F, #E8B923) !important;
+    color: #5C4300 !important;
+    border-color: #FFFFFF !important;
+}
+
+/* Midnight Navy */
+body.theme-midnight .profile-button {
+    background: linear-gradient(145deg, #2868B8, #4D91E8) !important;
+    color: #FFFFFF !important;
+    border-color: #E5C46B !important;
+}
+
+/* Hover Effect */
+.profile-button:hover {
+    transform: translateY(-3px) scale(1.05);
+}
+
+
+/* =================================
+   GURU PREMIUM ABOUT ME PAGE
+================================= */
+
+.about-me-card {
+    padding: 28px !important;
+    border-radius: 20px !important;
+    line-height: 1.8;
+}
+
+.about-me-card > h2 {
+    font-size: 30px;
+    font-weight: 800;
+    color: var(--emerald);
+    margin-bottom: 20px;
+    letter-spacing: 2px;
+}
+
+.about-me-card > p {
+    padding: 12px 15px;
+    margin: 10px 0;
+    border-radius: 12px;
+    background: var(--background);
+    color: var(--text);
+    border: 1px solid var(--border);
+}
+
+.about-motivation {
+    margin-top: 25px;
+    padding: 22px;
+    border-radius: 17px;
+    background: linear-gradient(135deg, var(--emerald), var(--navy));
+    color: white;
+    border: 1px solid var(--gold);
+}
+
+.about-motivation h3 {
+    color: #FFD76A;
+    font-size: 21px;
+    margin-bottom: 12px;
+}
+
+.about-motivation p {
+    color: #FFFFFF;
+    line-height: 1.9;
+    font-size: 15px;
+}
+
+body.theme-midnight .about-me-card,
+body.theme-midnight .about-me-card > p {
+    color: #F1F5FF;
+}
+
+body.theme-yellow .about-me-card > h2 {
+    color: #B78300;
+}
+
+@media (max-width: 600px) {
+    .about-me-card {
+        padding: 17px !important;
+    }
+
+    .about-me-card > h2 {
+        font-size: 25px;
+    }
+
+    .about-motivation {
+        padding: 17px;
+    }
+}
+/* =================================
+   GURU PREMIUM DIGITAL ID CARD
+================================= */
+
+.guru-digital-id {
+    max-width: 520px;
+    margin: 10px auto 30px;
+    padding: 24px;
+    border-radius: 22px;
+    background: linear-gradient(135deg, #087F5B, #102B28, #173D55);
+    color: #FFFFFF;
+    border: 1px solid #D6AD60;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+    overflow: hidden;
+    position: relative;
+}
+
+.guru-id-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #F5D98B;
+    font-size: 19px;
+    font-weight: 800;
+}
+
+.guru-id-label {
+    font-size: 10px;
+    letter-spacing: 2px;
+    border: 1px solid #D6AD60;
+    padding: 6px 10px;
+    border-radius: 20px;
+}
+
+.guru-id-profile {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin: 28px 0;
+}
+
+.guru-id-avatar {
+    width: 75px;
+    height: 75px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 20px;
+    background: linear-gradient(145deg, #F5D98B, #D6AD60);
+    color: #17352D;
+    font-family: Georgia, serif;
+    font-size: 42px;
+    font-weight: 900;
+    font-style: italic;
+    border: 2px solid #FFFFFF;
+}
+
+.guru-id-info h2 {
+    color: #FFFFFF !important;
+    font-size: 27px;
+    margin: 0 0 5px;
+}
+
+.guru-id-info p {
+    color: #E5EFEA;
+    margin: 0 0 5px;
+    font-size: 13px;
+}
+
+.guru-id-info span {
+    color: #F5D98B;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.guru-id-divider {
+    height: 1px;
+    background: rgba(245, 217, 139, 0.5);
+    margin: 20px 0;
+}
+
+.guru-id-details p {
+    color: #FFFFFF;
+    font-size: 13px;
+    line-height: 1.7;
+    margin: 9px 0;
+}
+
+.guru-id-details strong {
+    color: #F5D98B;
+}
+
+.guru-id-footer {
+    text-align: center;
+    color: #F5D98B;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-top: 24px;
+}
+
+/* Mobile */
+@media (max-width: 500px) {
+    .guru-digital-id {
+        padding: 18px;
+        border-radius: 18px;
+    }
+
+    .guru-id-avatar {
+        width: 62px;
+        height: 62px;
+        font-size: 34px;
+    }
+
+    .guru-id-info h2 {
+        font-size: 23px;
+    }
+}
