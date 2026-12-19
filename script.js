@@ -260,14 +260,50 @@ function renderDashboardEvents() {
 
     dashboardEvents.innerHTML = "";
 
-    islamicEvents.slice(0, 3).forEach(event => {
-        dashboardEvents.appendChild(
-            createEventCard(event)
-        );
+    // Get today's Hijri date
+    const today = new Date();
+
+    const hijriParts = new Intl.DateTimeFormat(
+        "en-US-u-ca-islamic-umalqura-nu-latn",
+        {
+            day: "numeric",
+            month: "numeric"
+        }
+    ).formatToParts(today);
+
+    const currentDay = Number(
+        hijriParts.find(part => part.type === "day").value
+    );
+
+    const currentMonth = Number(
+        hijriParts.find(part => part.type === "month").value
+    );
+
+    // Find next upcoming Islamic event
+    const sortedEvents = [...islamicEvents].sort((a, b) => {
+        return (a.month * 100 + a.day) -
+               (b.month * 100 + b.day);
     });
+
+    let upcomingEvent = sortedEvents.find(event =>
+        event.month > currentMonth ||
+        (event.month === currentMonth && event.day >= currentDay)
+    );
+
+    // If all events have passed, show the first event of next Hijri year
+    if (!upcomingEvent) {
+        upcomingEvent = sortedEvents[0];
+    }
+
+    if (upcomingEvent) {
+        dashboardEvents.appendChild(
+            createEventCard(upcomingEvent)
+        );
+    }
 }
 
 renderDashboardEvents();
+
 
 // 8. PAGE INFORMATION
 
@@ -1074,6 +1110,21 @@ function setTheme(theme) {
     // Save selected theme
     localStorage.setItem("guru-theme", theme);
 }
+// LOAD SAVED THEME
+const savedTheme = localStorage.getItem("guru-theme") || "light";
+setTheme(savedTheme);
+
+// DARK / LIGHT MODE BUTTON
+if (themeButton) {
+    themeButton.addEventListener("click", function () {
+        const currentTheme = localStorage.getItem("guru-theme") || "light";
+
+        const newTheme =
+            (currentTheme === "dark") ? "light" : "dark";
+
+        setTheme(newTheme);
+    });
+}
 
 // 20. START APPLICATION
 
@@ -1629,11 +1680,11 @@ const romanHindiTranslations = {
     "Manage birthdays of family and friends": "Family aur doston ke janamdin manage karein",
     "Date Calculator": "Tareekh Calculator",
     "Calculate days between today and any date": "Aaj aur kisi bhi tareekh ke beech din ginein",
-    "Favourites": "Pasandeeda",
+    "Favourites": "Favourites",
     "Your saved Islamic events": "Aapke save kiye hue Islamic events",
     "Language": "Bhasa",
     "Choose your preferred language": "Apni pasand ki Bhasa chunein",
-    "Appearance": "Dikhawat",
+    "Appearance": "Appearance",
     "Customize your calendar theme": "Calendar ki theme badlein",
     "Settings": "Settings",
     "Application information and preferences": "Application ki jaankari aur preferences",
@@ -1642,16 +1693,16 @@ const romanHindiTranslations = {
     "Explore important dates and occasions in the Hijri calendar.": "Hijri calendar ki aham tareekhein aur mauke dekhein.",
     "View Details": "Details Dekhein",
     "Hijri Date:": "Hijri Tareekh:",
-    "Favourite": "Pasandeeda",
-    "★ Favourite": "★ Pasandeeda",
-    "☆ Favourite": "☆ Pasandeeda",
+    "Favourite": "Favourite",
+    "★ Favourite": "★ Favourite",
+    "☆ Favourite": "☆ Favourite",
     "← Back to Events": "← Events par Wapas",
     "Importance": "Ahmiyat",
     "Good Deeds": "Nek Kaam",
-    "★ Remove from Favourites": "★ Pasandeeda se Hatayein",
-    "☆ Add to Favourites": "☆ Pasandeeda mein Jodein",
-    "Your Favourite Events": "Aapke Pasandeeda Events",
-    "You have not added any favourite events yet.": "Aapne abhi tak koi event pasandeeda mein nahi joda hai.",
+    "★ Remove from Favourites": "★ Favourite se Hatayein",
+    "☆ Add to Favourites": "☆ Favourite mein Jodein",
+    "Your Favourite Events": "Aapke Favourite Events",
+    "You have not added any favourite events yet.": "Aapne abhi tak koi event favourite mein nahi joda hai.",
 
     "Monthly Calendar": "Mahine ka Calendar",
     "← Previous": "← Pichhla",
@@ -1665,13 +1716,13 @@ const romanHindiTranslations = {
     "Hijri Date:": "Hijri Tareekh:",
     "☪ Islamic Event": "☪ Islamic Event",
     "No event from the current event list matches this date.": "Is tareekh par event list mein koi event nahi hai.",
-    "Sun": "Ravi",
-    "Mon": "Som",
-    "Tue": "Mangal",
-    "Wed": "Budh",
-    "Thu": "Guru",
-    "Fri": "Shukr",
-    "Sat": "Shani",
+    "Sun": "Sun",
+    "Mon": "Mon",
+    "Tue": "Tue",
+    "Wed": "Wed",
+    "Thu": "Thu",
+    "Fri": "Fri",
+    "Sat": "Sat",
 
     "My Reminders": "Meri Reminders",
     "Add and manage your personal reminders.": "Apni personal reminders jodein aur manage karein.",
@@ -1684,8 +1735,8 @@ const romanHindiTranslations = {
     "Delete": "Delete Karein",
     "Please enter both reminder title and date.": "Reminder ka naam aur tareekh dono likhein.",
 
-    "Language Settings": "Zubaan ki Settings",
-    "Choose your preferred application language.": "Application ke liye apni pasand ki zubaan chunein.",
+    "Language Settings": "Bhasa ki Settings",
+    "Choose your preferred application language.": "Application ke liye apni pasand ki Bhasa chunein.",
     "English": "English",
     "Hindi": "Roman Hindi",
     "Arabic": "Arabic",
@@ -1693,8 +1744,8 @@ const romanHindiTranslations = {
     "Language preference saved.": "Bhasa ki setting save ho gayi.",
     "Roman Hindi language save ho gayi!": "Roman Hindi bhasa save ho gayi!",
 
-    "Appearance Settings": "Dikhawat ki Settings",
-    "Choose how your Islamic Calendar looks.": "Apne Islamic Calendar ki dikhawat chunein.",
+    "Appearance Settings": "Appearance ki Settings",
+    "Choose how your Islamic Calendar looks.": "Apne Islamic Calendar ki appearance chunein.",
     "☀ Light Mode": "☀ Light Mode",
     "☾ Dark Mode": "☾ Dark Mode",
 
@@ -1708,21 +1759,21 @@ const romanHindiTranslations = {
     "HTML, CSS, JavaScript and Local Storage.": "HTML, CSS, JavaScript aur Local Storage.",
     "Created By": "Banaya Gaya",
 
-    "🎂 Birthday Reminders": "🎂 Janamdin ki Yaad-dihani",
+    "🎂 Birthday Reminders": "🎂 Janamdin ki Reminders",
     "No birthdays added yet. Open Settings to add birthdays.": "Abhi koi janamdin nahi joda gaya. Janamdin jodne ke liye Birthday Reminder kholein.",
     "Birthday Manager": "Janamdin Manager",
     "Add birthdays of your family and friends.": "Apne family aur doston ke janamdin jodein.",
     "Person's Name": "Naam",
     "Enter person's name": "Naam likhein",
-    "Date of Birth": "Paidaish ki Tareekh",
+    "Date of Birth": "Date of birth",
     "+ Add Birthday": "+ Janamdin Jodein",
     "No birthdays added yet.": "Abhi tak koi janamdin nahi joda gaya.",
     "Edit": "Badlein",
-    "Please enter the name and date of birth.": "Naam aur paidaish ki tareekh likhein.",
+    "Please enter the name and date of birth.": "Naam aur Date of birth likhein.",
     "Please select a valid date.": "Sahi tareekh chunein.",
-    "Birthday added successfully!": "Janamdin kamyabi se jod diya gaya!",
-    "Enter the person's name:": "Is shakhs ka naam likhein:",
-    "Enter date of birth (YYYY-MM-DD):": "Paidaish ki tareekh likhein (YYYY-MM-DD):",
+    "Birthday added successfully!": "Birthday added successfully!",
+    "Enter the person's name:": "shakhs ka naam likhein:",
+    "Enter date of birth (YYYY-MM-DD):": "Date of birth likhein (YYYY-MM-DD):",
     "Please enter the date in YYYY-MM-DD format.": "Tareekh YYYY-MM-DD format mein likhein.",
     "Please enter valid details.": "Sahi jaankari likhein.",
     "Are you sure you want to delete this birthday?": "Kya aap waqai yeh janamdin delete karna chahte hain?",
@@ -4189,6 +4240,78 @@ function renderQiblaFinder() {
     findQiblaDirection();
 };
 }
+
+// ========================================
+// REAL-TIME DEVICE COMPASS
+// ========================================
+
+async function startRealTimeCompass() {
+    const status = document.getElementById("qibla-status");
+
+    if (!window.isSecureContext) {
+        status.textContent = "Compass requires a secure HTTPS connection.";
+        return;
+    }
+
+    if (!("DeviceOrientationEvent" in window)) {
+        status.textContent = "Your browser does not support compass sensors.";
+        return;
+    }
+
+    // iPhone permission
+    if (
+        typeof DeviceOrientationEvent.requestPermission === "function"
+    ) {
+        try {
+            const permission =
+                await DeviceOrientationEvent.requestPermission();
+
+            if (permission !== "granted") {
+                status.textContent = "Compass permission was denied.";
+                return;
+            }
+        } catch (error) {
+            status.textContent = "Unable to access compass permission.";
+            return;
+        }
+    }
+
+    if (compassListening) return;
+
+    function handleOrientation(event) {
+        let heading = null;
+
+        // Android Chrome
+        if (typeof event.webkitCompassHeading === "number") {
+            heading = event.webkitCompassHeading;
+        }
+        // Other supported browsers
+        else if (typeof event.alpha === "number") {
+            heading = (360 - event.alpha) % 360;
+        }
+
+        if (heading === null || !Number.isFinite(heading)) {
+            status.textContent = "Compass sensor data is unavailable.";
+            return;
+        }
+
+        currentCompassHeading = heading;
+
+        updateQiblaCompass();
+
+        status.textContent =
+            "Live compass active · " + heading.toFixed(1) + "°";
+    }
+
+    window.addEventListener(
+        "deviceorientation",
+        handleOrientation
+    );
+
+    compassListening = true;
+}
+
+
 
 // ========================================
 // REAL-TIME QIBLA COMPASS

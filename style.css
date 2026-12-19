@@ -43,22 +43,31 @@ button {
     font-family: inherit;
 }
 
+
 /* LAYOUT */
 
 .app-container {
     display: flex;
-    min-height: 100vh;
+    height: 100vh;
+    min-height: 0;
+    overflow: hidden;
 }
+
+/* SIDEBAR */
 
 .sidebar {
     width: 260px;
-    min-height: 100vh;
+    height: 100vh;
+    min-height: 0;
     background: var(--navy);
     color: white;
     padding: 25px 18px;
     display: flex;
     flex-direction: column;
     flex-shrink: 0;
+    position: sticky;
+    top: 0;
+    overflow: hidden;
 }
 
 .brand {
@@ -67,6 +76,7 @@ button {
     gap: 12px;
     padding: 5px 8px 30px;
     border-bottom: 1px solid #293648;
+    flex-shrink: 0;
 }
 
 .brand-icon {
@@ -91,8 +101,25 @@ button {
     margin-top: 5px;
 }
 
+/* SCROLLABLE MENU */
+
 .sidebar-menu {
     margin-top: 30px;
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-width: thin;
+    scrollbar-color: var(--gold) transparent;
+}
+
+.sidebar-menu::-webkit-scrollbar {
+    width: 5px;
+}
+
+.sidebar-menu::-webkit-scrollbar-thumb {
+    background: var(--gold);
+    border-radius: 10px;
 }
 
 .menu-title {
@@ -127,11 +154,14 @@ button {
     color: white;
 }
 
+/* SIDEBAR FOOTER */
+
 .sidebar-footer {
     margin-top: auto;
-    padding-top: 30px;
+    padding-top: 20px;
     text-align: center;
     color: var(--gold);
+    flex-shrink: 0;
 }
 
 .sidebar-footer p {
@@ -148,9 +178,16 @@ button {
 
 .main-content {
     flex: 1;
-    padding: 30px 40px;
+    height: 100vh;
     min-width: 0;
+    min-height: 0;
+    padding: 30px 40px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
 }
+
+/* FIXED TOPBAR */
 
 .topbar {
     display: flex;
@@ -158,6 +195,7 @@ button {
     justify-content: space-between;
     margin-bottom: 30px;
     gap: 15px;
+    flex-shrink: 0;
 }
 
 .topbar h1 {
@@ -232,6 +270,7 @@ button {
     opacity: 0.9;
     padding-right: 35px;
 }
+
 
 /* DATE CARDS */
 
@@ -414,7 +453,9 @@ button {
     margin-bottom: 10px;
 }
 
-/* CALENDAR */
+/* ========================================
+   PREMIUM ISLAMIC CALENDAR
+======================================== */
 
 .calendar-header {
     display: flex;
@@ -422,83 +463,102 @@ button {
     justify-content: space-between;
     flex-wrap: wrap;
     gap: 12px;
-    margin: 20px 0;
+    margin: 24px 0;
+    padding: 20px;
+    background: linear-gradient(135deg, #087F5B, #055B43);
+    border-radius: 18px;
+    box-shadow: 0 8px 22px rgba(8, 127, 91, 0.16);
 }
 
 .calendar-header h3 {
     flex: 1;
     text-align: center;
     min-width: 130px;
-    color: var(--text);
+    color: #FFFFFF;
+    font-size: 21px;
+    font-weight: 700;
 }
 
 .calendar-header button {
-    padding: 10px 15px;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    background: var(--background);
-    color: var(--text);
-}
-
-.today-button {
-    background: linear-gradient(135deg, #16764b, #239b68) !important;
-    color: white !important;
-    border: none !important;
+    padding: 11px 17px;
+    border: 1px solid rgba(255,255,255,0.35);
+    border-radius: 11px;
+    background: rgba(255,255,255,0.12);
+    color: #FFFFFF;
     font-weight: 600;
+    cursor: pointer;
+    transition: 0.25s ease;
 }
 
-.today-button:hover {
-    background: linear-gradient(135deg, #105c39, #16764b) !important;
+.calendar-header button:hover {
+    background: #FFFFFF;
+    color: #087F5B;
+    transform: translateY(-2px);
+}
+
+.calendar-header .today-button {
+    background: #D6AD60 !important;
+    color: #172B24 !important;
+    border: none !important;
+    font-weight: 700;
 }
 
 .calendar-grid {
     display: grid;
     grid-template-columns: repeat(7, minmax(0, 1fr));
-    gap: 7px;
+    gap: 9px;
+    padding: 5px 0;
 }
 
 .calendar-day,
 .calendar-date {
+    display: flex;
+    align-items: center;
+    justify-content: center;
     text-align: center;
-    padding: 12px 3px;
-    border-radius: 8px;
+    border-radius: 12px;
     font-size: 13px;
 }
 
 .calendar-day {
-    color: var(--emerald);
-    font-weight: bold;
-    background: rgba(22, 118, 75, 0.08);
+    min-height: 42px;
+    color: #087F5B;
+    font-weight: 800;
+    background: #E8F4ED;
 }
 
 .calendar-date {
     position: relative;
-    background: var(--background);
-    border: 1px solid var(--border);
-    min-height: 48px;
+    min-height: 62px;
+    padding: 12px 3px;
+    background: #FFFFFF;
+    border: 1px solid #E0EAE3;
+    color: #263B30;
+    font-weight: 600;
     cursor: pointer;
-    color: var(--text);
-    transition: 0.2s ease;
+    transition: all 0.25s ease;
 }
 
 .calendar-date:hover {
-    background: rgba(22, 118, 75, 0.15);
-    border-color: var(--emerald);
-    transform: translateY(-2px);
+    background: #E8F4ED;
+    border-color: #087F5B;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 13px rgba(8, 127, 91, 0.12);
 }
 
 .calendar-date.today {
-    background: var(--emerald);
-    color: white;
-    border: 2px solid var(--gold);
-    font-weight: bold;
+    background: #087F5B;
+    color: #FFFFFF;
+    border: 2px solid #D6AD60;
+    font-weight: 800;
+    box-shadow: 0 4px 12px rgba(8, 127, 91, 0.2);
 }
 
 .calendar-date.selected {
-    background: var(--gold);
-    color: #101C2C;
-    border: 2px solid var(--emerald);
-    font-weight: bold;
+    background: #D6AD60;
+    color: #172B24;
+    border: 2px solid #087F5B;
+    font-weight: 800;
 }
 
 .calendar-date.has-islamic-event::after {
@@ -507,53 +567,54 @@ button {
     width: 6px;
     height: 6px;
     border-radius: 50%;
-    background: var(--gold);
-    bottom: 5px;
+    background: #D6AD60;
+    bottom: 6px;
     left: 50%;
     transform: translateX(-50%);
 }
 
 .calendar-date.today.has-islamic-event::after {
-    background: white;
+    background: #FFFFFF;
 }
 
 .calendar-empty {
-    min-height: 48px;
+    min-height: 62px;
 }
 
-/* SELECTED DATE INFORMATION */
+/* SELECTED DATE CARD */
 
 .selected-date-info {
     margin-top: 25px;
-    padding: 22px;
-    border-radius: 16px;
+    padding: 25px;
+    border-radius: 20px;
     border: 1px solid #D6C59A;
-    background: linear-gradient(135deg, #FFFFFF, #F5F1E6);
+    background: linear-gradient(135deg, #FFFFFF, #F1F7F2);
     color: #26352D;
-    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.08);
-    line-height: 1.7;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.07);
+    line-height: 1.8;
     animation: dateCardFade 0.4s ease-in-out;
 }
 
 .selected-date-info h3 {
-    color: #16764B;
-    margin-bottom: 12px;
-    font-weight: 700;
+    color: #087F5B;
+    margin-bottom: 14px;
+    font-size: 20px;
+    font-weight: 800;
 }
 
 .selected-date-info p {
-    margin: 8px 0;
+    margin: 9px 0;
     color: inherit;
 }
 
 .selected-date-info p strong {
-    color: #16764B;
+    color: #087F5B;
 }
 
 .selected-date-info hr {
     border: none;
     border-top: 1px solid #D6C59A;
-    margin: 16px 0;
+    margin: 17px 0;
 }
 
 .selected-date-info small {
@@ -3041,55 +3102,68 @@ body.dark-mode .quiz-category-card:hover {
    QIBLA FINDER — PREMIUM DESIGN
 ======================================== */
 
+
+/* ========================================
+   QIBLA FINDER — PREMIUM LIGHT DESIGN
+======================================== */
+
 .qibla-page {
     max-width: 750px;
     margin: 0 auto;
     padding: 20px;
+    color: #172B24;
 }
 
 .qibla-hero {
     text-align: center;
-    padding: 30px 20px;
+    padding: 35px 20px;
     background: linear-gradient(135deg, #087F5B, #055B43);
-    color: white;
-    border-radius: 20px;
+    color: #FFFFFF;
+    border-radius: 22px;
     margin-bottom: 25px;
+    box-shadow: 0 8px 25px rgba(8, 127, 91, 0.16);
 }
 
 .qibla-icon {
-    font-size: 45px;
-    margin-bottom: 10px;
+    font-size: 48px;
+    margin-bottom: 12px;
 }
 
 .qibla-hero h2 {
     margin: 0 0 8px;
-    font-size: 26px;
+    font-size: 27px;
+    color: #FFFFFF;
 }
 
 .qibla-hero p {
     margin: 0;
-    opacity: 0.85;
+    color: #E1F5ED;
+    opacity: 1;
 }
 
 .qibla-card {
-    background: var(--white);
-    border: 1px solid var(--border);
+    background: #FFFFFF;
+    border: 1px solid #DCE9E2;
     border-radius: 22px;
-    padding: 30px 20px;
+    padding: 32px 20px;
     text-align: center;
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
+    box-shadow: 0 10px 30px rgba(16, 50, 36, 0.08);
 }
+
+/* COMPASS */
 
 .qibla-compass {
     width: 260px;
     height: 260px;
     max-width: 100%;
     margin: 0 auto 25px;
-    border: 8px solid var(--emerald);
+    border: 8px solid #087F5B;
     border-radius: 50%;
     position: relative;
-    background: radial-gradient(circle, var(--white), var(--background));
-    box-shadow: 0 0 0 8px rgba(8, 127, 91, 0.10);
+    background: radial-gradient(circle, #FFFFFF 35%, #EAF5EF 100%);
+    box-shadow:
+        0 0 0 7px rgba(8, 127, 91, 0.08),
+        0 8px 22px rgba(0, 0, 0, 0.08);
 }
 
 .compass-north,
@@ -3098,14 +3172,15 @@ body.dark-mode .quiz-category-card:hover {
 .compass-west {
     position: absolute;
     font-weight: 800;
-    color: var(--text);
+    font-size: 17px;
+    color: #173D2D;
 }
 
 .compass-north {
     top: 10px;
     left: 50%;
     transform: translateX(-50%);
-    color: #DC4545;
+    color: #D93636;
 }
 
 .compass-south {
@@ -3126,6 +3201,8 @@ body.dark-mode .quiz-category-card:hover {
     transform: translateY(-50%);
 }
 
+/* COMPASS NEEDLE */
+
 .compass-needle {
     position: absolute;
     width: 100%;
@@ -3137,8 +3214,8 @@ body.dark-mode .quiz-category-card:hover {
     align-items: center;
     justify-content: center;
     font-size: 55px;
-    color: var(--gold);
-    transition: transform 0.5s ease;
+    color: #D6AD60;
+    transition: transform 0.25s ease;
     pointer-events: none;
 }
 
@@ -3157,35 +3234,56 @@ body.dark-mode .quiz-category-card:hover {
     left: 50%;
     transform: translate(-50%, -50%);
     font-size: 25px;
-    background: var(--white);
+    background: #FFFFFF;
+    border: 2px solid #D6AD60;
     border-radius: 50%;
     padding: 8px;
+    z-index: 2;
 }
 
+/* DIRECTION */
+
 .qibla-direction {
-    font-size: 35px;
+    font-size: 38px;
     font-weight: 800;
-    color: var(--emerald);
+    color: #087F5B;
     margin-bottom: 10px;
 }
 
+.qibla-indicator {
+    margin: 18px auto 12px;
+    padding: 16px;
+    max-width: 380px;
+    border: 1px solid #D6AD60;
+    border-radius: 14px;
+    background: #EAF5EF;
+    color: #075B43;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.6;
+    text-align: center;
+}
+
 .qibla-status {
-    color: var(--muted);
+    color: #53685D;
     font-size: 14px;
     margin-bottom: 20px;
 }
 
+/* BUTTON */
+
 .qibla-button {
     background: linear-gradient(135deg, #087F5B, #055B43);
-    color: white;
+    color: #FFFFFF;
     border: none;
     border-radius: 12px;
-    padding: 14px 25px;
+    padding: 15px 25px;
     font-size: 15px;
     font-weight: 700;
     cursor: pointer;
     width: 100%;
     max-width: 300px;
+    box-shadow: 0 5px 15px rgba(8, 127, 91, 0.18);
 }
 
 .qibla-button:disabled {
@@ -3194,45 +3292,74 @@ body.dark-mode .quiz-category-card:hover {
 }
 
 .qibla-note {
-    color: var(--muted);
+    color: #687B70;
     font-size: 12px;
     line-height: 1.7;
     margin-top: 22px;
 }
 
+/* DARK MODE */
+
 body.dark-mode .qibla-card {
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+    background: #182A24;
+    border-color: #344A3F;
+    color: #FFFFFF;
 }
+
+body.dark-mode .qibla-compass {
+    background: radial-gradient(circle, #263D33, #14251E);
+    border-color: #65D6AE;
+}
+
+body.dark-mode .compass-north,
+body.dark-mode .compass-south,
+body.dark-mode .compass-east,
+body.dark-mode .compass-west {
+    color: #FFFFFF;
+}
+
+body.dark-mode .compass-north {
+    color: #FF7777;
+}
+
+body.dark-mode .compass-center {
+    background: #FFFFFF;
+}
+
+body.dark-mode .qibla-direction {
+    color: #65D6AE;
+}
+
+body.dark-mode .qibla-indicator {
+    background: #203D30;
+    color: #9BE8C9;
+    border-color: #D6AD60;
+}
+
+body.dark-mode .qibla-status,
+body.dark-mode .qibla-note {
+    color: #B7C9BE;
+}
+
+/* MOBILE */
 
 @media (max-width: 480px) {
     .qibla-page {
         padding: 12px;
     }
 
+    .qibla-hero {
+        padding: 28px 15px;
+    }
+
     .qibla-compass {
         width: 230px;
         height: 230px;
     }
-}
-/* QIBLA DIRECTION INDICATOR */
 
-.qibla-indicator {
-    margin: 18px auto 5px;
-    padding: 16px;
-    max-width: 380px;
-    border: 1px solid var(--gold);
-    border-radius: 14px;
-    background: rgba(8, 127, 91, 0.10);
-    color: var(--emerald);
-    font-size: 15px;
-    font-weight: 700;
-    line-height: 1.6;
-    text-align: center;
-}
-
-body.dark-mode .qibla-indicator {
-    background: rgba(8, 127, 91, 0.18);
-    color: #65D6AE;
+    .qibla-card {
+        padding: 25px 15px;
+    }
 }
 
 /* =========================================
@@ -3795,4 +3922,81 @@ body.theme-yellow .about-me-card > h2 {
     .guru-id-info h2 {
         font-size: 23px;
     }
+}
+
+/* PAGE CONTENT SCROLL */
+
+#dashboard-page,
+#page-content {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-width: thin;
+    scrollbar-color: var(--gold) transparent;
+}
+
+/* SCROLLBAR DESIGN */
+
+#dashboard-page::-webkit-scrollbar,
+#page-content::-webkit-scrollbar {
+    width: 6px;
+}
+
+#dashboard-page::-webkit-scrollbar-thumb,
+#page-content::-webkit-scrollbar-thumb {
+    background: var(--gold);
+    border-radius: 10px;
+}
+
+/* FOOTER */
+
+.main-footer {
+    flex-shrink: 0;
+}
+
+/* MIDNIGHT NAVY - LIGHT UPCOMING EVENTS */
+
+body.theme-midnight .events-section .section-heading h2 {
+    color: #F1F8F4;
+}
+
+body.theme-midnight .events-section .section-heading p {
+    color: #C1D5CA;
+}
+
+body.theme-midnight .events-section .section-heading a {
+    color: #65D6AE;
+}
+
+body.theme-midnight .events-section .event-card {
+    background: #F5FAF7;
+    border: 1px solid #D5E9DD;
+    color: #173D2D;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.12);
+}
+
+body.theme-midnight .events-section .event-card h3 {
+    color: #123D2B;
+}
+
+body.theme-midnight .events-section .event-card p {
+    color: #536B5D;
+}
+
+body.theme-midnight .events-section .event-icon {
+    background: #DDF2E7;
+    color: #087F5B;
+}
+
+body.theme-midnight .events-section .event-card:hover {
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+/* MIDNIGHT NAVY - CALENDAR WEEKDAY FIX */
+
+body.theme-midnight .calendar-day {
+    background: #243B32;
+    color: #E5C46B;
+    border: 1px solid #526B5B;
+    font-weight: 800;
 }
