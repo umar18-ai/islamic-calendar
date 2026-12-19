@@ -3671,6 +3671,25 @@ const dailyDuas = [
     }
 ];
 
+
+
+container.querySelectorAll(".dua-card").forEach(card => {
+    card.style.cursor = "pointer";
+
+    card.addEventListener("click", event => {
+        if (event.target.closest(".dua-copy-btn")) return;
+
+        const title = card.querySelector(
+            ".dua-card-heading strong"
+        )?.textContent;
+
+        const dua = dailyDuas.find(item => item.title === title);
+
+        if (dua) openDuaDetail(dua);
+    });
+});
+
+attachDuaButtons();
 function renderDailyDuas() {
     const container = document.getElementById("page-content");
     if (!container) return;
@@ -3703,12 +3722,34 @@ function renderDailyDuas() {
                 </div>
                 ${renderDuaCards(dailyDuas)}
             </div>
+
+            <div id="dua-detail-view" hidden></div>
+
         </div>
     `;
 
-    container.querySelectorAll(".duas-category-card").forEach(button => {
+    function attachDetailClicks(duas) {
+        container.querySelectorAll(".dua-card").forEach(card => {
+            card.style.cursor = "pointer";
+
+            card.addEventListener("click", event => {
+                if (event.target.closest(".dua-copy-btn")) return;
+
+                const title = card.querySelector(
+                    ".dua-card-heading strong"
+                )?.textContent;
+
+                const dua = duas.find(item => item.title === title);
+
+                if (dua) openDuaDetail(dua);
+            });
+        });
+    }
+
+        container.querySelectorAll(".duas-category-card").forEach(button => {
         button.addEventListener("click", () => {
             const categoryId = button.dataset.category;
+
             const category = dailyDuaCategories.find(
                 item => item.id === categoryId
             );
@@ -3722,7 +3763,8 @@ function renderDailyDuas() {
 
             button.classList.add("active");
 
-            const content = document.getElementById("duas-content");
+            const content = container.querySelector("#duas-content");
+
             content.innerHTML = `
                 <div class="duas-section-title">
                     <h3>${category.icon} ${category.name}</h3>
@@ -3732,11 +3774,118 @@ function renderDailyDuas() {
             `;
 
             attachDuaButtons();
+            attachDetailClicks(filteredDuas);
         });
     });
 
     attachDuaButtons();
+    attachDetailClicks(dailyDuas);
 }
+
+function openDuaDetail(dua) {
+    const content = document.getElementById("duas-content");
+    const categories = document.querySelector(".duas-category-grid");
+    const hero = document.querySelector(".duas-hero");
+    const detail = document.getElementById("dua-detail-view");
+
+    if (!content || !detail || !categories || !hero) return;
+
+    content.hidden = true;
+    categories.hidden = true;
+    hero.hidden = true;
+
+    detail.hidden = false;
+
+    detail.innerHTML = `
+        <div class="dua-detail-page">
+
+            <button class="dua-back-btn" id="dua-back-btn">
+                ← Back to Duas
+            </button>
+
+            <div class="dua-detail-mosque">
+                <div class="dua-detail-overlay">
+                    <span>☪ DAILY ISLAMIC REMINDER</span>
+                    <div class="dua-detail-moon">🌙</div>
+                    <h2>${dua.title}</h2>
+                    <p>Remember Allah in every moment</p>
+                </div>
+            </div>
+
+            <div class="dua-detail-card">
+
+                <div class="dua-detail-label">THE BEAUTIFUL DU'A</div>
+
+                <div class="dua-detail-arabic" dir="rtl">
+                    ${dua.arabic}
+                </div>
+
+                <div class="dua-detail-section">
+                    <span>PRONUNCIATION</span>
+                    <p>${dua.pronunciation}</p>
+                </div>
+
+                <div class="dua-detail-section">
+                    <span>ENGLISH MEANING</span>
+                    <p>${dua.english}</p>
+                </div>
+
+                <div class="dua-detail-section">
+                    <span>HINDI MEANING</span>
+                    <p>${dua.hindi}</p>
+                </div>
+
+                <div class="dua-detail-reference">
+                    📖 ${dua.reference}
+                </div>
+
+                <button class="dua-detail-copy" id="dua-detail-copy">
+                    📋 Copy Complete Dua
+                </button>
+
+            </div>
+        </div>
+    `;
+
+    document.getElementById("dua-back-btn").addEventListener("click", () => {
+        detail.hidden = true;
+        content.hidden = false;
+        categories.hidden = false;
+        hero.hidden = false;
+    });
+
+    document.getElementById("dua-detail-copy").addEventListener("click", async event => {
+        const text = [
+            dua.title,
+            dua.arabic,
+            dua.pronunciation,
+            dua.english,
+            dua.hindi,
+            dua.reference
+        ].join("\n\n");
+
+        try {
+            if (navigator.clipboard && window.isSecureContext) {
+                await navigator.clipboard.writeText(text);
+            } else {
+                const textarea = document.createElement("textarea");
+                textarea.value = text;
+                document.body.appendChild(textarea);
+                textarea.select();
+
+                const copied = document.execCommand("copy");
+                textarea.remove();
+
+                if (!copied) throw new Error("Copy failed");
+            }
+
+            event.target.textContent = "✓ Copied!";
+        } catch (error) {
+            event.target.textContent = "Copy unavailable";
+        }
+    });
+}
+
 
 function renderDuaCards(duas) {
     if (!duas.length) {
@@ -3776,36 +3925,53 @@ function renderDuaCards(duas) {
     `).join("");
 }
 
-function attachDuaButtons() {
-    document.querySelectorAll(".dua-copy-btn").forEach(button => {
-        button.addEventListener("click", async () => {
-            const index = Number(button.dataset.duaIndex);
-            const cards = document.querySelectorAll(".dua-card");
-            const card = cards[index];
 
+function attachDuaButtons() {
+    const container = document.getElementById("duas-content");
+    if (!container) return;
+
+    container.querySelectorAll(".duas-category-card").forEach(button => {
+        button.addEventListener("click", async () => {
+            const card = button.closest(".dua-card");
             if (!card) return;
 
             const text = [
-                card.querySelector(".dua-card-heading strong").textContent,
-                card.querySelector(".dua-arabic").textContent,
-                card.querySelectorAll(".dua-info")[0].innerText,
-                card.querySelectorAll(".dua-info")[1].innerText,
-                card.querySelectorAll(".dua-info")[2].innerText,
-                card.querySelector(".dua-reference").textContent
+                card.querySelector(".dua-card-heading strong")?.textContent || "",
+                card.querySelector(".dua-arabic")?.textContent || "",
+                ...Array.from(card.querySelectorAll(".dua-info"))
+                    .map(info => info.innerText),
+                card.querySelector(".dua-reference")?.textContent || ""
             ].join("\n\n");
 
             try {
-                await navigator.clipboard.writeText(text);
+                if (navigator.clipboard && window.isSecureContext) {
+                    await navigator.clipboard.writeText(text);
+                } else {
+                    const textarea = document.createElement("textarea");
+                    textarea.value = text;
+                    textarea.style.position = "fixed";
+                    textarea.style.opacity = "0";
+                    document.body.appendChild(textarea);
+                    textarea.select();
+
+                    const copied = document.execCommand("copy");
+                    textarea.remove();
+
+                    if (!copied) throw new Error("Copy failed");
+                }
+
                 button.textContent = "✓ Copied!";
                 setTimeout(() => {
                     button.textContent = "📋 Copy Dua";
                 }, 1800);
+
             } catch (error) {
                 button.textContent = "Copy unavailable";
             }
         });
     });
 }
+
 
 /* ========================================
    ISLAMIC KNOWLEDGE & QUIZ — BY GURU
