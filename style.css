@@ -4825,3 +4825,68 @@ body.dark-mode .dua-detail-card {
     margin-top: 15px;
     line-height: 1.7;
 }
+/* GRAVEYARD VISIT GUIDE */
+
+.graveyard-guide {
+    margin: 25px 0;
+    padding: 22px;
+    border-radius: 18px;
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+}
+
+.graveyard-guide h2 {
+    color: var(--navy);
+    font-size: 22px;
+    margin-bottom: 8px;
+}
+
+.graveyard-guide > p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.graveyard-guide-card {
+    padding: 18px;
+    margin-bottom: 14px;
+    border-radius: 14px;
+    background: var(--background);
+    border-left: 4px solid #087F5B;
+}
+
+.graveyard-guide-card h3 {
+    color: var(--navy);
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+.graveyard-guide-card p {
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 7px;
+}
+
+.graveyard-guide-note {
+    padding: 16px;
+    border-radius: 12px;
+    background: rgba(8, 127, 91, 0.10);
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.graveyard-guide-note strong {
+    color: #087F5B;
+}
+
+@media (max-width: 600px) {
+    .graveyard-guide {
+        padding: 15px;
+    }
+
+    .graveyard-guide-card {
+        padding: 14px;
+    }
+}

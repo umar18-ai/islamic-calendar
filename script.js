@@ -3746,8 +3746,27 @@ const dailyDuaCategories = [
         name: "Protection Duas",
         icon: "🛡️",
         description: "Hifazat ki Duas"
+    },
+    {
+        id: "mosque",
+        name: "Mosque Duas",
+        icon: "🕌",
+        description: "Masjid me dakhil hone aur nikalne ki Duas"
+    },
+    {
+        id: "graveyard",
+        name: "Graveyard Duas",
+        icon: "🪦",
+        description: "Qabristan jaane par padhi jane wali Duas"
+    },
+    {
+        id: "islamic-occasions",
+        name: "Islamic Occasions",
+        icon: "🌙",
+        description: "Khaas Islami maukon ki Duas"
     }
 ];
+
 
 const dailyDuas = [
     {
@@ -3823,23 +3842,45 @@ const dailyDuas = [
         reference: "Sunan Abi Dawud 5095"
     },
     {
-        category: "daily",
+        category: "mosque",
         title: "Entering the Mosque",
         arabic: "اللَّهُمَّ افْتَحْ لِي أَبْوَابَ رَحْمَتِكَ",
         pronunciation: "Allahumma-ftah li abwaba rahmatik.",
         english: "O Allah, open the gates of Your mercy for me.",
         hindi: "Ae Allah! Mere liye apni rahmat ke darwaze khol de.",
-        reference: "Sahih Muslim 713"
+        reference: "Sahih Muslim 713a"
     },
     {
-        category: "daily",
+        category: "mosque",
         title: "Leaving the Mosque",
         arabic: "اللَّهُمَّ إِنِّي أَسْأَلُكَ مِنْ فَضْلِكَ",
         pronunciation: "Allahumma inni as'aluka min fadlik.",
         english: "O Allah, I ask You for Your bounty.",
         hindi: "Ae Allah! Main Tujhse tera fazl maangta hoon.",
-        reference: "Sahih Muslim 713"
+        reference: "Sahih Muslim 713a"
     },
+    {
+        category: "graveyard",
+        title: "Entering the Graveyard",
+        arabic: "السَّلَامُ عَلَيْكُمْ أَهْلَ الدِّيَارِ مِنَ الْمُؤْمِنِينَ وَالْمُسْلِمِينَ وَإِنَّا إِنْ شَاءَ اللَّهُ بِكُمْ لَلَاحِقُونَ أَسْأَلُ اللَّهَ لَنَا وَلَكُمُ الْعَافِيَةَ",
+        pronunciation: "As-salamu alaykum ahlad-diyari minal-mu'minina wal-muslimin, wa inna in sha Allahu bikum lahiqun. As'alullaha lana wa lakumul-afiyah.",
+        english: "Peace be upon you, inhabitants of these homes, among the believers and Muslims. We will join you, if Allah wills. I ask Allah for well-being for us and for you.",
+        hindi: "Ae momin aur musalman qabron walo! Tum par salam ho. InshaAllah hum bhi tumse milne wale hain. Main Allah se apne aur tumhare liye afiyat maangta hoon.",
+        reference: "Sahih Muslim 975"
+    },
+
+
+{
+    category: "graveyard",
+    title: "Dua for Forgiveness of the Deceased",
+    arabic: "رَبَّنَا اغْفِرْ لَنَا وَلِإِخْوَانِنَا الَّذِينَ سَبَقُونَا بِالْإِيمَانِ وَلَا تَجْعَلْ فِي قُلُوبِنَا غِلًّا لِلَّذِينَ آمَنُوا رَبَّنَا إِنَّكَ رَءُوفٌ رَحِيمٌ",
+    pronunciation: "Rabbana ighfir lana wa li ikhwanina alladhina sabaquna bil-imani wa la taj'al fi qulubina ghillan lilladhina amanu rabbana innaka ra'ufur raheem.",
+    english: "Our Lord, forgive us and our brothers who preceded us in faith. Our Lord, You are Most Kind and Merciful.",
+    hindi: "Ae hamare Rab! Humein aur humse pehle iman lane wale hamare bhaiyon ko maaf farma. Beshak Tu bahut Meherban aur Raham karne wala hai.",
+    reference: "Quran · Surah Al-Hashr 59:10"
+},
+
+
     {
         category: "protection",
         title: "Seeking Protection",
@@ -3875,26 +3916,19 @@ const dailyDuas = [
         english: "My Lord, forgive me and accept my repentance. Surely, You are the Accepter of repentance, the Most Merciful.",
         hindi: "Ae mere Rab! Mujhe maaf farma aur meri tauba qubool farma. Beshak Tu Tauba qubool karne wala, Raham karne wala hai.",
         reference: "Sunan Abi Dawud 1516"
+    },
+    {
+        category: "islamic-occasions",
+        title: "Dua for Laylat al-Qadr",
+        arabic: "اللَّهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي",
+        pronunciation: "Allahumma innaka 'afuwwun tuhibbul-'afwa fa'fu 'anni.",
+        english: "O Allah, You are the Pardoner and love to pardon, so pardon me.",
+        hindi: "Ae Allah! Beshak Tu maaf karne wala hai aur maafi ko pasand karta hai, pas mujhe maaf farma.",
+        reference: "Jami at-Tirmidhi 3513"
     }
 ];
 
 
-
-container.querySelectorAll(".dua-card").forEach(card => {
-    card.style.cursor = "pointer";
-
-    card.addEventListener("click", event => {
-        if (event.target.closest(".dua-copy-btn")) return;
-
-        const title = card.querySelector(
-            ".dua-card-heading strong"
-        )?.textContent;
-
-        const dua = dailyDuas.find(item => item.title === title);
-
-        if (dua) openDuaDetail(dua);
-    });
-});
 
 attachDuaButtons();
 function renderDailyDuas() {
@@ -3972,13 +4006,16 @@ function renderDailyDuas() {
 
             const content = container.querySelector("#duas-content");
 
-            content.innerHTML = `
-                <div class="duas-section-title">
-                    <h3>${category.icon} ${category.name}</h3>
-                    <p>${filteredDuas.length} Duas available</p>
-                </div>
-                ${renderDuaCards(filteredDuas)}
-            `;
+           content.innerHTML = `
+    <div class="duas-section-title">
+        <h3>${category.icon} ${category.name}</h3>
+        <p>${filteredDuas.length} Duas available</p>
+    </div>
+
+    ${categoryId === "graveyard" ? renderGraveyardGuide() : ""}
+
+    ${renderDuaCards(filteredDuas)}
+`;
 
             attachDuaButtons();
             attachDetailClicks(filteredDuas);
@@ -4130,6 +4167,118 @@ function renderDuaCards(duas) {
             </button>
         </article>
     `).join("");
+}
+
+
+function renderGraveyardGuide() {
+    return `
+        <section class="graveyard-guide">
+
+            <h2>🪦 Graveyard Visit Guide</h2>
+            <p>Qabristan jaane se lekar wapas aane tak ki rehnumai.</p>
+
+         <div class="graveyard-guide-card">
+    <h3>1. Ghar se Nikalte Waqt</h3>
+
+    <p><strong>Arabic:</strong></p>
+    <p dir="rtl" class="dua-arabic">
+        بِسْمِ اللَّهِ تَوَكَّلْتُ عَلَى اللَّهِ وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ
+    </p>
+
+    <p><strong>Roman Pronunciation:</strong></p>
+    <p>Bismillahi, tawakkaltu 'alallah, wa la hawla wa la quwwata illa billah.</p>
+
+    <p><strong>Hindi Meaning:</strong></p>
+    <p>Allah ke naam se, maine Allah par bharosa kiya. Allah ki madad ke bina na koi taqat hai aur na koi quwwat.</p>
+
+    <p><strong>Reference:</strong> Sunan Abi Dawud 5095</p>
+</div>
+
+          <div class="graveyard-guide-card">
+    <h3>2. Qabristan Pahunchne Par</h3>
+
+    <p><strong>Arabic:</strong></p>
+    <p dir="rtl" class="dua-arabic">
+        السَّلَامُ عَلَيْكُمْ أَهْلَ الدِّيَارِ مِنَ الْمُؤْمِنِينَ وَالْمُسْلِمِينَ وَإِنَّا إِنْ شَاءَ اللَّهُ بِكُمْ لَلَاحِقُونَ أَسْأَلُ اللَّهَ لَنَا وَلَكُمُ الْعَافِيَةَ
+    </p>
+
+    <p><strong>Roman Pronunciation:</strong></p>
+    <p>Assalamu alaikum ahlad-diyari minal-mu'mineena wal-muslimeen, wa inna in sha Allahu bikum lahiqun. As'alullaha lana wa lakumul-afiyah.</p>
+
+    <p><strong>Hindi Meaning:</strong></p>
+    <p>Aye momin aur musalman qabron mein rehne walo! Tum par salam ho. InshaAllah hum bhi tumse milne wale hain. Main Allah se apne aur tumhare liye aafiyat maangta hoon.</p>
+
+    <p><strong>Reference:</strong> Sahih Muslim 975</p>
+</div>
+
+          <div class="graveyard-guide-card">
+    <h3>3. Qabr Ke Paas — Marhoom Ke Liye Dua</h3>
+
+    <p><strong>Arabic:</strong></p>
+    <p dir="rtl" class="dua-arabic">
+        اللَّهُمَّ اغْفِرْ لَهُ وَارْحَمْهُ وَعَافِهِ وَاعْفُ عَنْهُ
+    </p>
+
+    <p><strong>Roman Pronunciation:</strong></p>
+    <p>Allahummaghfir lahu warhamhu wa 'afihi wa'fu 'anhu.</p>
+
+    <p><strong>Hindi Meaning:</strong></p>
+    <p>Aye Allah! Unki maghfirat farma, un par rahmat farma, unhe aafiyat ata farma aur unhe maaf farma.</p>
+
+    <p><strong>Note:</strong> Ye dua marhoom mard ke liye hai. Marhooma aurat ke liye Arabic mein <span dir="rtl">لَهَا</span> aur <span dir="rtl">عَنْهَا</span> istemal hota hai.</p>
+
+    <p><strong>Reference:</strong> Sahih Muslim 963</p>
+</div>
+
+           <div class="graveyard-guide-card">
+    <h3>4. Quran Ki Tilawat Aur Dua</h3>
+
+    <p><strong>Kya padh sakte hain?</strong></p>
+    <p>Quran ki tilawat kar sakte hain, jaise Surah Al-Fatiha, Surah Al-Ikhlas aur Quran ki doosri suratein.</p>
+
+    <p><strong>Tilawat ke baad dua:</strong></p>
+    <p dir="rtl" class="dua-arabic">
+        اللَّهُمَّ اغْفِرْ لَهُمْ وَارْحَمْهُمْ
+    </p>
+
+    <p><strong>Roman Pronunciation:</strong></p>
+    <p>Allahummaghfir lahum warhamhum.</p>
+
+    <p><strong>Hindi Meaning:</strong></p>
+    <p>Aye Allah! Un sabki maghfirat farma aur un par rahmat farma.</p>
+
+    <p><strong>Important:</strong> Qabr par Quran padhne aur uska sawab pahunchane ke masle mein ulama ka ikhtilaf hai. Ise sabke liye lazmi Sunnat na samjhein.</p>
+</div>
+
+          <div class="graveyard-guide-card">
+    <h3>5. Qabristan Se Wapas Aate Waqt</h3>
+
+    <p><strong>Kya padhna chahiye?</strong></p>
+    <p>Wapas aate waqt Allah ka zikr aur istighfar kar sakte hain.</p>
+
+    <p><strong>Istighfar — Arabic:</strong></p>
+    <p dir="rtl" class="dua-arabic">
+        أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ
+    </p>
+
+    <p><strong>Roman Pronunciation:</strong></p>
+    <p>Astaghfirullaha wa atoobu ilayh.</p>
+
+    <p><strong>Hindi Meaning:</strong></p>
+    <p>Main Allah se maghfirat maangta hoon aur Usi ki taraf tauba karta hoon.</p>
+
+    <p><strong>Note:</strong> Ye aam istighfar hai, qabristan se nikalne ki koi khaas fixed masnoon dua nahi.</p>
+</div>
+
+            <div class="graveyard-guide-note">
+                <strong>Important:</strong>
+                Qabristan mein adab ka khayal rakhein.
+                Qabron par na baithein, na un par chalein,
+                aur Allah hi se dua maangein.
+            </div>
+
+        </section>
+    `;
 }
 
 
