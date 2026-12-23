@@ -199,47 +199,74 @@ function toggleFavourite(name) {
     }
 }
 
-// 6. EVENT CARD
 
 function createEventCard(event, showDetails = false) {
     const card = document.createElement("div");
     card.className = "event-card";
 
-    const icon = document.createElement("div");
-    icon.className = "event-icon";
-    icon.textContent = "☪";
+    // Decorative Islamic artwork
+    const artwork = document.createElement("div");
+    artwork.className = "event-artwork";
+
+    const moon = document.createElement("span");
+    moon.className = "event-artwork-moon";
+    moon.textContent = "☾";
+
+    const mosque = document.createElement("span");
+    mosque.className = "event-artwork-mosque";
+    mosque.textContent = "🕌";
+
+    artwork.append(moon, mosque);
+
+    // Event content
+    const content = document.createElement("div");
+    content.className = "event-card-content";
 
     const title = document.createElement("h3");
+    title.className = "event-card-title";
     title.textContent = event.name;
 
+    const hijriDate = document.createElement("div");
+    hijriDate.className = "event-hijri-date";
+    hijriDate.textContent = `☪ ${event.day} / ${event.month} Hijri`;
+
     const description = document.createElement("p");
+    description.className = "event-card-description";
     description.textContent = event.description;
 
-    const hijriDate = document.createElement("p");
-    hijriDate.textContent = `Hijri Date: ${event.day}/${event.month}`;
-
+    // Actions
     const actions = document.createElement("div");
-    actions.className = "event-actions";
+    actions.className = "event-card-actions";
 
     const favouriteButton = document.createElement("button");
     favouriteButton.className = "favourite-button";
-    favouriteButton.textContent = isFavourite(event.name)
-        ? "★ Favourite"
-        : "☆ Favourite";
 
-    if (isFavourite(event.name)) {
-        favouriteButton.classList.add("is-favourite");
+    function updateFavouriteButton() {
+        const favourite = isFavourite(event.name);
+
+        favouriteButton.textContent = favourite
+            ? "♥ Saved"
+            : "♡ Favourite";
+
+        favouriteButton.classList.toggle(
+            "is-favourite",
+            favourite
+        );
     }
+
+    updateFavouriteButton();
 
     favouriteButton.addEventListener("click", () => {
         toggleFavourite(event.name);
+        updateFavouriteButton();
     });
 
     actions.appendChild(favouriteButton);
 
     if (showDetails) {
         const detailsButton = document.createElement("button");
-        detailsButton.textContent = "View Details";
+        detailsButton.className = "event-details-button";
+        detailsButton.textContent = "View Details →";
 
         detailsButton.addEventListener("click", () => {
             showEventDetails(event);
@@ -248,7 +275,8 @@ function createEventCard(event, showDetails = false) {
         actions.appendChild(detailsButton);
     }
 
-    card.append(icon, title, description, hijriDate, actions);
+    content.append(title, hijriDate, description, actions);
+    card.append(artwork, content);
 
     return card;
 }
@@ -259,6 +287,52 @@ function renderDashboardEvents() {
     if (!dashboardEvents) return;
 
     dashboardEvents.innerHTML = "";
+    // Royal Islamic Event Decoration
+const celebrationStyle = document.createElement("style");
+
+celebrationStyle.textContent = `
+    .event-celebration {
+        position: relative;
+        overflow: hidden;
+        padding: 35px 20px;
+        margin-bottom: 22px;
+        text-align: center;
+        color: #F5D995;
+        background: linear-gradient(135deg, #071F19, #14513A, #071F19);
+        border: 1px solid #D6AD60;
+        border-radius: 18px;
+        box-shadow: 0 10px 35px rgba(0,0,0,0.2);
+    }
+
+    .celebration-decoration {
+        font-size: 30px;
+        letter-spacing: 12px;
+        margin-bottom: 15px;
+        animation: celebrationGlow 2s infinite alternate;
+    }
+
+    .celebration-title {
+        font-family: Georgia, serif;
+        font-size: 30px;
+        margin: 12px 0;
+    }
+
+    .celebration-mosque {
+        font-size: 65px;
+        margin-top: 15px;
+        opacity: 0.9;
+    }
+
+    @keyframes celebrationGlow {
+        from { text-shadow: 0 0 5px #D6AD60; }
+        to { text-shadow: 0 0 22px #F5D995; }
+    }
+`;
+
+if (!document.getElementById("event-celebration-style")) {
+    celebrationStyle.id = "event-celebration-style";
+    document.head.appendChild(celebrationStyle);
+}
 
     // Get today's Hijri date
     const today = new Date();
@@ -279,32 +353,63 @@ function renderDashboardEvents() {
         hijriParts.find(part => part.type === "month").value
     );
 
-    // Find next upcoming Islamic event
-    const sortedEvents = [...islamicEvents].sort((a, b) => {
-        return (a.month * 100 + a.day) -
-               (b.month * 100 + b.day);
-    });
+  let upcomingEvent = sortedEvents.find(event =>
+    event.month > currentMonth ||
+    (event.month === currentMonth && event.day >= currentDay)
+);
 
-    let upcomingEvent = sortedEvents.find(event =>
-        event.month > currentMonth ||
-        (event.month === currentMonth && event.day >= currentDay)
-    );
-
-    // If all events have passed, show the first event of next Hijri year
-    if (!upcomingEvent) {
-        upcomingEvent = sortedEvents[0];
-    }
-
-    if (upcomingEvent) {
-        dashboardEvents.appendChild(
-            createEventCard(upcomingEvent)
-        );
-    }
+// If all events have passed, show the first event of next Hijri year
+if (!upcomingEvent) {
+    upcomingEvent = sortedEvents[0];
 }
+    // Event day celebration
+    if (isEventToday) {
+        const celebration = document.createElement("div");
+        celebration.className = "event-celebration";
 
-renderDashboardEvents();
+        celebration.innerHTML = `
+            <div class="celebration-decoration">
+                ☾ ✦ 🏮 ✧ ☪
+            </div>
 
+            <h2 class="celebration-title">
+                ${upcomingEvent.name}
+            </h2>
 
+            <h3>✨ TODAY IS THE SPECIAL DAY ✨</h3>
+
+            <p>${upcomingEvent.description}</p>
+
+            <div class="celebration-mosque">🕌</div>
+
+            <p>
+                May Allah bless this beautiful day
+                with peace and Barakah.
+            </p>
+        `;
+
+        dashboardEvents.appendChild(celebration);
+
+    } else {
+
+        // Countdown banner
+        const countdown = document.createElement("div");
+        countdown.className = "event-countdown";
+
+        countdown.innerHTML = `
+            <span>☪ UPCOMING ISLAMIC EVENT</span>
+            <h3>${upcomingEvent.name}</h3>
+            <strong>${daysUntilEvent} DAYS LEFT</strong>
+            <p>${upcomingEvent.description}</p>
+        `;
+
+        dashboardEvents.appendChild(countdown);
+    }
+
+    dashboardEvents.appendChild(
+        createEventCard(upcomingEvent)
+    );
+}
 // 8. PAGE INFORMATION
 
 
@@ -466,18 +571,62 @@ document.querySelectorAll("[data-page]").forEach(item => {
     });
 });
 
+
 // 10. ALL EVENTS PAGE
 
 function renderAllEvents() {
     pageContent.innerHTML = "";
 
-    const heading = document.createElement("h2");
-    heading.textContent = "All Islamic Events";
+    // Islamic Hero Section
+    const hero = document.createElement("section");
+    hero.className = "events-hero";
 
-    const description = document.createElement("p");
-    description.textContent =
-        "Explore important dates and occasions in the Hijri calendar.";
+    hero.innerHTML = `
+        <div class="events-hero-decoration">
+            <span class="hero-moon">☾</span>
+            <span class="hero-lantern lantern-one">🏮</span>
+            <span class="hero-lantern lantern-two">🏮</span>
+            <span class="hero-star star-one">✦</span>
+            <span class="hero-star star-two">✧</span>
+        </div>
 
+        <div class="events-hero-content">
+            <span class="events-hero-label">
+                ✦ THE BEAUTY OF ISLAM ✦
+            </span>
+
+            <h1>Islamic Events</h1>
+
+            <div class="hero-gold-line"></div>
+
+            <p>
+                Celebrate the blessed occasions of the Islamic calendar.
+                Discover the beauty, history and blessings of every event.
+            </p>
+
+            <div class="hero-islamic-quote">
+                بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
+            </div>
+
+            <span class="hero-quote-translation">
+                In the name of Allah, the Most Merciful.
+            </span>
+        </div>
+
+        <div class="hero-mosque">🕌</div>
+    `;
+
+    // Section Heading
+    const sectionHeading = document.createElement("div");
+    sectionHeading.className = "events-main-heading";
+
+    sectionHeading.innerHTML = `
+        <span>✦ IMPORTANT OCCASIONS ✦</span>
+        <h2>Discover Islamic Events</h2>
+        <p>Explore blessed days throughout the Hijri year</p>
+    `;
+
+    // Events Grid
     const grid = document.createElement("div");
     grid.className = "events-grid";
 
@@ -485,7 +634,28 @@ function renderAllEvents() {
         grid.appendChild(createEventCard(event, true));
     });
 
-    pageContent.append(heading, description, grid);
+    // Dua Banner
+    const duaBanner = document.createElement("div");
+    duaBanner.className = "events-dua-banner";
+
+    duaBanner.innerHTML = `
+        <span class="dua-banner-moon">☪</span>
+        <h2>May Allah Bless Every Moment</h2>
+        <p>
+            May Allah fill our lives with Imaan, Barakah,
+            peace and endless blessings.
+        </p>
+        <span class="dua-banner-arabic">
+            آمِين يَا رَبَّ الْعَالَمِينَ
+        </span>
+    `;
+
+    pageContent.append(
+        hero,
+        sectionHeading,
+        grid,
+        duaBanner
+    );
 }
 
 // 11. EVENT DETAILS
@@ -633,10 +803,30 @@ function renderCalendar() {
         "<h3>Date Information</h3><p>Select a date to see its information.</p>";
 
     function updateCalendar() {
-        monthName.textContent = new Intl.DateTimeFormat("en-US", {
-            month: "long",
-            year: "numeric"
-        }).format(new Date(calendarYear, calendarMonth, 1));
+       
+const currentMonthDate = new Date(
+    calendarYear,
+    calendarMonth,
+    1
+);
+
+const gregorianMonth = new Intl.DateTimeFormat("en-US", {
+    month: "long",
+    year: "numeric"
+}).format(currentMonthDate);
+
+const hijriMonth = new Intl.DateTimeFormat(
+    "ar-SA-u-ca-islamic-umalqura",
+    {
+        month: "long",
+        year: "numeric"
+    }
+).format(currentMonthDate);
+
+monthName.innerHTML = `
+    <span class="gregorian-month">${gregorianMonth}</span>
+    <span class="hijri-month">${hijriMonth}</span>
+`;
 
         grid.innerHTML = "";
 
@@ -674,10 +864,27 @@ function renderCalendar() {
                 day
             );
 
-            const cell = document.createElement("button");
-            cell.type = "button";
-            cell.className = "calendar-date";
-            cell.textContent = day;
+           
+const cell = document.createElement("button");
+cell.type = "button";
+cell.className = "calendar-date";
+
+const gregorianNumber = document.createElement("span");
+gregorianNumber.className = "gregorian-number";
+gregorianNumber.textContent = day;
+
+const hijriNumber = document.createElement("small");
+hijriNumber.className = "hijri-number";
+
+const hijriParts = new Intl.DateTimeFormat(
+    "en-US-u-ca-islamic-umalqura",
+    { day: "numeric" }
+).format(date);
+
+hijriNumber.textContent = hijriParts;
+
+cell.append(gregorianNumber, hijriNumber);
+
 
             const isToday =
                 day === today.getDate() &&

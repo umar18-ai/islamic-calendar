@@ -184,18 +184,30 @@ button {
     padding: 30px 40px;
     display: flex;
     flex-direction: column;
-    overflow: hidden;
+    overflow-y: auto;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
 }
+
 
 /* FIXED TOPBAR */
 
 .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 30px;
+
+    margin: 0 0 25px 0;
+    padding: 15px 0;
+
     gap: 15px;
     flex-shrink: 0;
+
+    background: var(--bg);
 }
 
 .topbar h1 {
@@ -311,22 +323,27 @@ button {
     border-left: 4px solid var(--gold);
 }
 
-/* EVENTS */
+
+/* ========================================
+   ROYAL ISLAMIC EVENTS THEME
+======================================== */
 
 .events-section {
     margin-top: 40px;
+    position: relative;
 }
 
 .section-heading {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 20px;
+    margin-bottom: 22px;
     gap: 12px;
 }
 
 .section-heading h2 {
-    font-size: 21px;
+    font-size: 23px;
+    font-weight: 800;
     color: var(--navy);
 }
 
@@ -337,87 +354,135 @@ button {
 }
 
 .section-heading a {
-    color: var(--emerald);
+    color: #A17A35;
     font-size: 13px;
-    font-weight: bold;
+    font-weight: 800;
+    text-decoration: none;
 }
 
 .events-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 18px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
 }
 
 .event-card {
-    background: var(--white);
-    padding: 23px;
-    border: 1px solid var(--border);
-    border-radius: 15px;
-    transition: 0.3s;
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 100% 0%, rgba(214,173,96,0.13), transparent 38%),
+        var(--white);
+    padding: 24px;
+    border: 1px solid rgba(214,173,96,0.35);
+    border-radius: 18px;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 18px rgba(16,28,44,0.05);
+}
+
+.event-card::before {
+    content: "☪";
+    position: absolute;
+    right: 12px;
+    top: 5px;
+    font-size: 65px;
+    color: rgba(214,173,96,0.10);
+    pointer-events: none;
 }
 
 .event-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
+    transform: translateY(-6px);
+    border-color: #D6AD60;
+    box-shadow: 0 12px 28px rgba(8,127,91,0.13);
 }
 
 .event-icon {
-    width: 45px;
-    height: 45px;
+    width: 52px;
+    height: 52px;
     display: grid;
     place-items: center;
-    background: #E7F4EF;
-    color: var(--emerald);
-    border-radius: 12px;
-    font-size: 23px;
-    margin-bottom: 18px;
+    background: linear-gradient(145deg, #087F5B, #104B3B);
+    color: #F5D995;
+    border: 1px solid rgba(214,173,96,0.55);
+    border-radius: 15px;
+    font-size: 25px;
+    margin-bottom: 19px;
+    box-shadow: 0 5px 12px rgba(8,127,91,0.15);
 }
 
 .event-card h3 {
-    font-size: 16px;
-    margin-bottom: 9px;
+    position: relative;
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--navy);
+    margin-bottom: 10px;
 }
 
 .event-card p {
+    position: relative;
     color: var(--muted);
-    font-size: 12px;
-    line-height: 1.6;
-    margin-bottom: 8px;
+    font-size: 13px;
+    line-height: 1.7;
+    margin-bottom: 9px;
 }
 
 .event-actions {
     display: flex;
-    gap: 8px;
+    gap: 9px;
     flex-wrap: wrap;
-    margin-top: 12px;
+    margin-top: 16px;
 }
 
 .event-actions button,
 .page-box button,
 .action-button {
-    background: var(--emerald);
+    background: linear-gradient(135deg, #087F5B, #055B43);
     color: white;
-    border: none;
+    border: 1px solid rgba(214,173,96,0.35);
     padding: 10px 16px;
-    border-radius: 8px;
+    border-radius: 10px;
     font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.25s ease;
 }
 
 .event-actions button:hover,
 .page-box button:hover,
 .action-button:hover {
-    background: var(--emerald-dark);
+    background: #D6AD60;
+    color: #101C2C;
+    transform: translateY(-2px);
 }
 
 .favourite-button {
-    background: #F3E9D5 !important;
+    background: #F5EBD5 !important;
     color: #805D19 !important;
+    border: 1px solid #E4CC99 !important;
 }
 
 .favourite-button.is-favourite {
     background: #D6AD60 !important;
     color: #101C2C !important;
+    border-color: #B88D3C !important;
 }
+
+/* MOBILE EVENTS */
+
+@media (max-width: 650px) {
+    .events-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .event-card {
+        padding: 20px;
+    }
+
+    .section-heading h2 {
+        font-size: 20px;
+    }
+}
+
 
 /* DYNAMIC PAGES */
 
@@ -453,8 +518,9 @@ button {
     margin-bottom: 10px;
 }
 
+
 /* ========================================
-   PREMIUM ISLAMIC CALENDAR
+   MOON & HIJRI - PREMIUM ISLAMIC CALENDAR
 ======================================== */
 
 .calendar-header {
@@ -464,121 +530,119 @@ button {
     flex-wrap: wrap;
     gap: 12px;
     margin: 24px 0;
-    padding: 20px;
-    background: linear-gradient(135deg, #087F5B, #055B43);
-    border-radius: 18px;
-    box-shadow: 0 8px 22px rgba(8, 127, 91, 0.16);
+    padding: 24px;
+    background:
+        radial-gradient(circle at 85% 15%, rgba(214,173,96,0.22), transparent 30%),
+        linear-gradient(135deg, #101C2C, #173C3A, #087F5B);
+    border: 1px solid rgba(214,173,96,0.35);
+    border-radius: 20px;
+    box-shadow: 0 10px 28px rgba(16,28,44,0.18);
 }
 
 .calendar-header h3 {
     flex: 1;
     text-align: center;
     min-width: 130px;
-    color: #FFFFFF;
-    font-size: 21px;
-    font-weight: 700;
+    color: #F5D995;
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
 }
 
 .calendar-header button {
     padding: 11px 17px;
-    border: 1px solid rgba(255,255,255,0.35);
-    border-radius: 11px;
-    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(214,173,96,0.5);
+    border-radius: 12px;
+    background: rgba(255,255,255,0.08);
     color: #FFFFFF;
-    font-weight: 600;
+    font-weight: 700;
     cursor: pointer;
     transition: 0.25s ease;
 }
 
 .calendar-header button:hover {
-    background: #FFFFFF;
-    color: #087F5B;
+    background: #D6AD60;
+    color: #101C2C;
     transform: translateY(-2px);
 }
 
 .calendar-header .today-button {
     background: #D6AD60 !important;
-    color: #172B24 !important;
+    color: #101C2C !important;
     border: none !important;
-    font-weight: 700;
+    font-weight: 800;
 }
 
 .calendar-grid {
     display: grid;
     grid-template-columns: repeat(7, minmax(0, 1fr));
     gap: 9px;
-    padding: 5px 0;
-}
-
-.calendar-day,
-.calendar-date {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    border-radius: 12px;
-    font-size: 13px;
+    padding: 8px 0;
 }
 
 .calendar-day {
-    min-height: 42px;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     color: #087F5B;
     font-weight: 800;
     background: #E8F4ED;
+    border: 1px solid #D6AD60;
+    border-radius: 10px;
 }
 
 .calendar-date {
     position: relative;
-    min-height: 62px;
+    min-height: 68px;
     padding: 12px 3px;
     background: #FFFFFF;
-    border: 1px solid #E0EAE3;
+    border: 1px solid #E4E9E5;
+    border-radius: 12px;
     color: #263B30;
-    font-weight: 600;
+    font-weight: 700;
     cursor: pointer;
     transition: all 0.25s ease;
 }
 
 .calendar-date:hover {
-    background: #E8F4ED;
-    border-color: #087F5B;
+    background: #F0F7F2;
+    border-color: #D6AD60;
     transform: translateY(-3px);
-    box-shadow: 0 5px 13px rgba(8, 127, 91, 0.12);
+    box-shadow: 0 5px 14px rgba(8,127,91,0.12);
 }
 
 .calendar-date.today {
-    background: #087F5B;
+    background: linear-gradient(145deg, #087F5B, #055B43);
     color: #FFFFFF;
     border: 2px solid #D6AD60;
     font-weight: 800;
-    box-shadow: 0 4px 12px rgba(8, 127, 91, 0.2);
+    box-shadow: 0 4px 14px rgba(8,127,91,0.22);
 }
 
 .calendar-date.selected {
-    background: #D6AD60;
+    background: linear-gradient(145deg, #D6AD60, #F1D99F);
     color: #172B24;
     border: 2px solid #087F5B;
     font-weight: 800;
 }
 
 .calendar-date.has-islamic-event::after {
-    content: "";
+    content: "☪";
     position: absolute;
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: #D6AD60;
-    bottom: 6px;
+    font-size: 10px;
+    color: #C49A45;
+    bottom: 3px;
     left: 50%;
     transform: translateX(-50%);
 }
 
 .calendar-date.today.has-islamic-event::after {
-    background: #FFFFFF;
+    color: #FFFFFF;
 }
 
 .calendar-empty {
-    min-height: 62px;
+    min-height: 68px;
 }
 
 /* SELECTED DATE CARD */
@@ -720,7 +784,8 @@ body.dark-mode {
 
 .dark-mode .calendar-day {
     color: #E5C46B;
-    background: rgba(229, 196, 107, 0.10);
+    background: #26372F;
+    border: 1px solid #3B5548;
 }
 
 .dark-mode .calendar-date {
@@ -925,7 +990,7 @@ body.dark-mode {
         z-index: 1000;
         transform: translateX(-100%);
         transition: transform 0.3s ease;
-        overflow-y: auto;
+        overflow-y: scroll;
     }
 
     .sidebar.mobile-open {
@@ -992,7 +1057,7 @@ body.dark-mode {
         z-index: 1000;
         transform: translateX(-100%);
         transition: transform 0.3s ease;
-        overflow-y: auto;
+        overflow-y: scroll;
     }
 
     .sidebar.mobile-open {
@@ -4165,4 +4230,598 @@ body.dark-mode .dua-detail-card {
     .dua-detail-section p {
         font-size: 14px;
     }
+}
+/* FOOTER CREATOR NAME */
+
+.footer-creator {
+    margin-top: 12px;
+    text-align: center;
+    color: var(--gold);
+    font-family: "Noto Nastaliq Urdu", serif;
+    font-size: 25px;
+    font-weight: bold;
+    line-height: 1.8;
+}
+
+.footer-creator span {
+    display: block;
+    color: var(--text-secondary);
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: normal;
+    letter-spacing: 1px;
+}
+
+/* HIJRI + GREGORIAN DATE DESIGN */
+
+.calendar-date {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    overflow: hidden;
+}
+
+.gregorian-number {
+    font-size: 19px;
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+.hijri-number {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    color: #A17A35;
+    line-height: 1.2;
+}
+
+.calendar-date.today .hijri-number {
+    color: #F5D995;
+}
+
+.calendar-date.selected .hijri-number {
+    color: #263B30;
+}
+
+.calendar-date.has-islamic-event {
+    border-color: #D6AD60;
+}
+
+.calendar-day {
+    letter-spacing: 0.5px;
+    border-radius: 10px;
+}
+
+/* ARABIC HIJRI MONTH HEADER */
+
+.calendar-header h3 {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+}
+
+.gregorian-month {
+    font-size: 20px;
+    color: #FFFFFF;
+}
+
+.hijri-month {
+    font-family: "Noto Naskh Arabic", serif;
+    font-size: 19px;
+    color: #F5D995;
+    direction: rtl;
+    font-weight: 700;
+}
+
+/* MOON & ISLAMIC CALENDAR DECORATION */
+
+.calendar-header {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.calendar-header::before {
+    content: "☾";
+    position: absolute;
+    right: 22px;
+    top: -24px;
+    font-size: 105px;
+    color: rgba(245, 217, 149, 0.12);
+    pointer-events: none;
+    z-index: -1;
+}
+
+.calendar-header::after {
+    content: "✦  ·  ✧  ·  ✦";
+    position: absolute;
+    left: 18px;
+    bottom: 12px;
+    color: rgba(245, 217, 149, 0.55);
+    font-size: 13px;
+    letter-spacing: 5px;
+    pointer-events: none;
+}
+
+@media (max-width: 600px) {
+    .calendar-header {
+        padding: 18px 12px;
+    }
+
+    .calendar-header::before {
+        font-size: 75px;
+        right: 8px;
+    }
+
+    .gregorian-month {
+        font-size: 17px;
+    }
+
+    .hijri-month {
+        font-size: 17px;
+    }
+
+    .calendar-grid {
+        gap: 5px;
+    }
+
+    .calendar-date {
+        min-height: 60px;
+        padding: 7px 2px;
+    }
+
+    .gregorian-number {
+        font-size: 16px;
+    }
+
+    .hijri-number {
+        font-size: 10px;
+    }
+}
+
+/* =================================
+   LUXURY ISLAMIC EVENT POSTER CARDS
+================================= */
+
+.events-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    margin-top: 30px;
+}
+
+.event-card {
+    position: relative;
+    overflow: hidden;
+    padding: 0;
+    background: #071F19;
+    border: 1px solid #B99750;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.event-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 15px 35px rgba(185, 151, 80, 0.2);
+    border-color: #E5C77D;
+}
+
+.event-artwork {
+    position: relative;
+    min-height: 175px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 50% 35%, rgba(214,173,96,0.22), transparent 35%),
+        linear-gradient(145deg, #164B38, #071F19 75%);
+    border-bottom: 1px solid #A98542;
+}
+
+.event-artwork::before {
+    content: "✦  ✧  ✦  ✧  ✦";
+    position: absolute;
+    top: 15px;
+    color: #D6AD60;
+    font-size: 15px;
+    letter-spacing: 9px;
+    opacity: 0.8;
+}
+
+.event-artwork::after {
+    content: "☪";
+    position: absolute;
+    right: 20px;
+    bottom: -30px;
+    font-size: 120px;
+    color: rgba(214,173,96,0.09);
+}
+
+.event-artwork-moon {
+    position: absolute;
+    top: 35px;
+    right: 30px;
+    font-size: 52px;
+    color: #F5D995;
+    text-shadow: 0 0 20px rgba(245,217,149,0.45);
+}
+
+.event-artwork-mosque {
+    position: relative;
+    z-index: 1;
+    font-size: 75px;
+    filter: drop-shadow(0 5px 12px rgba(0,0,0,0.3));
+}
+
+.event-card-content {
+    padding: 22px;
+    background: linear-gradient(180deg, #0C3025, #071F19);
+}
+
+.event-card-title {
+    color: #F5D995;
+    font-size: 19px;
+    font-weight: 800;
+    margin-bottom: 12px;
+}
+
+.event-hijri-date {
+    display: inline-block;
+    padding: 7px 12px;
+    margin-bottom: 13px;
+    color: #F5D995;
+    background: rgba(214,173,96,0.12);
+    border: 1px solid rgba(214,173,96,0.45);
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.event-card-description {
+    color: #D0D8D1;
+    font-size: 13px;
+    line-height: 1.8;
+    margin-bottom: 17px;
+}
+
+.event-card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+.event-card-actions button {
+    padding: 10px 13px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.event-details-button {
+    background: #D6AD60;
+    color: #10251C;
+    border: 1px solid #E8CD91;
+}
+
+.event-details-button:hover {
+    background: #F5D995;
+}
+
+.event-card .favourite-button {
+    background: transparent !important;
+    color: #F5D995 !important;
+    border: 1px solid #B99750 !important;
+}
+
+.event-card .favourite-button.is-favourite {
+    background: #D6AD60 !important;
+    color: #10251C !important;
+}
+
+@media (max-width: 900px) {
+    .events-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .events-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .event-artwork {
+        min-height: 155px;
+    }
+}
+
+/* ==========================================
+   ISLAMIC EVENTS - LUXURY POSTER HERO
+========================================== */
+
+.events-hero {
+    position: relative;
+    min-height: 390px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 55px 25px;
+    margin-bottom: 45px;
+    border: 1px solid #C6A45E;
+    border-radius: 18px;
+    background:
+        radial-gradient(ellipse at center, rgba(28, 104, 70, 0.65), transparent 65%),
+        linear-gradient(135deg, #071D17, #0D3829 55%, #061A14);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+}
+
+.events-hero::before {
+    content: "";
+    position: absolute;
+    inset: 12px;
+    border: 1px solid rgba(214, 173, 96, 0.4);
+    border-radius: 12px;
+    pointer-events: none;
+}
+
+.events-hero::after {
+    content: "✦  ❖  ✦  ❖  ✦";
+    position: absolute;
+    bottom: 24px;
+    left: 0;
+    right: 0;
+    color: #D6AD60;
+    font-size: 14px;
+    letter-spacing: 12px;
+    opacity: 0.7;
+}
+
+.events-hero-content {
+    position: relative;
+    z-index: 3;
+    max-width: 650px;
+}
+
+.events-hero-label {
+    display: inline-block;
+    color: #E8CA83;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 4px;
+    margin-bottom: 20px;
+}
+
+.events-hero-content h1 {
+    color: #F5D995;
+    font-family: Georgia, serif;
+    font-size: clamp(36px, 6vw, 62px);
+    font-weight: 700;
+    text-shadow: 0 4px 20px rgba(214, 173, 96, 0.2);
+    margin-bottom: 14px;
+}
+
+.hero-gold-line {
+    width: 100px;
+    height: 2px;
+    margin: 0 auto 20px;
+    background: linear-gradient(90deg, transparent, #E8CA83, transparent);
+}
+
+.events-hero-content > p {
+    color: #E1E8DF;
+    font-size: 14px;
+    line-height: 1.9;
+    margin-bottom: 24px;
+}
+
+.hero-islamic-quote {
+    color: #F5D995;
+    font-family: serif;
+    font-size: 27px;
+    direction: rtl;
+    margin-bottom: 8px;
+}
+
+.hero-quote-translation {
+    color: #C6B58D;
+    font-size: 11px;
+}
+
+.events-hero-decoration {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.hero-moon {
+    position: absolute;
+    top: 20px;
+    right: 11%;
+    color: #F5D995;
+    font-size: 105px;
+    opacity: 0.85;
+    text-shadow: 0 0 35px rgba(245, 217, 149, 0.3);
+}
+
+.hero-lantern {
+    position: absolute;
+    top: 0;
+    font-size: 43px;
+    opacity: 0.8;
+    filter: drop-shadow(0 0 12px rgba(245, 217, 149, 0.3));
+}
+
+.lantern-one {
+    left: 9%;
+}
+
+.lantern-two {
+    right: 8%;
+    top: 80px;
+}
+
+.hero-star {
+    position: absolute;
+    color: #F5D995;
+    font-size: 25px;
+}
+
+.star-one {
+    left: 20%;
+    top: 30%;
+}
+
+.star-two {
+    right: 24%;
+    bottom: 25%;
+}
+
+.hero-mosque {
+    position: absolute;
+    bottom: -35px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 130px;
+    opacity: 0.13;
+    pointer-events: none;
+}
+
+.events-main-heading {
+    text-align: center;
+    margin: 35px 0 25px;
+}
+
+.events-main-heading > span {
+    color: #A17A35;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+
+.events-main-heading h2 {
+    color: var(--navy);
+    font-family: Georgia, serif;
+    font-size: 28px;
+    margin: 10px 0;
+}
+
+.events-main-heading p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.events-dua-banner {
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+    margin-top: 45px;
+    padding: 35px 20px;
+    background: linear-gradient(135deg, #071F19, #14513A);
+    border: 1px solid #C6A45E;
+    border-radius: 16px;
+}
+
+.dua-banner-moon {
+    color: #F5D995;
+    font-size: 34px;
+}
+
+.events-dua-banner h2 {
+    color: #F5D995;
+    font-family: Georgia, serif;
+    margin: 12px 0;
+}
+
+.events-dua-banner p {
+    color: #E1E8DF;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.dua-banner-arabic {
+    display: block;
+    color: #F5D995;
+    font-family: serif;
+    font-size: 24px;
+    direction: rtl;
+    margin-top: 18px;
+}
+
+@media (max-width: 600px) {
+    .events-hero {
+        min-height: 350px;
+        padding: 45px 20px;
+    }
+
+    .hero-moon {
+        font-size: 70px;
+        right: 5%;
+    }
+
+    .hero-lantern {
+        font-size: 30px;
+    }
+
+    .events-hero-content h1 {
+        font-size: 38px;
+    }
+
+    .hero-islamic-quote {
+        font-size: 22px;
+    }
+
+    .events-main-heading h2 {
+        font-size: 23px;
+    }
+}
+/* ISLAMIC EVENT COUNTDOWN */
+
+.event-countdown {
+    position: relative;
+    overflow: hidden;
+    padding: 25px;
+    margin-bottom: 22px;
+    text-align: center;
+    background: linear-gradient(135deg, #071F19, #14513A);
+    border: 1px solid #D6AD60;
+    border-radius: 16px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+}
+
+.event-countdown > span {
+    color: #E8CA83;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+
+.event-countdown h3 {
+    color: #F5D995;
+    font-size: 23px;
+    margin: 13px 0;
+}
+
+.event-countdown strong {
+    display: inline-block;
+    padding: 9px 18px;
+    color: #10251C;
+    background: #D6AD60;
+    border-radius: 30px;
+    font-size: 14px;
+}
+
+.event-countdown p {
+    color: #E1E8DF;
+    font-size: 13px;
+    margin-top: 15px;
+    line-height: 1.7;
 }
