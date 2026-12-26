@@ -174,6 +174,8 @@ button {
     color: #9BA8B7;
 }
 
+
+
 /* MAIN CONTENT */
 
 .main-content {
@@ -189,6 +191,22 @@ button {
     scroll-behavior: smooth;
 }
 
+/* FOOTER POSITION - 1 CM */
+
+.main-footer {
+    height: 38px;
+    min-height: 38px;
+    max-height: 38px;
+    flex-shrink: 0;
+    margin-top: auto;
+    padding: 0;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-top: 1px solid var(--border);
+}
 
 /* FIXED TOPBAR */
 
@@ -727,14 +745,15 @@ button {
 /* FOOTER */
 
 .main-footer {
-    margin-top: 50px;
-    padding: 20px 0;
-    border-top: 1px solid var(--border);
+    height: 38px;
+    min-height: 38px;
+    margin-top: auto;
+    padding: 0;
     display: flex;
-    justify-content: space-between;
-    color: var(--muted);
-    font-size: 11px;
-    gap: 10px;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-top: 1px solid var(--border);
 }
 
 /* DARK MODE */
@@ -4234,22 +4253,23 @@ body.dark-mode .dua-detail-card {
 /* FOOTER CREATOR NAME */
 
 .footer-creator {
-    margin-top: 12px;
+    margin: 0;
+    padding: 0;
     text-align: center;
     color: var(--gold);
     font-family: "Noto Nastaliq Urdu", serif;
-    font-size: 25px;
+    font-size: 13px;
     font-weight: bold;
-    line-height: 1.8;
+    line-height: 1.1;
 }
 
 .footer-creator span {
     display: block;
     color: var(--text-secondary);
-    font-family: inherit;
-    font-size: 11px;
+    font-size: 8px;
     font-weight: normal;
-    letter-spacing: 1px;
+    letter-spacing: 0.5px;
+    line-height: 1;
 }
 
 /* HIJRI + GREGORIAN DATE DESIGN */
@@ -4888,5 +4908,413 @@ body.dark-mode .dua-detail-card {
 
     .graveyard-guide-card {
         padding: 14px;
+    }
+}
+/* FINAL EVENT CARD DESIGN - ALL THEMES */
+
+.event-card {
+    background: linear-gradient(135deg, #087F5B, #101C2C) !important;
+}
+
+.event-card-content {
+    background: linear-gradient(180deg, #0C3025, #071F19) !important;
+}
+
+.event-card .event-card-title {
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+}
+
+.event-card .event-hijri-date {
+    color: #F5D995 !important;
+}
+
+.event-card .event-card-description {
+    color: #E8F5EF !important;
+}
+
+/* =================================
+   WELCOME SECTION - ISLAMIC DESIGN
+   BY GURU
+================================= */
+
+.welcome-section {
+    position: relative;
+    overflow: hidden;
+    padding: 38px 24px;
+    margin-bottom: 25px;
+    text-align: center;
+    border-radius: 22px;
+    color: #FFF4D6 !important;
+    background:
+        radial-gradient(circle at 15% 15%, rgba(245,217,149,.18), transparent 30%),
+        linear-gradient(135deg, #071F19, #14513A, #071F19) !important;
+    border: 1px solid #D6AD60;
+    box-shadow: 0 12px 30px rgba(0,0,0,.16);
+}
+
+.welcome-section::before {
+    content: "☾     ✦     🏮     ✧     ☪";
+    display: block;
+    color: #F5D995;
+    font-size: 25px;
+    letter-spacing: 5px;
+    margin-bottom: 18px;
+    animation: welcomeGlow 2.5s ease-in-out infinite alternate;
+}
+
+.welcome-section h1,
+.welcome-section h2 {
+    color: #FFF0C7 !important;
+    font-family: Georgia, serif;
+    font-size: clamp(25px, 4vw, 36px);
+    margin: 12px 0;
+    text-shadow: 0 2px 12px rgba(214,173,96,.25);
+}
+
+.welcome-section p {
+    color: #F5EAD0 !important;
+    line-height: 1.8;
+}
+
+.welcome-section::after {
+    content: "✦ ━━━━━━━━━━━━━━━━━ ✦";
+    display: block;
+    color: #D6AD60;
+    font-size: 13px;
+    margin-top: 20px;
+    letter-spacing: 3px;
+}
+
+@keyframes welcomeGlow {
+    from { text-shadow: 0 0 4px #D6AD60; }
+    to { text-shadow: 0 0 18px #F5D995; }
+}
+
+@media (max-width: 600px) {
+    .welcome-section {
+        padding: 28px 15px;
+        border-radius: 17px;
+    }
+
+    .welcome-section::before {
+        font-size: 19px;
+        letter-spacing: 2px;
+    }
+}
+/* ISLAMIC FESTIVAL LIGHTS - WELCOME SECTION */
+
+.welcome-section {
+    position: relative;
+    overflow: hidden !important;
+    margin-top: 35px;
+    padding: 65px 24px 38px;
+    text-align: center;
+    border-radius: 22px;
+    color: #FFF4D6 !important;
+
+    background:
+        linear-gradient(
+            rgba(5, 25, 20, 0.48),
+            rgba(5, 25, 20, 0.78)
+        ),
+        url("https://png.pngtree.com/thumb_back/fw800/background/20240718/pngtree-islamic-festival-of-lights-moon-and-stars-image_16018237.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    border: 1px solid #D6AD60;
+    box-shadow: 0 12px 30px rgba(0,0,0,.2);
+}
+
+.welcome-section h1,
+.welcome-section h2 {
+    color: #FFF0C7 !important;
+    font-family: Georgia, serif;
+    text-shadow: 0 2px 12px rgba(214,173,96,.5);
+}
+
+.welcome-section p {
+    color: #FFF4D6 !important;
+}
+
+@media (max-width: 600px) {
+    .welcome-section {
+        padding: 50px 15px 30px;
+        border-radius: 17px;
+    }
+}
+/* GURU - GOLDEN ISLAMIC HANGING LIGHTS */
+
+.welcome-section {
+    position: relative;
+    overflow: hidden;
+    background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 110'%3E%3Cpath d='M0 2 Q600 35 1200 2' fill='none' stroke='%23D6AD60' stroke-width='2'/%3E%3Cg stroke='%23F5D995' stroke-width='2' fill='%23D6AD60'%3E%3Cpath d='M150 12V48 M145 48H155 L160 62 L155 78 H145 L140 62Z'/%3E%3Cpath d='M400 24V55 M395 55H405 L410 69 L405 85 H395 L390 69Z'/%3E%3Cpath d='M600 29V59 M595 59H605 L610 73 L605 89 H595 L590 73Z'/%3E%3Cpath d='M800 24V55 M795 55H805 L810 69 L805 85 H795 L790 69Z'/%3E%3Cpath d='M1050 12V48 M1045 48H1055 L1060 62 L1055 78 H1045 L1040 62Z'/%3E%3C/g%3E%3Cg fill='%23FFF0B5'%3E%3Ccircle cx='150' cy='63' r='4'/%3E%3Ccircle cx='400' cy='70' r='4'/%3E%3Ccircle cx='600' cy='74' r='4'/%3E%3Ccircle cx='800' cy='70' r='4'/%3E%3Ccircle cx='1050' cy='63' r='4'/%3E%3C/g%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: top center;
+    background-size: 100% 100px;
+}
+
+@media (max-width: 600px) {
+    .welcome-section {
+        background-size: 100% 75px;
+    }
+}
+/* FOOTER - NORMAL PAGE FLOW */
+
+.main-footer {
+    position: static !important;
+    bottom: auto !important;
+    left: auto !important;
+    right: auto !important;
+    transform: none !important;
+
+    display: grid !important;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    width: 100%;
+    margin-top: 60px;
+    padding: 25px 0;
+    border-top: 1px solid var(--border);
+    gap: 20px;
+}
+
+.main-footer > p:first-child {
+    text-align: left;
+    margin: 0;
+}
+
+.main-footer > p:last-child {
+    text-align: right;
+    margin: 0;
+}
+
+.footer-creator {
+    position: static !important;
+    grid-column: 1 / -1;
+    text-align: center;
+    margin: 0 !important;
+    line-height: 1.8;
+}
+
+.footer-creator span {
+    font-size: 13px;
+    color: var(--gold);
+}
+
+@media (max-width: 600px) {
+    .main-footer {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .main-footer > p:first-child,
+    .main-footer > p:last-child {
+        text-align: center;
+    }
+
+    .footer-creator {
+        grid-column: 1;
+    }
+}
+
+/* ISLAMIC FESTIVAL EVENT ARTWORK */
+
+.event-artwork {
+    position: relative;
+    min-height: 190px;
+    padding: 25px 18px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    isolation: isolate;
+    background:
+        radial-gradient(circle at 75% 20%, rgba(214,173,96,0.18), transparent 30%),
+        linear-gradient(135deg, #07182d, #142c49, #08172b);
+    border-radius: 15px 15px 0 0;
+}
+
+.event-artwork-stars {
+    position: absolute;
+    inset: 12px 10px auto;
+    color: #f6d995;
+    font-size: 22px;
+    letter-spacing: 12px;
+    text-shadow: 0 0 12px #f5d58b;
+    z-index: -1;
+}
+
+.event-artwork-moon {
+    position: absolute;
+    top: 24px;
+    left: 25px;
+    color: #f5d58b;
+    font-size: 65px;
+    text-shadow: 0 0 18px rgba(255,211,125,0.7);
+}
+
+.event-artwork-lanterns {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: space-evenly;
+    pointer-events: none;
+}
+
+.event-artwork-lanterns span {
+    display: inline-block;
+    font-size: 29px;
+    transform-origin: top center;
+    animation: lantern-swing 3s ease-in-out infinite alternate;
+}
+
+.event-artwork-lanterns span:nth-child(2) {
+    animation-delay: 0.6s;
+}
+
+.event-artwork-lanterns span:nth-child(3) {
+    animation-delay: 1.2s;
+}
+
+@keyframes lantern-swing {
+    from { transform: rotate(-5deg); }
+    to { transform: rotate(5deg); }
+}
+
+.event-artwork-clouds {
+    position: absolute;
+    bottom: 8px;
+    right: 12px;
+    color: rgba(210,220,230,0.22);
+    font-size: 75px;
+    z-index: -1;
+}
+
+.event-artwork-label {
+    color: #e8c77c;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin-top: 45px;
+    text-shadow: 0 0 10px rgba(255,210,120,0.4);
+}
+
+.event-artwork-title {
+    color: #ffe6aa;
+    font-size: 25px;
+    font-weight: bold;
+    line-height: 1.4;
+    margin: 8px 0 15px;
+    text-shadow: 0 2px 12px rgba(255,210,120,0.45);
+    position: relative;
+    z-index: 1;
+}
+
+.event-card-content {
+    padding: 20px;
+}
+
+@media (max-width: 650px) {
+    .event-artwork {
+        min-height: 170px;
+    }
+
+    .event-artwork-title {
+        font-size: 21px;
+    }
+
+    .event-artwork-moon {
+        font-size: 48px;
+    }
+}
+
+
+/* PREMIUM ISLAMIC EVENT DAY DECORATION */
+
+.welcome-section.event-day-active {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    border: 2px solid #D6AD60;
+    background:
+        radial-gradient(circle at 80% 20%, rgba(255,215,130,0.28), transparent 32%),
+        linear-gradient(120deg, #062E2A, #087F5B, #064333);
+    box-shadow: 0 8px 30px rgba(214,173,96,0.22);
+}
+
+/* Hanging lanterns */
+.welcome-section.event-day-active::before {
+    content: "🏮          🏮          🏮";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-size: 27px;
+    letter-spacing: 12px;
+    pointer-events: none;
+    animation: festival-lanterns 2.5s ease-in-out infinite alternate;
+}
+
+/* Crescent and stars */
+.welcome-section.event-day-active::after {
+    content: "☾  ✦  ✧  ✦";
+    position: absolute;
+    right: 25px;
+    bottom: 15px;
+    color: #FFE6AA;
+    font-size: 35px;
+    text-shadow: 0 0 18px #F5D58B;
+    pointer-events: none;
+}
+
+.event-day-banner {
+    position: relative;
+    z-index: 2;
+    width: fit-content;
+    margin-top: 18px;
+    padding: 11px 20px;
+    border: 1px solid #E7C77E;
+    border-radius: 30px;
+    background: rgba(4, 35, 34, 0.75);
+    color: #FFE6AA;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 0.7px;
+    box-shadow: 0 0 18px rgba(255,215,130,0.2);
+    animation: event-banner-glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes festival-lanterns {
+    from { transform: translateY(0) rotate(-1deg); }
+    to { transform: translateY(4px) rotate(1deg); }
+}
+
+@keyframes event-banner-glow {
+    from { box-shadow: 0 0 8px rgba(255,215,130,0.15); }
+    to { box-shadow: 0 0 22px rgba(255,215,130,0.4); }
+}
+
+@media (max-width: 650px) {
+    .welcome-section.event-day-active::before {
+        font-size: 19px;
+        letter-spacing: 5px;
+    }
+
+    .welcome-section.event-day-active::after {
+        font-size: 25px;
+        right: 12px;
+    }
+
+    .event-day-banner {
+        font-size: 11px;
+        padding: 9px 13px;
     }
 }

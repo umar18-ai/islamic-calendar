@@ -75,6 +75,25 @@ const islamicEvents = [
         importance: "Associated with the birth of Prophet Muhammad ﷺ.",
         goodDeeds: "Learn about the Prophet's character and teachings."
     },
+
+    {
+        name: "Isra and Mi'raj",
+        month: 7,
+        day: 27,
+        description: "The blessed night journey and ascension of Prophet Muhammad ﷺ.",
+        importance: "Associated with Al-Isra wal-Mi'raj and the gift of Salah.",
+        goodDeeds: "Learn about the event and maintain the five daily prayers."
+    },
+    
+    {
+        name: "Shab-e-Barat",
+        month: 8,
+        day: 15,
+        description: "The 15th night of Sha'ban, observed by many Muslims.",
+        importance: "A night given special importance by many Muslim communities.",
+        goodDeeds: "Make Dua, seek forgiveness and perform voluntary worship."
+    },
+
     {
         name: "Ramadan Begins",
         month: 9,
@@ -126,6 +145,7 @@ const dashboardPage = document.getElementById("dashboard-page");
 const dashboardEvents = document.getElementById("dashboard-events");
 const themeButton = document.getElementById("theme-toggle");
 const profileButton = document.querySelector(".profile-button");
+
 // 4. DISPLAY TODAY'S DATE
 
 function updateTodayDate() {
@@ -147,14 +167,84 @@ function updateTodayDate() {
     try {
         const parts = getHijriParts(today);
 
-        if (hijriDate) {
-            hijriDate.textContent = getHijriDate(today);
+        // PERMANENT DASHBOARD DECORATION
+        const currentEvent = islamicEvents.find(event =>
+            event.month === parts.month &&
+            event.day === parts.day
+        );
+
+        const welcomeSection = document.querySelector(".welcome-section");
+
+        if (welcomeSection) {
+            welcomeSection.classList.add("event-day-active");
+
+            const oldBanner = welcomeSection.querySelector(
+                ".event-day-banner"
+            );
+
+            if (oldBanner) oldBanner.remove();
+
+            // Show banner only on Islamic event days
+            if (currentEvent) {
+                const eventBanner = document.createElement("div");
+                eventBanner.className = "event-day-banner";
+                eventBanner.textContent =
+                    `✦ Today is ${currentEvent.name} ✦`;
+
+                welcomeSection.appendChild(eventBanner);
+            }
         }
 
-        if (hijriDay) {
-            hijriDay.textContent = `Hijri Year ${parts.year}`;
+        let nextEvent = null;
+        let daysLeft = 0;
+
+        // Find the next Islamic event
+        const todayDate = new Date(today);
+        todayDate.setHours(12, 0, 0, 0);
+
+        for (let i = 0; i <= 370; i++) {
+            const checkDate = new Date(todayDate);
+            checkDate.setDate(checkDate.getDate() + i);
+
+            const hijriParts = getHijriParts(checkDate);
+
+            const matchedEvent = islamicEvents.find(event =>
+                event.month === hijriParts.month &&
+                event.day === hijriParts.day
+            );
+
+            if (matchedEvent) {
+                nextEvent = matchedEvent;
+                daysLeft = i;
+                break;
+            }
         }
+
+        // Show countdown only when event is within 10 days
+        if (nextEvent && daysLeft <= 10) {
+            if (hijriDate) {
+                hijriDate.textContent =
+                    daysLeft === 0
+                        ? "Today!"
+                        : `${daysLeft} Days Left`;
+            }
+
+            if (hijriDay) {
+                hijriDay.textContent = nextEvent.name;
+            }
+        } else {
+            if (hijriDate) {
+                hijriDate.textContent = getHijriDate(today);
+            }
+
+            if (hijriDay) {
+                hijriDay.textContent = `Hijri Year ${parts.year}`;
+            }
+        }
+
     } catch (error) {
+        console.error("Hijri Date Error:", error);
+
         if (hijriDate) hijriDate.textContent = "Unavailable";
         if (hijriDay) hijriDay.textContent = "Hijri date not supported";
     }
@@ -200,31 +290,55 @@ function toggleFavourite(name) {
 }
 
 
+
 function createEventCard(event, showDetails = false) {
     const card = document.createElement("div");
     card.className = "event-card";
 
-    // Decorative Islamic artwork
+    // Islamic night-sky artwork
     const artwork = document.createElement("div");
     artwork.className = "event-artwork";
+
+    const stars = document.createElement("div");
+    stars.className = "event-artwork-stars";
+    stars.textContent = "✧     ✦       ✧     ✦";
 
     const moon = document.createElement("span");
     moon.className = "event-artwork-moon";
     moon.textContent = "☾";
 
-    const mosque = document.createElement("span");
-    mosque.className = "event-artwork-mosque";
-    mosque.textContent = "🕌";
+    const lanterns = document.createElement("div");
+    lanterns.className = "event-artwork-lanterns";
+    lanterns.innerHTML = `
+        <span>🏮</span>
+        <span>🏮</span>
+        <span>🏮</span>
+    `;
 
-    artwork.append(moon, mosque);
+    const clouds = document.createElement("div");
+    clouds.className = "event-artwork-clouds";
+    clouds.textContent = "☁";
+
+    const artworkTitle = document.createElement("h2");
+    artworkTitle.className = "event-artwork-title";
+    artworkTitle.textContent = event.name;
+
+    const artworkLabel = document.createElement("span");
+    artworkLabel.className = "event-artwork-label";
+    artworkLabel.textContent = "✦ ISLAMIC CELEBRATION ✦";
+
+    artwork.append(
+        stars,
+        moon,
+        lanterns,
+        clouds,
+        artworkLabel,
+        artworkTitle
+    );
 
     // Event content
     const content = document.createElement("div");
     content.className = "event-card-content";
-
-    const title = document.createElement("h3");
-    title.className = "event-card-title";
-    title.textContent = event.name;
 
     const hijriDate = document.createElement("div");
     hijriDate.className = "event-hijri-date";
@@ -234,7 +348,7 @@ function createEventCard(event, showDetails = false) {
     description.className = "event-card-description";
     description.textContent = event.description;
 
-    // Actions
+    // Favourite and details actions
     const actions = document.createElement("div");
     actions.className = "event-card-actions";
 
@@ -275,141 +389,214 @@ function createEventCard(event, showDetails = false) {
         actions.appendChild(detailsButton);
     }
 
-    content.append(title, hijriDate, description, actions);
+    content.append(hijriDate, description, actions);
     card.append(artwork, content);
 
     return card;
 }
 
+
 // 7. DASHBOARD EVENTS
+
 
 function renderDashboardEvents() {
     if (!dashboardEvents) return;
 
     dashboardEvents.innerHTML = "";
-    // Royal Islamic Event Decoration
-const celebrationStyle = document.createElement("style");
 
-celebrationStyle.textContent = `
-    .event-celebration {
-        position: relative;
-        overflow: hidden;
-        padding: 35px 20px;
-        margin-bottom: 22px;
-        text-align: center;
-        color: #F5D995;
-        background: linear-gradient(135deg, #071F19, #14513A, #071F19);
-        border: 1px solid #D6AD60;
-        border-radius: 18px;
-        box-shadow: 0 10px 35px rgba(0,0,0,0.2);
+    // Add event decoration styles only once
+    if (!document.getElementById("guru-event-decoration-style")) {
+        const style = document.createElement("style");
+        style.id = "guru-event-decoration-style";
+
+        style.textContent = `
+            .guru-event-banner {
+                position: relative;
+                overflow: hidden;
+                padding: 32px 20px;
+                margin: 20px 0;
+                text-align: center;
+                border-radius: 20px;
+                color: #F8EAC5;
+                background:
+                    radial-gradient(circle at 15% 20%, rgba(214,173,96,.20), transparent 30%),
+                    linear-gradient(135deg, #071F19, #14513A, #071F19);
+                border: 1px solid #D6AD60;
+                box-shadow: 0 12px 30px rgba(0,0,0,.18);
+            }
+
+            .guru-event-banner::before {
+                content: "☾  ✦  ✧  ☪  ✧  ✦  ☾";
+                display: block;
+                color: #F5D995;
+                font-size: 22px;
+                letter-spacing: 8px;
+                margin-bottom: 18px;
+            }
+
+            .guru-event-label {
+                color: #F5D995;
+                font-size: 12px;
+                font-weight: 800;
+                letter-spacing: 2px;
+                text-transform: uppercase;
+            }
+
+            .guru-event-title {
+                color: #FFF4D6;
+                font-family: Georgia, serif;
+                font-size: clamp(24px, 4vw, 36px);
+                margin: 14px 0;
+            }
+
+            .guru-event-count {
+                display: inline-block;
+                padding: 12px 25px;
+                margin: 8px 0 14px;
+                border-radius: 50px;
+                color: #10251B;
+                background: linear-gradient(135deg, #F5D995, #D6AD60);
+                font-size: 21px;
+                font-weight: 800;
+                box-shadow: 0 4px 15px rgba(214,173,96,.25);
+            }
+
+            .guru-event-description {
+                color: #F8EAC5;
+                font-size: 14px;
+                line-height: 1.7;
+                max-width: 600px;
+                margin: 12px auto;
+            }
+
+            .guru-event-mosque {
+                font-size: 48px;
+                margin-top: 12px;
+            }
+
+            .guru-event-blessing {
+                color: #F5D995;
+                font-size: 14px;
+                margin-top: 12px;
+            }
+
+            .guru-event-banner.celebration {
+                border: 2px solid #E5BD68;
+                background:
+                    radial-gradient(circle at 50% 0%, rgba(245,217,149,.22), transparent 45%),
+                    linear-gradient(135deg, #08251B, #176044, #08251B);
+                box-shadow: 0 12px 35px rgba(214,173,96,.22);
+            }
+
+            @media (max-width: 600px) {
+                .guru-event-banner {
+                    padding: 26px 14px;
+                    border-radius: 16px;
+                }
+
+                .guru-event-banner::before {
+                    font-size: 17px;
+                    letter-spacing: 5px;
+                }
+
+                .guru-event-count {
+                    font-size: 18px;
+                }
+            }
+        `;
+
+        document.head.appendChild(style);
     }
 
-    .celebration-decoration {
-        font-size: 30px;
-        letter-spacing: 12px;
-        margin-bottom: 15px;
-        animation: celebrationGlow 2s infinite alternate;
-    }
+    // Find the next Islamic event
+    const todayDate = new Date();
+    todayDate.setHours(12, 0, 0, 0);
 
-    .celebration-title {
-        font-family: Georgia, serif;
-        font-size: 30px;
-        margin: 12px 0;
-    }
+    let upcomingEvent = null;
+    let daysLeft = 0;
 
-    .celebration-mosque {
-        font-size: 65px;
-        margin-top: 15px;
-        opacity: 0.9;
-    }
+    for (let i = 0; i <= 370; i++) {
+        const checkDate = new Date(todayDate);
+        checkDate.setDate(checkDate.getDate() + i);
 
-    @keyframes celebrationGlow {
-        from { text-shadow: 0 0 5px #D6AD60; }
-        to { text-shadow: 0 0 22px #F5D995; }
-    }
-`;
+        const parts = getHijriParts(checkDate);
 
-if (!document.getElementById("event-celebration-style")) {
-    celebrationStyle.id = "event-celebration-style";
-    document.head.appendChild(celebrationStyle);
-}
+        const matchedEvent = islamicEvents.find(event =>
+            Number(event.month) === Number(parts.month) &&
+            Number(event.day) === Number(parts.day)
+        );
 
-    // Get today's Hijri date
-    const today = new Date();
-
-    const hijriParts = new Intl.DateTimeFormat(
-        "en-US-u-ca-islamic-umalqura-nu-latn",
-        {
-            day: "numeric",
-            month: "numeric"
+        if (matchedEvent) {
+            upcomingEvent = matchedEvent;
+            daysLeft = i;
+            break;
         }
-    ).formatToParts(today);
+    }
 
-    const currentDay = Number(
-        hijriParts.find(part => part.type === "day").value
-    );
+    // Show decoration only within 10 days of an event
+    if (!upcomingEvent || daysLeft > 10) return;
 
-    const currentMonth = Number(
-        hijriParts.find(part => part.type === "month").value
-    );
+    const banner = document.createElement("div");
+    banner.className = "guru-event-banner";
 
-  let upcomingEvent = sortedEvents.find(event =>
-    event.month > currentMonth ||
-    (event.month === currentMonth && event.day >= currentDay)
-);
+    if (daysLeft === 0) {
+        // B: Celebration Style on event day
+        banner.classList.add("celebration");
 
-// If all events have passed, show the first event of next Hijri year
-if (!upcomingEvent) {
-    upcomingEvent = sortedEvents[0];
-}
-    // Event day celebration
-    if (isEventToday) {
-        const celebration = document.createElement("div");
-        celebration.className = "event-celebration";
-
-        celebration.innerHTML = `
-            <div class="celebration-decoration">
-                ☾ ✦ 🏮 ✧ ☪
+        banner.innerHTML = `
+            <div class="guru-event-label">
+                ✨ Today is the special day ✨
             </div>
 
-            <h2 class="celebration-title">
+            <h2 class="guru-event-title">
                 ${upcomingEvent.name}
             </h2>
 
-            <h3>✨ TODAY IS THE SPECIAL DAY ✨</h3>
+            <div class="guru-event-count">
+                ☪ Event Today!
+            </div>
 
-            <p>${upcomingEvent.description}</p>
+            <p class="guru-event-description">
+                ${upcomingEvent.description}
+            </p>
 
-            <div class="celebration-mosque">🕌</div>
+            <div class="guru-event-mosque">
+                🕌 🏮 ☪ 🏮
+            </div>
 
-            <p>
-                May Allah bless this beautiful day
-                with peace and Barakah.
+            <p class="guru-event-blessing">
+                May Allah bless this day with peace and Barakah.
             </p>
         `;
-
-        dashboardEvents.appendChild(celebration);
-
     } else {
+        // A: Countdown Style before event day
+        banner.innerHTML = `
+            <div class="guru-event-label">
+                ☪ Upcoming Islamic Event
+            </div>
 
-        // Countdown banner
-        const countdown = document.createElement("div");
-        countdown.className = "event-countdown";
+            <h2 class="guru-event-title">
+                ${upcomingEvent.name}
+            </h2>
 
-        countdown.innerHTML = `
-            <span>☪ UPCOMING ISLAMIC EVENT</span>
-            <h3>${upcomingEvent.name}</h3>
-            <strong>${daysUntilEvent} DAYS LEFT</strong>
-            <p>${upcomingEvent.description}</p>
+            <div class="guru-event-count">
+                ◷ ${daysLeft} ${daysLeft === 1 ? "Day" : "Days"} Left
+            </div>
+
+            <p class="guru-event-description">
+                ${upcomingEvent.description}
+            </p>
+
+            <div class="guru-event-mosque">
+                🕌 🌙 🏮
+            </div>
         `;
-
-        dashboardEvents.appendChild(countdown);
     }
 
-    dashboardEvents.appendChild(
-        createEventCard(upcomingEvent)
-    );
+    dashboardEvents.appendChild(banner);
 }
+
+
 // 8. PAGE INFORMATION
 
 
@@ -499,10 +686,12 @@ function showPage(pageName) {
    if (pageName === "dashboard") {
     dashboardPage.hidden = false;
     pageContent.hidden = true;
+
+    renderDashboardEvents();
     renderBirthdayDashboard();
+
     return;
 }
-
     dashboardPage.hidden = true;
     pageContent.hidden = false;
 
