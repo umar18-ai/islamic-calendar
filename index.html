@@ -139,6 +139,13 @@
             <div class="topbar-actions">
 
                 <button
+    class="login-topbar-button"
+    id="open-login"
+    type="button">
+    Login
+</button>
+
+                <button
                     class="icon-button"
                     id="theme-toggle"
                     aria-label="Change theme">
@@ -150,7 +157,13 @@
                     aria-label="Profile">
                     G
                 </button>
-
+<button
+    class="login-topbar-button"
+    id="logout-button"
+    type="button"
+    style="display: none;">
+    Logout
+</button>
             </div>
 
         </header>
@@ -272,7 +285,86 @@
 </div>
 
 
+
+<!-- FIREBASE SDK -->
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<!-- FIREBASE CONFIGURATION -->
+<script>
+    const firebaseConfig = {
+        apiKey: "AIzaSyD-UgCT3HpcGsFHeDA-uib6GTUYRro7ZE8",
+        authDomain: "islamic-calendar-by-guru.firebaseapp.com",
+        projectId: "islamic-calendar-by-guru",
+        storageBucket: "islamic-calendar-by-guru.firebasestorage.app",
+        messagingSenderId: "598939184513",
+        appId: "1:598939184513:web:dbae74d4fa0eaef4bacc80"
+    };
+
+    firebase.initializeApp(firebaseConfig);
+    
+
+    const auth = firebase.auth();
+    const db = firebase.firestore();
+</script>
+
+<!-- LOGIN MODAL -->
+<div id="login-modal" class="login-modal" style="display:none;">
+    <div class="login-box">
+
+        <button type="button" id="close-login" class="login-close">×</button>
+
+        <div class="login-logo">☪</div>
+
+        <h2>Islamic Calendar</h2>
+        <p>Welcome to By GURU</p>
+
+        <div class="login-tabs">
+            <button type="button" id="login-tab">Login</button>
+            <button type="button" id="signup-tab">Sign Up</button>
+        </div>
+
+        <form id="auth-form">
+            <input
+                type="email"
+                id="auth-email"
+                placeholder="Email Address"
+                required
+            >
+
+            <input
+                type="password"
+                id="auth-password"
+                placeholder="Password"
+                required
+                minlength="6"
+            >
+<button
+    type="button"
+    id="toggle-password"
+    class="toggle-password">
+    👁 Show Password
+</button>
+            <button type="submit" id="auth-submit">
+                Login
+            </button>
+        </form>
+
+        <button type="button" id="google-login">
+            Continue with Google
+        </button>
+
+        <button type="button" id="forgot-password">
+            Forgot Password?
+        </button>
+
+        <p id="auth-message"></p>
+
+    </div>
+</div>
+
 <!-- JAVASCRIPT -->
+ 
 <script src="script.js"></script>
 
 <script>

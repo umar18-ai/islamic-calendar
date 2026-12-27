@@ -252,17 +252,102 @@ function updateTodayDate() {
 
 updateTodayDate();
 
-// 5. FAVOURITES
+
+// 5. FAVOURITES - FIREBASE CLOUD SYNC
 
 let favourites = JSON.parse(
     localStorage.getItem("guru-favourites") || "[]"
 );
 
-function saveFavourites() {
+let favouritesCloudReady = false;
+
+// Save favourites locally and to Firebase
+async function saveFavourites() {
+
     localStorage.setItem(
         "guru-favourites",
         JSON.stringify(favourites)
     );
+
+    const user = auth.currentUser;
+
+    if (!user || !favouritesCloudReady) return;
+
+    try {
+        await db.collection("users")
+            .doc(user.uid)
+            .collection("data")
+            .doc("favourites")
+            .set({
+                items: favourites,
+                updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+            });
+
+        console.log("Favourites synced to Firebase!");
+
+    } catch (error) {
+        console.error("Favourites Cloud Sync Error:", error);
+    }
+}
+
+// Load favourites from Firebase
+async function loadFavouritesFromCloud(user) {
+
+    favouritesCloudReady = false;
+
+    try {
+        const docRef = db.collection("users")
+            .doc(user.uid)
+            .collection("data")
+            .doc("favourites");
+
+        const snapshot = await docRef.get();
+
+        if (snapshot.exists) {
+
+            const cloudData = snapshot.data();
+
+            favourites = Array.isArray(cloudData.items)
+                ? cloudData.items
+                : [];
+
+            console.log("Favourites loaded from Firebase!");
+
+        } else {
+
+            // Migrate existing local favourites
+            favourites = JSON.parse(
+                localStorage.getItem("guru-favourites") || "[]"
+            );
+
+            await docRef.set({
+                items: favourites,
+                updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+            });
+
+            console.log("Old favourites migrated to Firebase!");
+        }
+
+        localStorage.setItem(
+            "guru-favourites",
+            JSON.stringify(favourites)
+        );
+
+        favouritesCloudReady = true;
+
+        renderDashboardEvents();
+
+        if (typeof renderFavourites === "function") {
+            const activePage = document.querySelector(".menu-item.active");
+
+            if (activePage?.dataset.page === "favourites") {
+                renderFavourites();
+            }
+        }
+
+    } catch (error) {
+        console.error("Favourites Load Error:", error);
+    }
 }
 
 function isFavourite(name) {
@@ -270,6 +355,7 @@ function isFavourite(name) {
 }
 
 function toggleFavourite(name) {
+
     if (isFavourite(name)) {
         favourites = favourites.filter(item => item !== name);
     } else {
@@ -289,111 +375,6 @@ function toggleFavourite(name) {
     }
 }
 
-
-
-function createEventCard(event, showDetails = false) {
-    const card = document.createElement("div");
-    card.className = "event-card";
-
-    // Islamic night-sky artwork
-    const artwork = document.createElement("div");
-    artwork.className = "event-artwork";
-
-    const stars = document.createElement("div");
-    stars.className = "event-artwork-stars";
-    stars.textContent = "✧     ✦       ✧     ✦";
-
-    const moon = document.createElement("span");
-    moon.className = "event-artwork-moon";
-    moon.textContent = "☾";
-
-    const lanterns = document.createElement("div");
-    lanterns.className = "event-artwork-lanterns";
-    lanterns.innerHTML = `
-        <span>🏮</span>
-        <span>🏮</span>
-        <span>🏮</span>
-    `;
-
-    const clouds = document.createElement("div");
-    clouds.className = "event-artwork-clouds";
-    clouds.textContent = "☁";
-
-    const artworkTitle = document.createElement("h2");
-    artworkTitle.className = "event-artwork-title";
-    artworkTitle.textContent = event.name;
-
-    const artworkLabel = document.createElement("span");
-    artworkLabel.className = "event-artwork-label";
-    artworkLabel.textContent = "✦ ISLAMIC CELEBRATION ✦";
-
-    artwork.append(
-        stars,
-        moon,
-        lanterns,
-        clouds,
-        artworkLabel,
-        artworkTitle
-    );
-
-    // Event content
-    const content = document.createElement("div");
-    content.className = "event-card-content";
-
-    const hijriDate = document.createElement("div");
-    hijriDate.className = "event-hijri-date";
-    hijriDate.textContent = `☪ ${event.day} / ${event.month} Hijri`;
-
-    const description = document.createElement("p");
-    description.className = "event-card-description";
-    description.textContent = event.description;
-
-    // Favourite and details actions
-    const actions = document.createElement("div");
-    actions.className = "event-card-actions";
-
-    const favouriteButton = document.createElement("button");
-    favouriteButton.className = "favourite-button";
-
-    function updateFavouriteButton() {
-        const favourite = isFavourite(event.name);
-
-        favouriteButton.textContent = favourite
-            ? "♥ Saved"
-            : "♡ Favourite";
-
-        favouriteButton.classList.toggle(
-            "is-favourite",
-            favourite
-        );
-    }
-
-    updateFavouriteButton();
-
-    favouriteButton.addEventListener("click", () => {
-        toggleFavourite(event.name);
-        updateFavouriteButton();
-    });
-
-    actions.appendChild(favouriteButton);
-
-    if (showDetails) {
-        const detailsButton = document.createElement("button");
-        detailsButton.className = "event-details-button";
-        detailsButton.textContent = "View Details →";
-
-        detailsButton.addEventListener("click", () => {
-            showEventDetails(event);
-        });
-
-        actions.appendChild(detailsButton);
-    }
-
-    content.append(hijriDate, description, actions);
-    card.append(artwork, content);
-
-    return card;
-}
 
 
 // 7. DASHBOARD EVENTS
@@ -1216,19 +1197,97 @@ cell.append(gregorianNumber, hijriNumber);
     updateCalendar();
 }
 
-// 15. REMINDERS
+
+// 15. REMINDERS - FIREBASE CLOUD SYNC
 
 let reminders = JSON.parse(
     localStorage.getItem("guru-reminders") || "[]"
 );
 
-function saveReminders() {
+let remindersCloudReady = false;
+
+// Save reminders locally and to Firebase
+async function saveReminders() {
     localStorage.setItem(
         "guru-reminders",
         JSON.stringify(reminders)
     );
+
+    const user = auth.currentUser;
+
+    if (!user || !remindersCloudReady) return;
+
+    try {
+        await db.collection("users")
+            .doc(user.uid)
+            .collection("data")
+            .doc("reminders")
+            .set({
+                items: reminders,
+                updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+            });
+
+        console.log("Reminders synced to Firebase!");
+
+    } catch (error) {
+        console.error("Reminders Cloud Sync Error:", error);
+    }
 }
 
+// Load reminders from Firebase
+async function loadRemindersFromCloud(user) {
+    remindersCloudReady = false;
+
+    try {
+        const docRef = db.collection("users")
+            .doc(user.uid)
+            .collection("data")
+            .doc("reminders");
+
+        const snapshot = await docRef.get();
+
+        if (snapshot.exists) {
+            const cloudData = snapshot.data();
+
+            reminders = Array.isArray(cloudData.items)
+                ? cloudData.items
+                : [];
+
+            console.log("Reminders loaded from Firebase!");
+
+        } else {
+            // Migrate existing local reminders
+            reminders = JSON.parse(
+                localStorage.getItem("guru-reminders") || "[]"
+            );
+
+            await docRef.set({
+                items: reminders,
+                updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+            });
+
+            console.log("Old reminders migrated to Firebase!");
+        }
+
+        localStorage.setItem(
+            "guru-reminders",
+            JSON.stringify(reminders)
+        );
+
+        remindersCloudReady = true;
+
+        const activePage = document.querySelector(".menu-item.active");
+
+        if (activePage?.dataset.page === "reminders") {
+            renderReminders();
+        }
+
+    } catch (error) {
+        console.error("Reminders Load Error:", error);
+    }
+}
+
+// Render reminders
 function renderReminders() {
     pageContent.innerHTML = "";
 
@@ -1599,13 +1658,95 @@ function formatBirthdayDate(value) {
     );
 }
 
-// 3. SAVE BIRTHDAYS
 
-function saveBirthdays() {
+// 3. SAVE BIRTHDAYS - FIREBASE CLOUD SYNC
+
+let birthdaysCloudReady = false;
+
+async function saveBirthdays() {
     localStorage.setItem(
         BIRTHDAY_STORAGE_KEY,
         JSON.stringify(birthdays)
     );
+
+    const user = auth.currentUser;
+
+    if (!user || !birthdaysCloudReady) return;
+
+    try {
+        await db.collection("users")
+            .doc(user.uid)
+            .collection("data")
+            .doc("birthdays")
+            .set({
+                items: birthdays,
+                updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+            });
+
+        console.log("Birthdays synced to Firebase!");
+
+    } catch (error) {
+        console.error("Birthdays Cloud Sync Error:", error);
+    }
+}
+
+// Load birthdays from Firebase
+async function loadBirthdaysFromCloud(user) {
+    birthdaysCloudReady = false;
+
+    try {
+        const docRef = db.collection("users")
+            .doc(user.uid)
+            .collection("data")
+            .doc("birthdays");
+
+        const snapshot = await docRef.get();
+
+        if (snapshot.exists) {
+            const cloudData = snapshot.data();
+
+            birthdays = Array.isArray(cloudData.items)
+                ? cloudData.items
+                : [];
+
+            console.log("Birthdays loaded from Firebase!");
+
+        } else {
+            // Migrate existing local birthdays
+            birthdays = JSON.parse(
+                localStorage.getItem(BIRTHDAY_STORAGE_KEY) || "[]"
+            );
+
+            if (!Array.isArray(birthdays)) {
+                birthdays = [];
+            }
+
+            await docRef.set({
+                items: birthdays,
+                updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+            });
+
+            console.log("Old birthdays migrated to Firebase!");
+        }
+
+        localStorage.setItem(
+            BIRTHDAY_STORAGE_KEY,
+            JSON.stringify(birthdays)
+        );
+
+        birthdaysCloudReady = true;
+
+        renderBirthdayDashboard();
+
+        const activePage = document.querySelector(".menu-item.active");
+
+        if (activePage?.dataset.page === "birthdays") {
+            renderBirthdayList();
+        }
+
+    } catch (error) {
+        console.error("Birthdays Load Error:", error);
+    }
 }
 
 // 4. GET NEXT BIRTHDAY
@@ -5210,4 +5351,192 @@ function renderAboutMe() {
 // Open About Me when G is clicked
 if (profileButton) {
     profileButton.addEventListener("click", renderAboutMe);
+}
+
+/* =================================
+   FIREBASE LOGIN & SIGNUP SYSTEM
+================================= */
+
+let isSignupMode = false;
+
+const loginModal = document.getElementById("login-modal");
+const authForm = document.getElementById("auth-form");
+const authEmail = document.getElementById("auth-email");
+const authPassword = document.getElementById("auth-password");
+const authSubmit = document.getElementById("auth-submit");
+const authMessage = document.getElementById("auth-message");
+
+const loginTab = document.getElementById("login-tab");
+const signupTab = document.getElementById("signup-tab");
+
+function openLoginModal() {
+    loginModal.style.display = "flex";
+}
+
+function closeLoginModal() {
+    loginModal.style.display = "none";
+}
+
+document.getElementById("close-login").addEventListener("click", closeLoginModal);
+
+loginTab.addEventListener("click", () => {
+    isSignupMode = false;
+    updateAuthMode();
+});
+
+signupTab.addEventListener("click", () => {
+    isSignupMode = true;
+    updateAuthMode();
+});
+
+function updateAuthMode() {
+    authSubmit.textContent = isSignupMode ? "Create Account" : "Login";
+
+    loginTab.classList.toggle("active", !isSignupMode);
+    signupTab.classList.toggle("active", isSignupMode);
+
+    authMessage.textContent = "";
+}
+
+updateAuthMode();
+
+// EMAIL LOGIN AND SIGNUP
+authForm.addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const email = authEmail.value.trim();
+    const password = authPassword.value;
+
+    authSubmit.disabled = true;
+    authMessage.textContent = "Please wait...";
+
+    try {
+        if (isSignupMode) {
+            await auth.createUserWithEmailAndPassword(email, password);
+            authMessage.textContent = "Account created successfully!";
+        } else {
+            await auth.signInWithEmailAndPassword(email, password);
+            authMessage.textContent = "Login successful!";
+        }
+
+        authForm.reset();
+
+    } catch (error) {
+        authMessage.textContent = error.message;
+    } finally {
+        authSubmit.disabled = false;
+    }
+});
+
+// GOOGLE LOGIN
+document.getElementById("google-login").addEventListener("click", async function() {
+    const provider = new firebase.auth.GoogleAuthProvider();
+
+    try {
+       await auth.signInWithRedirect(provider);
+        authMessage.textContent = "Google login successful!";
+    } catch (error) {
+        authMessage.textContent = error.message;
+    }
+});
+
+// FORGOT PASSWORD
+document.getElementById("forgot-password").addEventListener("click", async function() {
+    const email = authEmail.value.trim();
+
+    if (!email) {
+        authMessage.textContent = "Please enter your email address first.";
+        return;
+    }
+
+    try {
+        await auth.sendPasswordResetEmail(email);
+        authMessage.textContent = "Password reset email sent!";
+    } catch (error) {
+        authMessage.textContent = error.message;
+    }
+});
+
+// CHECK LOGIN STATUS
+
+auth.onAuthStateChanged(function(user) {
+
+    const loginButton = document.getElementById("open-login");
+    const logoutButton = document.getElementById("logout-button");
+
+    if (user) {
+        loadFavouritesFromCloud(user);
+loadRemindersFromCloud(user);
+loadBirthdaysFromCloud(user);
+        console.log("Logged in:", user.email);
+
+        if (loginButton) {
+            loginButton.style.display = "none";
+        }
+
+        if (logoutButton) {
+            logoutButton.style.display = "inline-block";
+        }
+
+        closeLoginModal();
+
+    } else {
+        favouritesCloudReady = false;
+remindersCloudReady = false;
+birthdaysCloudReady = false;
+        console.log("No user logged in.");
+
+        if (loginButton) {
+            loginButton.style.display = "inline-block";
+        }
+
+        if (logoutButton) {
+            logoutButton.style.display = "none";
+        }
+
+        openLoginModal();
+    }
+});
+
+// Available for the Login button
+// OPEN LOGIN MODAL BUTTON
+
+const openLoginButton = document.getElementById("open-login");
+
+if (openLoginButton) {
+    openLoginButton.addEventListener("click", openLoginModal);
+}
+window.openLoginModal = openLoginModal;
+window.closeLoginModal = closeLoginModal;
+// LOGOUT BUTTON
+
+const logoutButton = document.getElementById("logout-button");
+
+if (logoutButton) {
+    logoutButton.addEventListener("click", async function() {
+        try {
+            await auth.signOut();
+            console.log("Logged out successfully!");
+        } catch (error) {
+            console.error("Logout Error:", error);
+            alert("Logout failed: " + error.message);
+        }
+    });
+}
+// SHOW / HIDE PASSWORD
+
+const togglePasswordButton =
+    document.getElementById("toggle-password");
+
+if (togglePasswordButton) {
+    togglePasswordButton.addEventListener("click", function() {
+
+        const isHidden = authPassword.type === "password";
+
+        authPassword.type = isHidden ? "text" : "password";
+
+        togglePasswordButton.textContent =
+            isHidden ? "🙈 Hide Password" : "👁 Show Password";
+
+    });
 }
